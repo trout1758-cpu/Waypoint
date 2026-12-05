@@ -22,4 +22,6 @@ npm run test:install   # once: downloads the test browser
 npm test               # builds, runs the browser checks, screenshots in test/out/
 ```
 
+If the browser download is blocked, point the checks at any installed Chrome or Chromium: `CHROME=/path/to/chrome npm test`.
+
 See `CLAUDE.md` for how the code is organised, the deck format and the design decisions so far.

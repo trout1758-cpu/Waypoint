@@ -4,7 +4,9 @@
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 const here = fileURLToPath(new URL('.', import.meta.url));
-const ALL = ['v1', 'u1', 's1', 's3', 'morph', 'st1', 'st2', 'st3'];
+const ALL = ['v1', 'u1', 's1', 's3', 'morph', 'st1', 'st2', 'st3',
+  'ed1', 'ed2', 'e2d', 'eddark', 'palette', 'trans', 'templates', 'runtime',
+  'objects', 'charts', 'face', 'entrances', 'spot', 'mood', 'chapters', 'walk'];
 const pick = process.argv.slice(2).filter((a) => !a.startsWith('-'));
 const list = pick.length ? pick : ALL;
 const bad = [];
@@ -15,7 +17,7 @@ for (const name of list) {
     p.stdout.on('data', (d) => { text += d; }); p.stderr.on('data', (d) => { text += d; });
     p.on('close', (code) => done({ code, text }));
   });
-  const errors = /PAGEERROR|error:/.test(out.text) && !/no console errors/.test(out.text);
+  const errors = /PAGEERROR|^\s*error:/m.test(out.text);
   console.log((out.code === 0 && !errors ? '✓ ' : '✗ ') + name);
   if (out.code !== 0 || errors || process.argv.includes('--verbose')) { console.log(out.text.trim().split('\n').map((l) => '    ' + l).join('\n')); if (out.code !== 0 || errors) bad.push(name); }
 }

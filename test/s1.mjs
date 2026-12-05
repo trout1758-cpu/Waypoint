@@ -11,7 +11,7 @@ const tt = await P.evaluate(() => { const e = [...document.querySelectorAll('#ov
 await P.mouse.click(tt[0], tt[1]); await P.waitForTimeout(400);
 await t.shot('s1-selected');
 await P.mouse.move(tt[0], tt[1]); await P.mouse.down(); await P.mouse.move(tt[0] + 120, tt[1] - 200, { steps: 6 }); await P.mouse.up(); await P.waitForTimeout(300);
-await P.mouse.dblclick(tt[0] + 120, tt[1] - 200); await P.waitForTimeout(200); await P.keyboard.press('End'); await P.keyboard.type('!'); await P.keyboard.press('Escape'); await P.keyboard.press('Escape');
+await P.mouse.dblclick(tt[0] + 120, tt[1] - 200); await P.waitForTimeout(200); await P.keyboard.press('Control+End'); await P.keyboard.type('!'); await P.keyboard.press('Escape'); await P.keyboard.press('Escape');
 console.log('after edit:', JSON.stringify(await P.evaluate(() => (window.deck.deck.stops[3].overlay || []).map((x) => [x.style, x.text.slice(0, 40), x.x, x.y]))));
 await P.click('#ed .ed-right button:has-text("Text ▾")'); await P.click('#ed .menu button:has-text("Heading")'); await P.waitForTimeout(300);
 await P.keyboard.type('A new heading'); await P.keyboard.press('Escape'); await P.waitForTimeout(300);

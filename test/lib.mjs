@@ -1,10 +1,15 @@
 // Test harness: opens dist/ in headless Chromium (served from memory at https://deck.test/, three.js from node_modules).
+// CHROME=/path/to/chrome uses that browser instead of Playwright's own download.
 // Usage: const t = await open({ width, height, hash, before }); await t.settle(); await t.shot('name') → test/out/name.png
 import { chromium } from 'playwright';
 import { readFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url)).replace(/\\/g, '/').replace(/\/?$/, '/');
 mkdirSync(root + 'test/out', { recursive: true });
+// check(ok, what): prints "error: what" and fails the run when ok is false (the runner looks for "error:").
+export function check(ok, what) { if (!ok) { console.log('error: ' + what); process.exitCode = 1; } return ok; }
+// The console lines worth reporting (software WebGL warns about ReadPixels and GPU stalls; that is noise).
+export const errorsOf = (t) => t.logs.filter((l) => !/ReadPixels|GPU stall/.test(l)).join('\n') || 'no console errors';
 export async function open({ width = 1440, height = 900, dpr = 1, dark = false, hash = '', mobile = false, reduce = false, file = 'index.html', dist = 'dist/', before = null } = {}) {
   const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: dpr, colorScheme: dark ? 'dark' : 'light', hasTouch: mobile, isMobile: mobile, reducedMotion: reduce ? 'reduce' : 'no-preference' });

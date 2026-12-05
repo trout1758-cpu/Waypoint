@@ -1,5 +1,6 @@
-// Simulates the hosted page runtime: a db with one document store, an asset store served at /_blob/<id>.
-import { open } from '../lib.mjs';
+// The page as a claude.ai artifact: a fake window.claude with a db (one document store) and an asset store served
+// at /_blob/<id>. Uploads a model file, checks the deck autosaves to the db, then reloads and checks both come back.
+import { open, check, errorsOf } from './lib.mjs';
 const store = new Map(), blobs = new Map();
 async function withRuntime(o) {
   const t = await open(Object.assign({ width: 1440, height: 900, reduce: true, before: async (page) => {
@@ -23,21 +24,25 @@ await t.page.click('#btnEdit');
 await t.page.waitForSelector('#ed .ed-left .item');
 await t.page.click('#ed .tab >> text=Scenes'); await t.page.click('#ed .ed-left .item >> text=Fox'); await t.settle(1200);
 const [chooser] = await Promise.all([t.page.waitForEvent('filechooser'), t.page.click('#ed .ed-right >> text=+ Model file')]);
-await chooser.setFiles('/home/claude/samples/test/samba.fbx');
+await chooser.setFiles(new URL('./fixtures/cube.obj', import.meta.url).pathname);
 await t.page.waitForFunction(() => (window.deck.deck.scenes.find((s) => s.id === 'fox').objects || []).length > 0, null, { timeout: 120000 });
 const obj = await t.page.evaluate(() => window.deck.deck.scenes.find((s) => s.id === 'fox').objects[0]);
 console.log('added', JSON.stringify(obj), 'asset bytes', [...blobs.values()].map((b) => b.length));
+check(blobs.size === 1, 'the model file was not uploaded to the asset store');
 await t.page.waitForTimeout(2500);
 console.log('status', await t.page.textContent('#ed .ed-status'), '| stored deck', store.has('deck/main'));
+check(store.has('deck/main'), 'the deck was not saved to the db');
 await t.shot('rt-added');
-console.log(t.logs.filter((l) => !/ReadPixels/.test(l)).join('\n') || 'no console errors');
+console.log(errorsOf(t));
 await t.browser.close();
 // reload: the saved deck and the uploaded model come back
 t = await withRuntime({ hash: '#stop-10' });
 await t.page.waitForFunction(() => window.deck && window.deck.state().loaded.includes('fox'), null, { timeout: 60000 });
 await t.settle(2500);
 const node = await t.page.evaluate(() => { const n = window.deck.nodeOf('fox', 0); return n ? n.userData.mover.children[0].userData.model || 'no model info' : 'no node'; });
-console.log('after reload: model', JSON.stringify(node), 'objects', await t.page.evaluate(() => window.deck.deck.scenes.find((s) => s.id === 'fox').objects.length));
+const count = await t.page.evaluate(() => window.deck.deck.scenes.find((s) => s.id === 'fox').objects.length);
+console.log('after reload: model', JSON.stringify(node), 'objects', count);
+check(count === 1 && node !== 'no node', 'after reload the uploaded model is missing');
 await t.shot('rt-reloaded');
-console.log(t.logs.filter((l) => !/ReadPixels/.test(l)).join('\n') || 'no console errors');
+console.log(errorsOf(t));
 await t.browser.close();

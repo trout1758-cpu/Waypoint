@@ -1,4 +1,5 @@
-import { open } from '../lib.mjs';
+// Many 3D object types in one scene (sign, number, callout, arrow, molecules, picture), and their entrances.
+import { open, check, errorsOf } from './lib.mjs';
 const t = await open({ width: 1440, height: 900, reduce: true, hash: '#stop-12' });
 const P = t.page;
 await t.settle(1200);
@@ -19,8 +20,8 @@ await P.evaluate(async () => {
   window.deck.setDeck(d, ['mechanism']);
 });
 await P.waitForTimeout(2500);
-await t.shot('p2-objects');
-await P.keyboard.press('ArrowRight'); await P.waitForTimeout(700); await t.shot('p2-mid');
-await t.settle(1500); await t.shot('p2-after');
-console.log(t.logs.filter((l) => !/ReadPixels|GPU stall/.test(l)).join('\n') || 'no console errors');
+await t.shot('objects-objects');
+await P.keyboard.press('ArrowRight'); await P.waitForTimeout(700); await t.shot('objects-mid');
+await t.settle(1500); await t.shot('objects-after');
+console.log(errorsOf(t));
 await t.browser.close();
