@@ -1,0 +1,13 @@
+import { open } from '../lib.mjs';
+import { readFileSync } from 'node:fs';
+const url = 'data:audio/mpeg;base64,' + readFileSync('test/out/tone.mp3').toString('base64');
+const t = await open({ width: 1200, height: 750, reduce: true, hash: '#stop-2' });
+const P = t.page;
+await t.settle(600);
+await P.evaluate((u) => { const d = window.deck.deck; d.stops[2].audio = { src: u, name: 'tone.mp3' }; window.deck.setDeck(d, []); }, url);
+await P.keyboard.press('ArrowRight'); await t.settle(300);
+console.log('voice', JSON.stringify(await P.evaluate(() => { const v = window.present.voice(); v.src = v.src.slice(0, 20); return v; })));
+await P.keyboard.press('a'); await P.waitForTimeout(3500);
+console.log('after autoplay+audio end, stop', (await t.state()).stop);
+console.log(t.logs.filter((l) => !/ReadPixels|GPU stall/.test(l)).join('\n') || 'no console errors');
+await t.browser.close();

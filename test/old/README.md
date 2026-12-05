@@ -1,0 +1,1 @@
+One-off checks written while building earlier features. Some test behaviour that has since changed; run one with `node test/old/<name>.mjs` if it still matters, and move it up into test/ (and into run.mjs) once it passes.

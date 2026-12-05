@@ -1,0 +1,16 @@
+import { open } from '../lib.mjs';
+const t = await open({ width: 1280, height: 800, reduce: true, hash: '#stop-2' });
+const P = t.page;
+await t.settle(800);
+await P.evaluate(() => { const d = window.deck.deck; d.stops[1].chapter = 'The world'; d.stops[3].chapter = 'The lab'; d.stops[4].skip = true; d.stops[7].chapter = 'Mice'; window.deck.setDeck(d, []); });
+const go = async (k) => { await P.keyboard.press(k); await t.settle(200); return (await t.state()).stop; };
+console.log('next path', await go('ArrowRight'), await go('ArrowRight'), await go('ArrowRight'));
+console.log('back', await go('ArrowLeft'));
+console.log('chapter ]', await go(']'), '[', await go('['), '[', await go('['));
+await P.keyboard.press(']'); await t.settle(300);
+console.log('readout', await P.textContent('#readout'));
+await P.mouse.dblclick(760, 400); await P.waitForTimeout(1300); await t.shot('p11-peek');
+console.log('zoomed', await P.evaluate(() => window.deck.cameraSettings ? 'n/a' : ''));
+await P.keyboard.press('g'); await P.waitForTimeout(300); await t.shot('p11-grid');
+console.log(t.logs.filter((l) => !/ReadPixels|GPU stall/.test(l)).join('\n') || 'no console errors');
+await t.browser.close();

@@ -1,0 +1,152 @@
+{
+  "version": 2,
+  "name": "Waypoint demo",
+  "title": "One world, many places",
+  "intro": "Each place is a scene. Some stand on the floor plan, and some sit inside others, so the camera can dive in and climb back out. Press Start, or pick any number to go straight there.",
+  "spacing": 15,
+  "overview": {
+    "azimuth": -155,
+    "elevation": 44,
+    "zoom": 1
+  },
+  "assets": [],
+  "scenes": [
+    {
+      "id": "scene",
+      "label": "Big Pic",
+      "radius": 3,
+      "objects": [
+        {
+          "type": "box",
+          "name": "Box 1",
+          "position": [
+            0,
+            0.3,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.6,
+            0.6,
+            0.6
+          ],
+          "color": "#6C7F9B",
+          "lowPoly": true
+        },
+        {
+          "type": "box",
+          "name": "Box 1",
+          "position": [
+            -0.538,
+            0.796,
+            1.881
+          ],
+          "rotation": [
+            -90.595,
+            20.883,
+            -42.91
+          ],
+          "scale": [
+            0.6,
+            0.6,
+            0.6
+          ],
+          "color": "#6C7F9B",
+          "lowPoly": true
+        }
+      ],
+      "place": {
+        "x": -10.684,
+        "z": -0.684,
+        "yaw": 24
+      },
+      "plinth": false
+    }
+  ],
+  "stops": [
+    {
+      "overlay": [
+        {
+          "id": "er09khu",
+          "type": "text",
+          "x": 30,
+          "y": 40,
+          "w": 40,
+          "h": 10,
+          "text": "Click to add text",
+          "size": 5,
+          "font": "display",
+          "color": "",
+          "align": "left"
+        },
+        {
+          "id": "ehu8t2x",
+          "type": "text",
+          "x": 27,
+          "y": 22,
+          "w": 50,
+          "h": 5.44,
+          "text": "Heading"
+        },
+        {
+          "id": "ebkvtiv",
+          "type": "line",
+          "x1": 13.48,
+          "y1": 136.48,
+          "x2": 89.14,
+          "y2": -35.53,
+          "stroke": "#13233A",
+          "sw": 0.45
+        }
+      ],
+      "mood": "#ff0000",
+      "scene": "scene"
+    }
+  ],
+  "theme": {
+    "accent": "#1b88ee",
+    "grid": true,
+    "route": true
+  },
+  "textStyles": [
+    {
+      "id": "title",
+      "name": "Title",
+      "font": "display",
+      "size": 5.6,
+      "bold": true,
+      "spacing": -0.03,
+      "line": 1.04
+    },
+    {
+      "id": "heading",
+      "name": "Heading",
+      "font": "display",
+      "size": 3.4,
+      "bold": true,
+      "spacing": -0.02,
+      "line": 1.1
+    },
+    {
+      "id": "body",
+      "name": "Body",
+      "font": "body",
+      "size": 2.1,
+      "color": "#4E5F77",
+      "line": 1.5
+    },
+    {
+      "id": "label",
+      "name": "Label",
+      "font": "mono",
+      "size": 1.45,
+      "upper": true,
+      "spacing": 0.14,
+      "color": "#B4390C"
+    }
+  ]
+}

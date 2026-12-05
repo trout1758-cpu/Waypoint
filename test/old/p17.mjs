@@ -1,0 +1,16 @@
+import { open } from '../lib.mjs';
+const t = await open({ width: 1440, height: 900, reduce: true });
+const P = t.page;
+await P.waitForTimeout(1000);
+await P.click('#btnEdit'); await P.waitForSelector('#ed .ed-left .item'); await P.waitForTimeout(600);
+await P.click('#ed .ed-left .item >> nth=11'); await t.settle(600);
+const cmd = async (q) => { await P.keyboard.press('Control+k'); await P.keyboard.type(q); await P.keyboard.press('Enter'); await P.waitForTimeout(500); };
+await cmd('next state same view');
+console.log(JSON.stringify(await P.evaluate(() => window.deck.deck.stops.slice(11, 13).map((s) => [s.title, s.state]))));
+await cmd('copy this stop view');
+await P.click('#ed .ed-left .item >> nth=1'); await t.settle(500);
+await cmd('paste the copied view');
+console.log(JSON.stringify(await P.evaluate(() => [window.deck.deck.stops[1].scene, window.deck.deck.stops[1].camera])));
+await cmd('new scene donut'); await t.settle(400);
+console.log(t.logs.filter((l) => !/ReadPixels|GPU stall/.test(l)).join('\n') || 'no console errors');
+await t.browser.close();

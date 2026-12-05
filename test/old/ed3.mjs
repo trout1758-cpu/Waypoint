@@ -1,0 +1,11 @@
+import { open } from '../lib.mjs';
+const t = await open({ width: 1440, height: 900, reduce: true });
+await t.page.waitForTimeout(1500);
+await t.page.click('#btnEdit');
+await t.page.waitForSelector('#ed .ed-left .item');
+await t.page.click('#ed .tab >> text=Scenes'); await t.page.click('#ed .ed-left .item >> text=Lab'); await t.settle(1500);
+await t.page.click('#ed .ed-tools >> text=Hide surroundings'); await t.page.waitForTimeout(800);
+console.log(await t.page.evaluate(() => ['earth', 'city', 'lab'].map((id) => id + ':' + (window.deck.groupOf(id) ? window.deck.groupOf(id).visible : 'none')).join(' ')), (await t.state()).scene);
+await t.shot('ed-lab-alone');
+console.log(t.logs.filter((l) => !/ReadPixels/.test(l)).join('\n') || 'no console errors');
+await t.browser.close();

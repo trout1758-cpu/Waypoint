@@ -1,0 +1,17 @@
+import { open } from '../lib.mjs';
+const t = await open({ width: 1440, height: 900, reduce: true });
+const P = t.page;
+await P.waitForTimeout(1000);
+await P.click('#btnEdit'); await P.waitForSelector('#ed .ed-left .item'); await P.waitForTimeout(600);
+await P.click('#ed .ed-left .item >> nth=3'); await t.settle(600);
+await P.click('#ed .ed-top >> text=Deck file'); await P.click('#ed .menu >> text=Build stops from an outline');
+await P.waitForTimeout(300); await t.shot('p10-modal');
+await P.fill('#ed .ed-modal textarea', '# Hello lab\n@ lab\nFirst line\n- a bullet\n> say hi\n! right\n\n# Mice now\n@ two mice\n\n# Nowhere\n@ zzz');
+await P.click('#ed .ed-modal button:has-text("Go ahead")'); await t.settle(800);
+console.log(JSON.stringify(await P.evaluate(() => window.deck.deck.stops.slice(4, 8).map((s) => [s.title, s.scene, s.overview, s.body, s.notes, s.caption]))));
+await t.shot('p10-after');
+await P.keyboard.press('Control+k'); await P.keyboard.type('handout');
+const [dl] = await Promise.all([P.waitForEvent('download', { timeout: 150000 }), P.keyboard.press('Enter')]);
+await dl.saveAs('test/out/handout.html'); console.log('handout saved');
+console.log(t.logs.filter((l) => !/ReadPixels|GPU stall/.test(l)).join('\n') || 'no console errors');
+await t.browser.close();

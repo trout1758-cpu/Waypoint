@@ -1,0 +1,14 @@
+import { open } from './lib.mjs';
+const t = await open({ width: 1440, height: 900, reduce: true });
+const P = t.page;
+await P.waitForTimeout(1000);
+await P.click('#btnEdit'); await P.waitForSelector('#ed .ed-left .item'); await P.waitForTimeout(800);
+await P.click('#ed .tab >> text=Scenes'); await P.click('#ed .ed-left .item >> text=Presentation settings'); await P.waitForTimeout(500);
+await P.evaluate(() => { const r = document.querySelector('#ed .ed-right'); r.scrollTop = r.scrollHeight; }); await P.waitForTimeout(200);
+await P.click('#ed .stylebox >> nth=0'); await P.waitForTimeout(200);
+await t.shot('s3-styles');
+await P.click('#ed .tab >> text=Stops'); await P.click('#ed .ed-left .item >> nth=1'); await t.settle(600);
+await P.click('#ed .pan >> nth=0'); await P.waitForTimeout(300);
+await t.shot('s3-folded');
+console.log(t.logs.filter((l) => !/ReadPixels|GPU stall/.test(l)).join('\n') || 'no console errors');
+await t.browser.close();

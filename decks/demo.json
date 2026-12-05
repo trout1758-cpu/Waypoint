@@ -1,0 +1,475 @@
+{
+  "version": 2,
+  "name": "Waypoint demo",
+  "title": "One world, many places",
+  "intro": "Each place is a scene. Some stand on the floor plan, and some sit inside others, so the camera can dive in and climb back out. Press Start, or pick any number to go straight there.",
+  "spacing": 15,
+  "overview": {
+    "azimuth": 205,
+    "elevation": 44,
+    "zoom": 1
+  },
+  "assets": [],
+  "scenes": [
+    {
+      "id": "earth",
+      "label": "Earth",
+      "preset": "earth",
+      "radius": 3,
+      "place": {
+        "x": -9.2,
+        "z": -1.34
+      },
+      "objects": []
+    },
+    {
+      "id": "city",
+      "label": "City",
+      "preset": "city",
+      "parent": "earth",
+      "radius": 4.2,
+      "place": {
+        "position": [
+          -1.8387,
+          4.4165,
+          -0.2635
+        ],
+        "rotation": [
+          96.57,
+          -38.81,
+          100.41
+        ],
+        "scale": 0.0116
+      },
+      "objects": []
+    },
+    {
+      "id": "lab",
+      "label": "Lab",
+      "preset": "lab",
+      "parent": "city",
+      "radius": 2.2,
+      "place": {
+        "position": [
+          0,
+          0.02,
+          0.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.4
+      },
+      "objects": []
+    },
+    {
+      "id": "mice",
+      "label": "Two mice",
+      "preset": "mice",
+      "radius": 1.8,
+      "place": {
+        "x": -2.6,
+        "z": 13.81
+      },
+      "objects": []
+    },
+    {
+      "id": "fox",
+      "label": "Fox",
+      "preset": "fox",
+      "radius": 1.95,
+      "place": {
+        "x": 13.06,
+        "z": 11.32
+      },
+      "objects": []
+    },
+    {
+      "id": "mechanism",
+      "label": "SN2 reaction",
+      "preset": "mechanism",
+      "radius": 3.9,
+      "place": {
+        "x": 19.74,
+        "z": -2.79
+      },
+      "objects": [
+        {
+          "id": "attack",
+          "type": "arrow",
+          "name": "Lone pair attacks C",
+          "to": [
+            1.45,
+            -0.05,
+            0
+          ],
+          "bend": 0.32,
+          "width": 0.045,
+          "color": "#EE4E1B",
+          "position": [
+            -1.85,
+            2.25,
+            0
+          ],
+          "appear": {
+            "from": 1,
+            "style": "draw"
+          },
+          "until": 1,
+          "exit": "fade"
+        },
+        {
+          "id": "leave",
+          "type": "arrow",
+          "name": "C\u2013Br bond breaks",
+          "to": [
+            0.95,
+            0.1,
+            0
+          ],
+          "bend": 0.42,
+          "width": 0.045,
+          "color": "#EE4E1B",
+          "position": [
+            0.8,
+            2.05,
+            0
+          ],
+          "appear": {
+            "from": 1,
+            "style": "draw"
+          },
+          "until": 1,
+          "exit": "fade"
+        },
+        {
+          "id": "note",
+          "type": "callout",
+          "name": "Pentavalent carbon",
+          "text": "five partial bonds",
+          "lift": 0.95,
+          "lean": -0.35,
+          "size": 0.2,
+          "position": [
+            0,
+            2.15,
+            0
+          ],
+          "appear": {
+            "from": 2,
+            "style": "pop"
+          },
+          "until": 2,
+          "exit": "fade",
+          "link": {
+            "title": "Transition state",
+            "note": "Not an intermediate: it lasts about one bond vibration. Energy is highest here."
+          }
+        }
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "overview": true
+    },
+    {
+      "scene": "earth",
+      "chapter": "The world",
+      "kicker": "Big picture",
+      "title": "Start with the whole world",
+      "notes": "Let it spin for a moment. Mention that G shows every stop and ? lists the shortcuts.",
+      "body": "The camera circles the planet on its own and keeps going until you press Next. Any stop can orbit like this, sweep back and forth, pan, or hold still.",
+      "camera": {
+        "focus": [
+          0,
+          2.9,
+          0
+        ],
+        "azimuth": 0,
+        "elevation": 12,
+        "zoom": 1.05
+      },
+      "motion": {
+        "type": "orbit",
+        "speed": 7
+      }
+    },
+    {
+      "scene": "city",
+      "kicker": "Zoom in",
+      "title": "Swoop down into one place",
+      "body": "The city is a scene placed inside the Earth scene, shrunk to fit on its surface. So Next swings round the globe and dives into it, instead of flying across the floor.",
+      "camera": {
+        "focus": [
+          0,
+          0.3,
+          0.3
+        ],
+        "azimuth": 15,
+        "elevation": 38,
+        "zoom": 0.85
+      },
+      "motion": {
+        "type": "sweep",
+        "angle": 40,
+        "period": 14
+      }
+    },
+    {
+      "scene": "lab",
+      "chapter": "In the lab",
+      "kicker": "In the lab",
+      "title": "Two researchers at the bench",
+      "notes": "Double-click anything to glide in on it; R puts the view back.",
+      "body": "Placeholder caption. Scenes nest as deep as you like: this lab sits inside the city, and the building folds open as the camera goes in.",
+      "camera": {
+        "focus": [
+          0,
+          1,
+          -0.2
+        ],
+        "azimuth": 18,
+        "elevation": 13,
+        "zoom": 0.78
+      }
+    },
+    {
+      "scene": "lab",
+      "kicker": "In the lab",
+      "title": "Looking closer",
+      "caption": {
+        "position": "right"
+      },
+      "body": "Placeholder caption. A second stop in the same scene just moves the camera.",
+      "camera": {
+        "focus": [
+          0.1,
+          1.15,
+          -0.25
+        ],
+        "azimuth": -24,
+        "elevation": 10,
+        "zoom": 0.55
+      }
+    },
+    {
+      "scene": "lab",
+      "kicker": "In the lab",
+      "title": "Straight down into one dish",
+      "caption": {
+        "position": "bottom"
+      },
+      "body": "Placeholder caption. A top-down view of a single plate, close enough to see individual colonies.",
+      "camera": {
+        "focus": [
+          0.32,
+          0.93,
+          0.12
+        ],
+        "azimuth": 0,
+        "elevation": 89,
+        "zoom": 0.036
+      }
+    },
+    {
+      "scene": "city",
+      "kicker": "Back out",
+      "title": "Come back to a place you have been",
+      "body": "A stop can return to any scene. This one climbs back out of the lab to the city and takes a new angle, slowly circling.",
+      "camera": {
+        "focus": [
+          0,
+          0.4,
+          0
+        ],
+        "azimuth": -60,
+        "elevation": 26,
+        "zoom": 0.72
+      },
+      "motion": {
+        "type": "orbit",
+        "speed": -5
+      }
+    },
+    {
+      "scene": "mice",
+      "chapter": "Results",
+      "kicker": "Two mice",
+      "title": "Two mice, side by side",
+      "body": "Placeholder caption. From the city the camera travels across the floor to the next station.",
+      "camera": {
+        "focus": [
+          0,
+          0.4,
+          0
+        ],
+        "azimuth": 0,
+        "elevation": 22,
+        "zoom": 0.72
+      }
+    },
+    {
+      "scene": "mice",
+      "kicker": "Two mice",
+      "title": "A measurement for each",
+      "state": 1,
+      "body": "Placeholder caption. A bar chart slides in above both mice and settles. Swap the bar heights for your own values.",
+      "camera": {
+        "focus": [
+          0,
+          0.82,
+          0
+        ],
+        "azimuth": 0,
+        "elevation": 9,
+        "zoom": 0.86
+      }
+    },
+    {
+      "scene": "fox",
+      "kicker": "Animated model",
+      "title": "A model that brings its own motion",
+      "state": 1,
+      "body": "This fox is a model file with three animation clips. This stop plays the walk while the camera orbits the other way. Fox by PixelMannen, rigged by tomkranis, glTF by AsoboStudio and scurest, under CC BY 4.0.",
+      "camera": {
+        "focus": [
+          0,
+          0.55,
+          0
+        ],
+        "azimuth": 14,
+        "elevation": 16,
+        "zoom": 1.05
+      },
+      "motion": {
+        "type": "orbit",
+        "speed": -9
+      }
+    },
+    {
+      "scene": "fox",
+      "kicker": "Animated model",
+      "title": "And pick up the pace",
+      "state": 2,
+      "body": "Same scene, next state: the run clip, with the camera panning side to side instead.",
+      "camera": {
+        "focus": [
+          0,
+          0.55,
+          0
+        ],
+        "azimuth": -30,
+        "elevation": 24,
+        "zoom": 0.95
+      },
+      "motion": {
+        "type": "pan",
+        "distance": 1.2,
+        "period": 9
+      }
+    },
+    {
+      "scene": "mechanism",
+      "chapter": "Chemistry",
+      "kicker": "Mechanism",
+      "title": "A state for every stop",
+      "body": "Hydroxide on the left, bromomethane on the right. This scene stores one arrangement per state, and Next plays the change between them.",
+      "camera": {
+        "focus": [
+          0,
+          1.75,
+          0
+        ],
+        "azimuth": 0,
+        "elevation": 12,
+        "zoom": 1
+      }
+    },
+    {
+      "scene": "mechanism",
+      "kicker": "Mechanism",
+      "title": "Backside attack",
+      "state": 1,
+      "notes": "The curly arrows draw themselves in: an arrow object with the \"Draw in\" entrance.",
+      "body": "The nucleophile approaches carbon from the side opposite bromine, in line with the C\u2013Br bond.",
+      "camera": {
+        "focus": [
+          -0.5,
+          1.75,
+          0
+        ],
+        "azimuth": -18,
+        "elevation": 12,
+        "zoom": 0.8
+      }
+    },
+    {
+      "scene": "mechanism",
+      "kicker": "Mechanism",
+      "title": "Transition state",
+      "state": 2,
+      "notes": "The callout is clickable (the pulsing ring): it opens a note card.",
+      "body": "Carbon is briefly bonded to five atoms. Its bonds to oxygen and bromine are both partial, and the three hydrogens sit flat in one plane.",
+      "camera": {
+        "focus": [
+          0,
+          1.75,
+          0
+        ],
+        "azimuth": 16,
+        "elevation": 9,
+        "zoom": 0.6
+      },
+      "motion": {
+        "type": "sweep",
+        "angle": 24,
+        "period": 10
+      }
+    },
+    {
+      "scene": "mechanism",
+      "kicker": "Mechanism",
+      "title": "Inversion",
+      "state": 3,
+      "body": "The C\u2013O bond completes and bromide leaves. The hydrogens have flipped to the far side, like an umbrella turning inside out.",
+      "camera": {
+        "focus": [
+          0.5,
+          1.75,
+          0
+        ],
+        "azimuth": 0,
+        "elevation": 12,
+        "zoom": 0.95
+      }
+    },
+    {
+      "scene": "earth",
+      "chapter": "Wrap-up",
+      "kicker": "Big picture",
+      "title": "End where you started",
+      "caption": {
+        "position": "center",
+        "size": "l"
+      },
+      "body": "Back to the whole world, from the other side. Press Next to return to the start.",
+      "camera": {
+        "focus": [
+          0,
+          2.9,
+          0
+        ],
+        "azimuth": 200,
+        "elevation": 20,
+        "zoom": 1.2
+      },
+      "motion": {
+        "type": "orbit",
+        "speed": 5
+      }
+    }
+  ]
+}
