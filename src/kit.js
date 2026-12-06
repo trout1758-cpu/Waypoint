@@ -162,50 +162,6 @@ const Kit = (() => {
 
   // A jointed figure about 1.8 units tall, feet at y = 0, facing +Z.
   // Joints are in figure.userData.joints: hips spine head shL shR elL elR hipL hipR knL knR.
-  const POSES = {
-    stand:   { shL: [0, 0, -7], shR: [0, 0, 7], elL: [-8, 0, 0], elR: [-8, 0, 0] },
-    wave:    { shL: [0, 0, -7], elL: [-8, 0, 0], shR: [0, 0, 138], elR: [0, 0, 30], head: [0, 0, -5] },
-    think:   { shR: [-40, 0, -14], elR: [-125, 0, 0], shL: [-22, 0, 14], elL: [-80, 0, 28], head: [9, 0, 0] },
-    sit:     { hips: 0.5, hipL: [-88, 0, -5], hipR: [-88, 0, 5], knL: [88, 0, 0], knR: [88, 0, 0], shL: [-28, 0, -6], shR: [-28, 0, 6], elL: [-42, 0, 0], elR: [-42, 0, 0] },
-    display: { shL: [0, 0, -38], elL: [0, 0, 84], shR: [0, 0, 9], elR: [-10, 0, 0], hipL: [-5, 0, -3], hipR: [0, 0, 5], head: [0, 16, 0] },
-  };
-  function setPose(fig, pose) {
-    const P = typeof pose === 'string' ? POSES[pose] : pose, J = fig.userData.joints;
-    for (const k in P) {
-      if (k === 'hips') J.hips.position.y = P.hips;
-      else J[k].rotation.set(P[k][0] * DEG, P[k][1] * DEG, P[k][2] * DEG);
-    }
-    return fig;
-  }
-  function mannequin(p, o = {}) {
-    const col = o.color || c.wood, jc = o.joint || col, J = {};
-    const root = group(p, o);
-    const limb = (parent, name, at, len, r) => {
-      const piv = group(parent, { at });
-      sphere(piv, { r: r * 1.12, color: jc });
-      capsule(piv, { r, len: len - 2 * r, at: [0, -len / 2, 0], color: col });
-      J[name] = piv;
-      return piv;
-    };
-    const hips = J.hips = group(root, { at: [0, 0.93, 0] });
-    sphere(hips, { r: 0.2, squash: [0.84, 0.54, 0.6], color: col });
-    const spine = J.spine = group(hips, { at: [0, 0.05, 0] });
-    cyl(spine, { r: 0.115, rTop: 0.185, h: 0.44, at: [0, 0.24, 0], color: col }).scale.z *= 0.68;
-    cyl(spine, { r: 0.045, h: 0.12, at: [0, 0.5, 0], color: jc });
-    const head = J.head = group(spine, { at: [0, 0.55, 0] });
-    sphere(head, { r: 0.2, squash: [0.53, 0.67, 0.58], at: [0, 0.115, 0], color: col });
-    for (const [s, n] of [[-1, 'L'], [1, 'R']]) {
-      const sh = limb(spine, 'sh' + n, [s * 0.235, 0.4, 0], 0.3, 0.045);
-      const el = limb(sh, 'el' + n, [0, -0.3, 0], 0.27, 0.04);
-      sphere(el, { r: 0.052, at: [0, -0.3, 0], color: jc });
-      const hip = limb(hips, 'hip' + n, [s * 0.09, -0.05, 0], 0.43, 0.066);
-      const kn = limb(hip, 'kn' + n, [0, -0.43, 0], 0.41, 0.054);
-      box(kn, { size: [0.1, 0.06, 0.22], at: [0, -0.42, 0.055], color: jc });
-    }
-    root.userData.joints = J;
-    return setPose(root, o.pose || 'stand');
-  }
-
   // Small maths helpers for scene animation.
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const smooth = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
@@ -227,5 +183,5 @@ const Kit = (() => {
   return { THREE: T, c, mat, model, play, use: (r) => Models.use(r), onModelError: (fn) => Models.onError(fn),
            registerFiles: (files) => Models.register(files),
            acceptFiles: Models.formats.map((e) => '.' + e).concat(['.bin', '.mtl', '.png', '.jpg', '.jpeg', '.webp']).join(','), group, box, sphere, cyl, cone, capsule, torus, ico, wall, lathe, tube, rod, setRod, dashRod,
-           swarm, moveSwarm, label, mannequin, setPose, clamp, smooth, fract, rand, mix, track };
+           swarm, moveSwarm, label, clamp, smooth, fract, rand, mix, track };
 })();

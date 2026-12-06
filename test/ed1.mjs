@@ -24,27 +24,28 @@ const jump = await P.evaluate(() => [window.deck.flying, window.deck.current]);
 console.log('80ms after clicking stop 8: flying', jump[0], 'current', jump[1]);
 check(!jump[0] && jump[1] === 7, 'clicking stop 8 did not jump straight there');
 
-// Scenes tab → Lab → Add object → Scientist.
+// Scenes tab → On the platform → Add object → Sphere.
 await P.click('#ed .tab >> text=Scenes'); await P.waitForTimeout(300);
-await P.click('#ed .ed-left .item >> text=Lab'); await t.settle(1500);
+await P.click('#ed .ed-left .item >> text=On the platform'); await t.settle(1500);
 await P.click('#ed .ed-right >> text=+ Add object'); await P.waitForTimeout(200);
-await P.click('#ed .menu >> text=Scientist'); await t.settle(1500);
+await P.click('#ed .menu >> text=Sphere'); await t.settle(1500);
 await t.shot('ed1-added');
-const objs = () => P.evaluate(() => window.deck.deck.scenes.find((s) => s.id === 'lab').objects || []);
+const objs = () => P.evaluate(() => window.deck.deck.scenes.find((s) => s.id === 'core').objects || []);
+const n0 = 7;
 const added = await objs();
 console.log('lab objects', added.map((o) => o.type).join(','));
-check(added.length === 1 && added[0].type === 'scientist', 'Scientist was not added to the lab');
+check(added.length === n0 + 1 && added[n0].type === 'sphere', 'Sphere was not added to the scene');
 
 const px = P.locator('#ed .ed-right .vec input').first();
 await px.fill('0.8'); await px.dispatchEvent('change'); await P.waitForTimeout(800);
-const moved = (await objs())[0].position;
+const moved = (await objs())[n0].position;
 console.log('after move', JSON.stringify(moved));
 check(moved && moved[0] === 0.8, 'typing x = 0.8 did not move the object');
 
 await P.click('#ed .ed-top [aria-label="Undo"]'); await P.waitForTimeout(500);
-check((await objs())[0].position[0] !== 0.8, 'first undo did not undo the move');
+check((await objs())[n0].position[0] !== 0.8, 'first undo did not undo the move');
 await P.click('#ed .ed-top [aria-label="Undo"]'); await P.waitForTimeout(800);
-check((await objs()).length === 0, 'second undo did not remove the added object');
+check((await objs()).length === n0, 'second undo did not remove the added object');
 console.log('status', await P.textContent('#ed .ed-status'));
 await t.shot('ed1-undo');
 console.log(errorsOf(t));

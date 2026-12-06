@@ -8,7 +8,7 @@ await P.waitForTimeout(1500);
 await P.click('#btnEdit');
 await P.waitForSelector('#ed .ed-left .item');
 
-// Stop 2 (Earth): drag in the view, then save that as the stop's camera.
+// Stop 2 (Shapes): drag in the view, then save that as the stop's camera.
 await P.click('#ed .ed-left .item >> nth=1'); await t.settle(1200);
 const cam0 = await P.evaluate(() => JSON.stringify(window.deck.deck.stops[1].camera));
 await P.mouse.move(800, 450); await P.mouse.down(); await P.mouse.move(650, 400, { steps: 6 }); await P.mouse.up();
@@ -16,28 +16,29 @@ await P.click('#ed .ed-right >> text=Save this camera view'); await P.waitForTim
 const cam1 = await P.evaluate(() => JSON.stringify(window.deck.deck.stops[1].camera));
 console.log('stop 2 camera', cam0, '→', cam1);
 check(cam0 !== cam1, 'Save this camera view did not change the stop camera');
-await t.shot('ed2-stop-earth');
+await t.shot('ed2-stop-shapes');
 
-// Lab sits inside City inside Earth: hide the surroundings.
-await P.click('#ed .tab >> text=Scenes'); await P.click('#ed .ed-left .item >> text=Lab'); await t.settle(1500);
+// “On the platform” sits inside “On the pedestal” inside Shapes: hide the surroundings.
+await P.click('#ed .tab >> text=Scenes'); await P.click('#ed .ed-left .item >> text=On the platform'); await t.settle(1500);
 await P.click('#ed .ed-right button[title="Show or hide the scenes this one sits inside"]'); await P.waitForTimeout(800);
-const vis = await P.evaluate(() => ['earth', 'city', 'lab'].map((id) => { const g = window.deck.groupOf(id); return g ? g.visible : null; }));
-console.log('visible earth/city/lab', JSON.stringify(vis));
-check(vis[2] === true && (vis[0] === false || vis[1] === false), 'Hide surroundings did not hide Earth/City');
+const vis = await P.evaluate(() => ['shapes', 'inside', 'core'].map((id) => { const g = window.deck.groupOf(id); return g ? g.visible : null; }));
+console.log('visible shapes/inside/core', JSON.stringify(vis));
+check(vis[2] === true && (vis[0] === false || vis[1] === false), 'Hide surroundings did not hide the outer scenes');
 await t.shot('ed2-lab-alone');
 await P.click('#ed .ed-right button[title="Show or hide the scenes this one sits inside"]'); await P.waitForTimeout(400);
 
-// Place City by clicking a spot on Earth.
-await P.click('#ed .ed-left .item >> text=City'); await t.settle(1500);
+// Place “On the pedestal” by clicking a spot in Shapes.
+await P.click('#ed .ed-left .item >> text=On the pedestal'); await t.settle(1500);
 await P.evaluate(() => { const d = [...document.querySelectorAll('#ed .ed-right details.sec')].find((x) => /Where it is/i.test(x.querySelector('summary').textContent)); if (d) d.open = true; });
-await P.click('#ed .ed-right >> text=Click a spot on Earth'); await t.settle(1800);
+await P.click('#ed .ed-right >> text=Click a spot on Shapes'); await t.settle(1800);
 await t.shot('ed2-pick-before');
-const before = await P.evaluate(() => JSON.stringify(window.deck.deck.scenes.find((s) => s.id === 'city').place));
-const r = await P.evaluate(() => { const b = window.deck.canvas.getBoundingClientRect(); return [b.x + b.width * 0.62, b.y + b.height * 0.35]; });
+const before = await P.evaluate(() => JSON.stringify(window.deck.deck.scenes.find((s) => s.id === 'inside').place));
+// Aim at the sphere in Shapes, so the click lands on the scene's surface.
+const r = await P.evaluate(() => { const D = window.deck, n = D.nodeOf('shapes', 1), v = n.getWorldPosition(new D.THREE.Vector3()).project(D.camera), b = D.canvas.getBoundingClientRect(); return [b.left + (v.x + 1) / 2 * b.width, b.top + (1 - v.y) / 2 * b.height]; });
 await P.mouse.click(r[0], r[1]); await P.waitForTimeout(1200);
-const after = await P.evaluate(() => JSON.stringify(window.deck.deck.scenes.find((s) => s.id === 'city').place));
-console.log('city place changed:', before !== after);
-check(before !== after, 'clicking a spot on Earth did not move City');
+const after = await P.evaluate(() => JSON.stringify(window.deck.deck.scenes.find((s) => s.id === 'inside').place));
+console.log('inside place changed:', before !== after);
+check(before !== after, 'clicking a spot in Shapes did not move the nested scene');
 await t.shot('ed2-pick-after');
 
 // File → Save a copy: without a downloads service it shows the deck as text.

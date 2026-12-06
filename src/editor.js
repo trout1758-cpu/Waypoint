@@ -831,7 +831,7 @@ export async function open(api, env) {
       textField('Name', () => d.label || '', (v) => { d.label = v; }, { relist: true, apply: {} }),
       h('div', { class: 'acts' }, btn('Look at it', () => api.viewScene(id)), btn('Add a stop for this scene', () => addStopFor(id))),
       h('h3', { text: 'What it contains' }),
-      selectField('Ready-made content', presetOpts, () => d.preset || '', (v) => { if (v) { d.preset = v; if (!d.radius && Presets[v]) d.radius = Presets[v].radius; } else delete d.preset; }, { apply: { scenes: [id] } }),
+      Object.keys(Presets).length ? selectField('Ready-made content', presetOpts, () => d.preset || '', (v) => { if (v) { d.preset = v; if (!d.radius && Presets[v]) d.radius = Presets[v].radius; } else delete d.preset; }, { apply: { scenes: [id] } }) : null,
       pre ? h('p', { class: 'sub', text: pre.about }) : null,
       objectList(id),
       ...statesSection(id),
@@ -911,16 +911,6 @@ export async function open(api, env) {
       put(textField('Bar heights, separated by commas', () => (o.values || []).join(', '), (v) => { o.values = v.split(/[,\s]+/).map(Number).filter(Number.isFinite); }, { apply: rebuild, hint: 'In scene units. 1 is about a metre in a human-sized scene.' }),
         textField('Colours, separated by commas', () => [].concat(o.colors || []).join(', '), (v) => { o.colors = v.split(/[,\s]+/).filter((c) => /^#[0-9a-f]{3,8}$/i.test(c)); }, { apply: rebuild, hint: 'One colour for all bars, or several to split them into groups.' }),
         numField('Bar width', () => o.barWidth ?? 0.16, (v) => { o.barWidth = Math.max(0.01, v); }, { step: 0.02, apply: rebuild }));
-    } else if (t === 'scientist') {
-      put(colorField('Shirt', () => o.shirt, (v) => { o.shirt = v; }, { apply: rebuild }), colorField('Trousers', () => o.trousers, (v) => { o.trousers = v; }, { apply: rebuild }),
-        colorField('Hair', () => o.hair, (v) => { o.hair = v; }, { apply: rebuild }), colorField('Skin', () => o.skin, (v) => { o.skin = v; }, { apply: rebuild }),
-        checkField('Long hair', () => o.longHair, (v) => { o.longHair = v; }, { apply: rebuild }),
-        selectField('Pose', Objects.POSES.map((p) => [p, p[0].toUpperCase() + p.slice(1)]), () => o.pose || 'stand', (v) => { o.pose = v; }, { apply: rebuild }));
-    } else if (t === 'mouse') {
-      put(colorField('Fur', () => o.fur, (v) => { o.fur = v; }, { apply: rebuild }), checkField('Black patch on its back', () => o.patch, (v) => { o.patch = v; }, { apply: rebuild }));
-    } else if (t === 'mannequin') {
-      put(colorField('Colour', () => o.color, (v) => { o.color = v; }, { apply: rebuild }),
-        selectField('Pose', ['stand', 'wave', 'think', 'sit', 'display'].map((p) => [p, p[0].toUpperCase() + p.slice(1)]), () => o.pose || 'stand', (v) => { o.pose = v; }, { apply: rebuild }));
     } else if (t === 'linechart') {
       put(textField('Values, separated by commas', () => (o.values || []).join(', '), (v) => { o.values = v.split(/[,\s]+/).map(Number).filter(Number.isFinite); }, { apply: rebuild, hint: 'Heights in scene units.' }),
         textField('Labels under the points (commas)', () => o.labels || '', (v) => { o.labels = v; }, { apply: rebuild, placeholder: '2021, 2022, 2023' }),
@@ -995,7 +985,7 @@ export async function open(api, env) {
         checkField('Show hydrogens', () => o.hydrogens !== false, (v) => { o.hydrogens = v; }, { apply: rebuild }),
         numField('Size (largest width)', () => o.fit ?? 1, (v) => { o.fit = Math.max(0.05, v); }, { step: 0.1, apply: rebuild }));
     } else if (t === 'model') {
-      const files = [['', 'Choose…'], ['models/fox.json', 'Fox (sample)'], ...(deck.assets || []).map((a) => ['/_blob/' + a.id, a.name]), ...localModels.map((m) => [m.key, m.name + ' (this visit only)'])];
+      const files = [['', 'Choose…'], ...(deck.assets || []).map((a) => ['/_blob/' + a.id, a.name]), ...localModels.map((m) => [m.key, m.name + ' (this visit only)'])];
       if (o.src && !files.some(([v]) => v === o.src)) files.push([o.src, o.src]);
       put(selectField('File', files, () => o.src || '', (v) => { o.src = v; }, { apply: rebuild }),
         h('div', { class: 'acts' }, btn('Upload a model file…', () => pickModelFile(id, i))),
@@ -1754,7 +1744,7 @@ export async function open(api, env) {
       add('Delete this stop', 'Stops', () => delStop(i));
       add('Use the current view for this stop', 'Stops', () => useView(i));
       add('Copy this stop’s view', 'Stops', () => { viewClip = { scene: st.scene, overview: !!st.overview, camera: JSON.parse(JSON.stringify(st.overview ? deck.overview || {} : st.camera || {})), motion: st.motion ? JSON.parse(JSON.stringify(st.motion)) : null }; api.toast('View copied. Use “Paste the copied view” on another stop.'); });
-      if (viewClip) add('Paste the copied view into this stop', 'Stops', () => commit(() => { if (viewClip.overview) { st.overview = true; delete st.scene; } else { st.scene = viewClip.scene; delete st.overview; st.camera = JSON.parse(JSON.stringify(viewClip.camera)); } if (viewClip.motion) st.motion = JSON.parse(JSON.stringify(viewClip.motion)); }, { light: true }));
+      if (viewClip) add('Paste the copied view into this stop', 'Stops', () => { commit(() => { if (viewClip.overview) { st.overview = true; delete st.scene; } else { st.scene = viewClip.scene; delete st.overview; st.camera = JSON.parse(JSON.stringify(viewClip.camera)); } if (viewClip.motion) st.motion = JSON.parse(JSON.stringify(viewClip.motion)); }, { light: true }); api.flyTo(i, { instant: true, quiet: true }); thumbs.delete(i); wantSnap(i); });
       add('Move this stop up', 'Stops', () => moveStop(i, i - 1)); add('Move this stop down', 'Stops', () => moveStop(i, i + 1));
       api.transitions.forEach((tr) => add('Arrive by ' + TRANSITION_INFO[tr].label.toLowerCase() + ' (stop ' + (i + 1) + ')', 'Transition', () => commit(() => { if (tr === 'auto') delete st.transition; else st.transition = Object.assign({}, st.transition, { type: tr }); }, { light: true })));
       Object.entries(MOTION_INFO).forEach(([k, v]) => add('Camera motion: ' + v.label, 'Motion', () => commit(() => { if (k === 'none') delete st.motion; else { st.motion = { type: k }; (v.fields || []).forEach(([key, , def]) => { st.motion[key] = def; }); } }, { light: true })));

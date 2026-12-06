@@ -7,7 +7,7 @@ await t.shot('s1-present');
 await P.click('#btnEdit'); await P.waitForSelector('#ed .ed-left .item'); await P.waitForTimeout(800);
 await P.click('#ed .ed-left .item >> nth=3'); await t.settle(800);
 await t.shot('s1-stop');
-const tt = await P.evaluate(() => { const e = [...document.querySelectorAll('#overlay .ov-el')].find((x) => /researchers/.test(x.textContent)); const r = e.getBoundingClientRect(); return [r.x + 40, r.y + r.height / 2]; });
+const tt = await P.evaluate(() => { const e = [...document.querySelectorAll('#overlay .ov-el')].find((x) => /level down/.test(x.textContent)); const r = e.getBoundingClientRect(); return [r.x + 40, r.y + r.height / 2]; });
 await P.mouse.click(tt[0], tt[1]); await P.waitForTimeout(400);
 await t.shot('s1-selected');
 await P.mouse.move(tt[0], tt[1]); await P.mouse.down(); await P.mouse.move(tt[0] + 120, tt[1] - 200, { steps: 6 }); await P.mouse.up(); await P.waitForTimeout(300);
@@ -18,8 +18,7 @@ await P.keyboard.type('A new heading'); await P.keyboard.press('Escape'); await 
 await t.shot('s1-heading');
 // edit the Heading style colour via the style box
 await P.keyboard.press('Escape');
-// toggle an object off at this stop (lab has no objects; use mechanism stop later)
-await P.click('#ed .tab >> text=Scenes'); await P.click('#ed .ed-left .item >> text=SN2 reaction'); await t.settle(800);
+await P.click('#ed .tab >> text=Scenes'); await P.click('#ed .ed-left .item >> text=Steps'); await t.settle(800);
 await t.shot('s1-scene');
 await P.click('#ed .tab >> text=Stops'); await P.click('#ed .ed-left .item >> nth=13'); await t.settle(800);
 await t.shot('s1-mechstop');

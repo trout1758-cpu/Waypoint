@@ -24,15 +24,6 @@ const Objects = (() => {
     gem: () => keep('gem', () => new T.IcosahedronGeometry(0.5, 0)),
     pyramid: () => keep('pyramid', () => new T.CylinderGeometry(0, 0.5, 1, 4)),
   };
-  const SCI_POSES = {
-    stand: {},
-    point: { shR: [-80, 0, 10], elR: [-10, 0, 0], head: [0, -10, 0] },
-    think: { shR: [-40, 0, -10], elR: [-115, 0, 0], head: [10, 0, 0] },
-    hold: { shR: [-38, 0, 14], elR: [-95, 0, 0], head: [-6, -14, 0] },
-    lean: { spine: [14, 0, 0], head: [20, 0, 0], shL: [-40, 0, -8], elL: [-50, 0, 0], shR: [-40, 0, 8], elR: [-50, 0, 0] },
-    wave: { shR: [0, 0, 140], elR: [0, 0, 30] },
-  };
-
   // What the editor offers, grouped, with the fields each type shows.
   const TYPES = {
     box: { label: 'Box', group: 'Shapes', size: [1, 1, 1] },
@@ -45,9 +36,6 @@ const Objects = (() => {
     gem: { label: 'Gem', group: 'Shapes', size: [1, 1, 1] },
     text: { label: 'Text label', group: 'Labels', defaults: { text: 'Label', size: 0.3 } },
     bars: { label: 'Bar chart', group: 'Labels', defaults: { values: [0.4, 0.7, 0.5, 0.9], colors: ['#6C7F9B', '#EE4E1B'] } },
-    scientist: { label: 'Scientist', group: 'Figures', defaults: { shirt: '#2A9D97', trousers: '#C9CDD3', hair: '#3A2A20', skin: '#E2B48F', longHair: false, pose: 'stand' } },
-    mouse: { label: 'Mouse', group: 'Figures', defaults: { fur: '#D9DDE3', patch: false } },
-    mannequin: { label: 'Mannequin', group: 'Figures', defaults: { color: '#D9BE9C', pose: 'stand' } },
     linechart: { label: 'Line chart', group: 'Labels', defaults: { values: [0.3, 0.5, 0.45, 0.8, 1.1], labels: '', width: 2, color: '#EE4E1B', thickness: 0.035 } },
     donut: { label: 'Donut chart', group: 'Labels', defaults: { values: [45, 30, 25], colors: ['#EE4E1B', '#2B7BD8', '#9AA6B6'], radius: 0.7, hole: 0.45, height: 0.18 } },
     sign: { label: 'Sign (flat text)', group: 'Labels', defaults: { text: 'Headline\nA second line', size: 0.3, color: '#13233A', fill: '#FFFFFF', font: 'display' } },
@@ -348,13 +336,6 @@ const Objects = (() => {
     switch (d.type) {
       case 'text': return k.label(null, { text: String(d.text ?? ''), size: d.size ?? 0.3, fill: d.fill || '#FFFFFF', color: d.color || '#13233A' });
       case 'bars': return bars(k, d);
-      case 'scientist': {
-        const f = scientist(k, null, { shirt: d.shirt, trousers: d.trousers, hair: d.hair, skin: d.skin, longHair: !!d.longHair, slim: !!d.longHair, glove: d.glove });
-        pose(f, SCI_POSES[d.pose] || {});
-        return f;
-      }
-      case 'mouse': return mouse(k, null, { fur: d.fur, patch: !!d.patch });
-      case 'mannequin': return k.mannequin(null, { color: d.color, pose: d.pose || 'stand' });
       case 'sign': return sign(k, d);
       case 'linechart': return linechart(k, d);
       case 'donut': return donut(k, d);
@@ -545,5 +526,5 @@ const Objects = (() => {
   const STYLES = [['draw', 'Draw in (arrows)'], ['instant', 'Just appear'], ['fade', 'Fade in'], ['grow', 'Grow'], ['pop', 'Pop'], ['drop', 'Drop in from above'], ['rise', 'Rise from below'], ['slide-left', 'Slide in from the left'], ['slide-right', 'Slide in from the right'], ['spin', 'Spin in']];
   const EXITS = [['draw', 'Draw out (arrows)'], ['instant', 'Just disappear'], ['fade', 'Fade out'], ['grow', 'Shrink away'], ['pop', 'Pop away'], ['drop', 'Fly up and away'], ['rise', 'Sink down'], ['slide-left', 'Slide out to the left'], ['slide-right', 'Slide out to the right'], ['spin', 'Spin away']];
 
-  return { STYLES, EXITS, TYPES, POSES: Object.keys(SCI_POSES), SAMPLES, parseMolecule, build, animate, moving, applyTransform };
+  return { STYLES, EXITS, TYPES, SAMPLES, parseMolecule, build, animate, moving, applyTransform };
 })();

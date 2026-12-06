@@ -19,7 +19,7 @@ for (const [label, type] of Object.entries(kinds)) {
   const samples = [];
   for (let k = 0; k < 6; k++) {
     await P.waitForTimeout(220);
-    samples.push(await P.evaluate(() => { const fx = +getComputedStyle(document.getElementById('fx')).opacity, g = window.deck.groupOf('mice'); return fx.toFixed(2) + '/' + (g ? g.scale.x.toFixed(2) : '-'); }));
+    samples.push(await P.evaluate(() => { const fx = +getComputedStyle(document.getElementById('fx')).opacity, g = window.deck.groupOf('growth'); return fx.toFixed(2) + '/' + (g ? g.scale.x.toFixed(2) : '-'); }));
   }
   const saved = await P.evaluate(() => window.deck.deck.stops[7].transition);
   console.log(label.padEnd(10), samples.join(' '), '→', JSON.stringify(saved));

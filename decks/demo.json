@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "name": "Waypoint demo",
-  "title": "One world, many places",
-  "intro": "Each place is a scene. Some stand on the floor plan, and some sit inside others, so the camera can dive in and climb back out. Press Start, or pick any number to go straight there.",
+  "name": "Waypoint example",
+  "title": "Shapes, charts and states",
+  "intro": "Each place is a scene built from simple objects. Scenes can sit inside each other, and each stop can show a scene in a different state.",
   "spacing": 15,
   "overview": {
     "azimuth": 205,
@@ -12,160 +12,934 @@
   "assets": [],
   "scenes": [
     {
-      "id": "earth",
-      "label": "Earth",
-      "preset": "earth",
+      "id": "shapes",
+      "label": "Shapes",
       "radius": 3,
       "place": {
         "x": -9.2,
         "z": -1.34
       },
-      "objects": []
+      "objects": [
+        {
+          "id": "pedestal",
+          "type": "box",
+          "name": "Pedestal",
+          "position": [
+            0,
+            0.8,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1.6,
+            1.6,
+            1.6
+          ],
+          "color": "#C5CDD8",
+          "lowPoly": true
+        },
+        {
+          "id": "ball",
+          "type": "sphere",
+          "name": "Sphere",
+          "position": [
+            -2,
+            0.4,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.8,
+            0.8,
+            0.8
+          ],
+          "color": "#2B7BD8",
+          "lowPoly": true
+        },
+        {
+          "id": "cone",
+          "type": "cone",
+          "name": "Cone",
+          "position": [
+            2,
+            0.5,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "color": "#EE4E1B",
+          "lowPoly": true
+        },
+        {
+          "id": "ring",
+          "type": "torus",
+          "name": "Ring",
+          "position": [
+            -1.9,
+            0.75,
+            -1.3
+          ],
+          "rotation": [
+            90,
+            0,
+            0
+          ],
+          "scale": [
+            1.4,
+            1.4,
+            1.4
+          ],
+          "color": "#F2B632",
+          "lowPoly": true
+        },
+        {
+          "id": "gem",
+          "type": "gem",
+          "name": "Gem",
+          "position": [
+            2.1,
+            0.9,
+            -1.1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "color": "#2A9D97",
+          "lowPoly": true,
+          "spin": 25,
+          "bob": 0.08
+        },
+        {
+          "id": "drum",
+          "type": "cylinder",
+          "name": "Cylinder",
+          "position": [
+            0,
+            0.35,
+            2.1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.7,
+            0.7,
+            0.7
+          ],
+          "color": "#6C7F9B",
+          "lowPoly": true
+        }
+      ]
     },
     {
-      "id": "city",
-      "label": "City",
-      "preset": "city",
-      "parent": "earth",
-      "radius": 4.2,
-      "place": {
-        "position": [
-          -1.8387,
-          4.4165,
-          -0.2635
-        ],
-        "rotation": [
-          96.57,
-          -38.81,
-          100.41
-        ],
-        "scale": 0.0116
-      },
-      "objects": []
-    },
-    {
-      "id": "lab",
-      "label": "Lab",
-      "preset": "lab",
-      "parent": "city",
+      "id": "inside",
+      "label": "On the pedestal",
+      "parent": "shapes",
       "radius": 2.2,
       "place": {
         "position": [
           0,
-          0.02,
-          0.1
+          1.6,
+          0
         ],
         "rotation": [
           0,
           0,
           0
         ],
-        "scale": 0.4
+        "scale": 0.32
       },
-      "objects": []
+      "objects": [
+        {
+          "id": "platform",
+          "type": "cylinder",
+          "name": "Platform",
+          "position": [
+            0,
+            0.15,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            2.4,
+            0.3,
+            2.4
+          ],
+          "color": "#E4E8EE"
+        },
+        {
+          "id": "tower1",
+          "type": "pyramid",
+          "name": "Pyramid",
+          "position": [
+            -1.5,
+            0.5,
+            -0.6
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "color": "#6C7F9B",
+          "lowPoly": true
+        },
+        {
+          "id": "tower2",
+          "type": "capsule",
+          "name": "Capsule",
+          "position": [
+            1.5,
+            0.75,
+            -0.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "color": "#2B7BD8",
+          "lowPoly": true
+        },
+        {
+          "id": "sign",
+          "type": "sign",
+          "name": "Sign",
+          "text": "A scene\ninside a scene",
+          "size": 0.22,
+          "font": "display",
+          "color": "#13233A",
+          "fill": "#FFFFFF",
+          "position": [
+            0,
+            0.05,
+            1.7
+          ],
+          "rotation": [
+            -60,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ]
     },
     {
-      "id": "mice",
-      "label": "Two mice",
-      "preset": "mice",
-      "radius": 1.8,
+      "id": "core",
+      "label": "On the platform",
+      "parent": "inside",
+      "radius": 1.6,
+      "place": {
+        "position": [
+          0,
+          0.3,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.45
+      },
+      "objects": [
+        {
+          "id": "block0",
+          "type": "box",
+          "name": "Block 1",
+          "position": [
+            1.1,
+            0.25,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "color": "#EE4E1B",
+          "lowPoly": true
+        },
+        {
+          "id": "block1",
+          "type": "box",
+          "name": "Block 2",
+          "position": [
+            0.5500000000000002,
+            0.25,
+            0.9526279441628825
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "color": "#F2B632",
+          "lowPoly": true
+        },
+        {
+          "id": "block2",
+          "type": "box",
+          "name": "Block 3",
+          "position": [
+            -0.5499999999999998,
+            0.25,
+            0.9526279441628827
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "color": "#2A9D97",
+          "lowPoly": true
+        },
+        {
+          "id": "block3",
+          "type": "box",
+          "name": "Block 4",
+          "position": [
+            -1.1,
+            0.25,
+            1.3471114790620887e-16
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "color": "#2B7BD8",
+          "lowPoly": true
+        },
+        {
+          "id": "block4",
+          "type": "box",
+          "name": "Block 5",
+          "position": [
+            -0.5500000000000005,
+            0.25,
+            -0.9526279441628824
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "color": "#6C7F9B",
+          "lowPoly": true
+        },
+        {
+          "id": "block5",
+          "type": "box",
+          "name": "Block 6",
+          "position": [
+            0.5500000000000002,
+            0.25,
+            -0.9526279441628825
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "color": "#C5CDD8",
+          "lowPoly": true
+        },
+        {
+          "id": "centre",
+          "type": "gem",
+          "name": "Centre",
+          "position": [
+            0,
+            0.55,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.7,
+            0.7,
+            0.7
+          ],
+          "color": "#13233A",
+          "lowPoly": true,
+          "spin": 30
+        }
+      ]
+    },
+    {
+      "id": "growth",
+      "label": "Growth",
+      "radius": 2.6,
       "place": {
         "x": -2.6,
         "z": 13.81
       },
-      "objects": []
+      "states": [
+        {
+          "name": "Empty"
+        },
+        {
+          "name": "Bars"
+        },
+        {
+          "name": "Trend"
+        }
+      ],
+      "objects": [
+        {
+          "id": "bars",
+          "type": "bars",
+          "name": "Bar chart",
+          "values": [
+            0.5,
+            0.8,
+            1.1,
+            1.6,
+            2.1
+          ],
+          "colors": [
+            "#9AA6B6",
+            "#EE4E1B"
+          ],
+          "barWidth": 0.34,
+          "gap": 0.14,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "appear": {
+            "style": "grow"
+          },
+          "states": {
+            "0": {
+              "hidden": true
+            }
+          }
+        },
+        {
+          "id": "trend",
+          "type": "linechart",
+          "name": "Trend",
+          "values": [
+            0.7,
+            1,
+            1.3,
+            1.8,
+            2.3
+          ],
+          "labels": "2021, 2022, 2023, 2024, 2025",
+          "width": 2.4,
+          "color": "#13233A",
+          "thickness": 0.035,
+          "position": [
+            0,
+            0.2,
+            0.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "appear": {
+            "style": "draw"
+          },
+          "states": {
+            "0": {
+              "hidden": true
+            },
+            "1": {
+              "hidden": true
+            }
+          }
+        },
+        {
+          "id": "total",
+          "type": "number",
+          "name": "Total",
+          "value": 320,
+          "suffix": "%",
+          "size": 0.42,
+          "color": "#13233A",
+          "fill": "#FFFFFF",
+          "position": [
+            1.7,
+            2.3,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "appear": {
+            "style": "fade"
+          },
+          "states": {
+            "0": {
+              "hidden": true
+            },
+            "1": {
+              "hidden": true
+            }
+          }
+        }
+      ]
     },
     {
-      "id": "fox",
-      "label": "Fox",
-      "preset": "fox",
-      "radius": 1.95,
+      "id": "split",
+      "label": "Shares",
+      "radius": 2.2,
       "place": {
         "x": 13.06,
         "z": 11.32
       },
-      "objects": []
+      "states": [
+        {
+          "name": "Before"
+        },
+        {
+          "name": "After"
+        }
+      ],
+      "objects": [
+        {
+          "id": "donut",
+          "type": "donut",
+          "name": "Donut chart",
+          "values": [
+            45,
+            30,
+            25
+          ],
+          "colors": [
+            "#EE4E1B",
+            "#2B7BD8",
+            "#9AA6B6"
+          ],
+          "radius": 1,
+          "hole": 0.45,
+          "height": 0.22,
+          "lift": true,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "share",
+          "type": "callout",
+          "name": "Biggest share",
+          "text": "largest share: 45%",
+          "lift": 0.8,
+          "lean": 0.35,
+          "size": 0.2,
+          "position": [
+            0.5,
+            0.3,
+            0.3
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "appear": {
+            "style": "pop"
+          },
+          "states": {
+            "0": {
+              "hidden": true
+            }
+          },
+          "link": {
+            "title": "Largest share",
+            "note": "Click a callout like this one in the preview to open a note."
+          }
+        }
+      ]
     },
     {
-      "id": "mechanism",
-      "label": "SN2 reaction",
-      "preset": "mechanism",
-      "radius": 3.9,
+      "id": "steps",
+      "label": "Steps",
+      "radius": 3,
       "place": {
         "x": 19.74,
         "z": -2.79
       },
-      "objects": [
+      "states": [
         {
-          "id": "attack",
-          "type": "arrow",
-          "name": "Lone pair attacks C",
-          "to": [
-            1.45,
-            -0.05,
-            0
-          ],
-          "bend": 0.32,
-          "width": 0.045,
-          "color": "#EE4E1B",
-          "position": [
-            -1.85,
-            2.25,
-            0
-          ],
-          "appear": {
-            "from": 1,
-            "style": "draw"
-          },
-          "until": 1,
-          "exit": "fade"
+          "name": "Apart"
         },
         {
-          "id": "leave",
-          "type": "arrow",
-          "name": "C\u2013Br bond breaks",
-          "to": [
-            0.95,
-            0.1,
+          "name": "Arrows"
+        },
+        {
+          "name": "Together"
+        },
+        {
+          "name": "Stacked"
+        }
+      ],
+      "objects": [
+        {
+          "id": "a",
+          "type": "box",
+          "name": "Block A",
+          "position": [
+            -1.8,
+            0.3,
             0
           ],
-          "bend": 0.42,
-          "width": 0.045,
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.6,
+            0.6,
+            0.6
+          ],
+          "color": "#EE4E1B",
+          "lowPoly": true,
+          "states": {
+            "2": {
+              "position": [
+                -0.6,
+                0.3,
+                0
+              ]
+            },
+            "3": {
+              "position": [
+                0,
+                0.3,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "id": "b",
+          "type": "box",
+          "name": "Block B",
+          "position": [
+            0,
+            0.3,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.6,
+            0.6,
+            0.6
+          ],
+          "color": "#2B7BD8",
+          "lowPoly": true,
+          "states": {
+            "3": {
+              "position": [
+                0,
+                0.9,
+                0
+              ],
+              "rotation": [
+                0,
+                20,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "id": "c",
+          "type": "box",
+          "name": "Block C",
+          "position": [
+            1.8,
+            0.3,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.6,
+            0.6,
+            0.6
+          ],
+          "color": "#2A9D97",
+          "lowPoly": true,
+          "states": {
+            "2": {
+              "position": [
+                0.6,
+                0.3,
+                0
+              ]
+            },
+            "3": {
+              "position": [
+                0,
+                1.5,
+                0
+              ],
+              "rotation": [
+                0,
+                40,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "id": "push",
+          "type": "arrow",
+          "name": "Push",
+          "to": [
+            1.1,
+            0,
+            0
+          ],
+          "bend": 0.35,
+          "width": 0.05,
           "color": "#EE4E1B",
           "position": [
-            0.8,
-            2.05,
+            -1.7,
+            0.9,
             0
           ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
           "appear": {
-            "from": 1,
             "style": "draw"
           },
-          "until": 1,
-          "exit": "fade"
+          "exit": "fade",
+          "states": {
+            "0": {
+              "hidden": true
+            },
+            "2": {
+              "hidden": true
+            },
+            "3": {
+              "hidden": true
+            }
+          }
+        },
+        {
+          "id": "pull",
+          "type": "arrow",
+          "name": "Pull",
+          "to": [
+            -1.1,
+            0,
+            0
+          ],
+          "bend": 0.35,
+          "width": 0.05,
+          "color": "#2A9D97",
+          "position": [
+            1.7,
+            0.9,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "appear": {
+            "style": "draw"
+          },
+          "exit": "fade",
+          "states": {
+            "0": {
+              "hidden": true
+            },
+            "2": {
+              "hidden": true
+            },
+            "3": {
+              "hidden": true
+            }
+          }
         },
         {
           "id": "note",
           "type": "callout",
-          "name": "Pentavalent carbon",
-          "text": "five partial bonds",
-          "lift": 0.95,
-          "lean": -0.35,
+          "name": "Note",
+          "text": "touching now",
+          "lift": 0.8,
+          "lean": -0.3,
           "size": 0.2,
           "position": [
             0,
-            2.15,
+            0.6,
             0
           ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
           "appear": {
-            "from": 2,
             "style": "pop"
           },
-          "until": 2,
           "exit": "fade",
+          "states": {
+            "0": {
+              "hidden": true
+            },
+            "1": {
+              "hidden": true
+            },
+            "3": {
+              "hidden": true
+            }
+          },
           "link": {
-            "title": "Transition state",
-            "note": "Not an intermediate: it lasts about one bond vibration. Energy is highest here."
+            "title": "Touching",
+            "note": "Objects can carry a note that opens when you click them in the preview."
           }
         }
       ]
@@ -176,20 +950,56 @@
       "overview": true
     },
     {
-      "scene": "earth",
-      "chapter": "The world",
-      "kicker": "Big picture",
-      "title": "Start with the whole world",
-      "notes": "Let it spin for a moment. Mention that G shows every stop and ? lists the shortcuts.",
-      "body": "The camera circles the planet on its own and keeps going until you press Next. Any stop can orbit like this, sweep back and forth, pan, or hold still.",
+      "scene": "shapes",
+      "chapter": "Scenes",
+      "name": "Start with simple shapes",
+      "overlay": [
+        {
+          "id": "label-2",
+          "type": "text",
+          "style": "label",
+          "x": 4,
+          "y": 52.89,
+          "w": 34,
+          "h": 3.4,
+          "text": "Scenes",
+          "glow": true
+        },
+        {
+          "id": "title-2",
+          "type": "text",
+          "style": "title",
+          "x": 4,
+          "y": 56.29,
+          "w": 34,
+          "h": 16.58,
+          "text": "Start with simple shapes",
+          "glow": true
+        },
+        {
+          "id": "body-2",
+          "type": "text",
+          "style": "body",
+          "x": 4,
+          "y": 72.87,
+          "w": 34,
+          "h": 11.13,
+          "text": "Each place is a scene. The camera circles this one until you press Next. A stop can orbit, sweep, pan, or hold still.",
+          "glow": true
+        }
+      ],
+      "offset": [
+        0.15,
+        -0.02
+      ],
       "camera": {
         "focus": [
           0,
-          2.9,
+          1,
           0
         ],
         "azimuth": 0,
-        "elevation": 12,
+        "elevation": 18,
         "zoom": 1.05
       },
       "motion": {
@@ -198,96 +1008,274 @@
       }
     },
     {
-      "scene": "city",
-      "kicker": "Zoom in",
-      "title": "Swoop down into one place",
-      "body": "The city is a scene placed inside the Earth scene, shrunk to fit on its surface. So Next swings round the globe and dives into it, instead of flying across the floor.",
+      "scene": "inside",
+      "name": "A scene inside a scene",
+      "overlay": [
+        {
+          "id": "label-3",
+          "type": "text",
+          "style": "label",
+          "x": 4,
+          "y": 56.04,
+          "w": 34,
+          "h": 3.4,
+          "text": "Inside",
+          "glow": true
+        },
+        {
+          "id": "title-3",
+          "type": "text",
+          "style": "title",
+          "x": 4,
+          "y": 59.44,
+          "w": 34,
+          "h": 16.58,
+          "text": "A scene inside a scene",
+          "glow": true
+        },
+        {
+          "id": "body-3",
+          "type": "text",
+          "style": "body",
+          "x": 4,
+          "y": 76.02,
+          "w": 34,
+          "h": 7.98,
+          "text": "This scene sits on top of the pedestal, shrunk to fit. Next dives into it rather than flying across the floor.",
+          "glow": true
+        }
+      ],
+      "offset": [
+        0.15,
+        -0.02
+      ],
       "camera": {
         "focus": [
           0,
-          0.3,
-          0.3
+          0.5,
+          0
         ],
         "azimuth": 15,
-        "elevation": 38,
-        "zoom": 0.85
+        "elevation": 40,
+        "zoom": 0.72
       },
       "motion": {
         "type": "sweep",
-        "angle": 40,
+        "angle": 30,
         "period": 14
       }
     },
     {
-      "scene": "lab",
-      "chapter": "In the lab",
-      "kicker": "In the lab",
-      "title": "Two researchers at the bench",
-      "notes": "Double-click anything to glide in on it; R puts the view back.",
-      "body": "Placeholder caption. Scenes nest as deep as you like: this lab sits inside the city, and the building folds open as the camera goes in.",
-      "camera": {
-        "focus": [
-          0,
-          1,
-          -0.2
-        ],
-        "azimuth": 18,
-        "elevation": 13,
-        "zoom": 0.78
-      }
-    },
-    {
-      "scene": "lab",
-      "kicker": "In the lab",
-      "title": "Looking closer",
-      "caption": {
-        "position": "right"
-      },
-      "body": "Placeholder caption. A second stop in the same scene just moves the camera.",
-      "camera": {
-        "focus": [
-          0.1,
-          1.15,
-          -0.25
-        ],
-        "azimuth": -24,
-        "elevation": 10,
-        "zoom": 0.55
-      }
-    },
-    {
-      "scene": "lab",
-      "kicker": "In the lab",
-      "title": "Straight down into one dish",
-      "caption": {
-        "position": "bottom"
-      },
-      "body": "Placeholder caption. A top-down view of a single plate, close enough to see individual colonies.",
-      "camera": {
-        "focus": [
-          0.32,
-          0.93,
-          0.12
-        ],
-        "azimuth": 0,
-        "elevation": 89,
-        "zoom": 0.036
-      }
-    },
-    {
-      "scene": "city",
-      "kicker": "Back out",
-      "title": "Come back to a place you have been",
-      "body": "A stop can return to any scene. This one climbs back out of the lab to the city and takes a new angle, slowly circling.",
+      "scene": "core",
+      "chapter": "Deeper",
+      "name": "And one more level down",
+      "overlay": [
+        {
+          "id": "label-4",
+          "type": "text",
+          "style": "label",
+          "x": 4,
+          "y": 56.04,
+          "w": 34,
+          "h": 3.4,
+          "text": "Deeper",
+          "glow": true
+        },
+        {
+          "id": "title-4",
+          "type": "text",
+          "style": "title",
+          "x": 4,
+          "y": 59.44,
+          "w": 34,
+          "h": 16.58,
+          "text": "And one more level down",
+          "glow": true
+        },
+        {
+          "id": "body-4",
+          "type": "text",
+          "style": "body",
+          "x": 4,
+          "y": 76.02,
+          "w": 34,
+          "h": 7.98,
+          "text": "Scenes nest as deep as you like. This ring of blocks sits on the platform of the scene above.",
+          "glow": true
+        }
+      ],
+      "offset": [
+        0.15,
+        -0.02
+      ],
       "camera": {
         "focus": [
           0,
           0.4,
           0
         ],
+        "azimuth": 20,
+        "elevation": 22,
+        "zoom": 0.85
+      }
+    },
+    {
+      "scene": "core",
+      "name": "Same scene, new angle",
+      "overlay": [
+        {
+          "id": "label-5",
+          "type": "text",
+          "style": "label",
+          "x": 4,
+          "y": 59.19,
+          "w": 34,
+          "h": 3.4,
+          "text": "Deeper",
+          "glow": true
+        },
+        {
+          "id": "title-5",
+          "type": "text",
+          "style": "title",
+          "x": 4,
+          "y": 62.59,
+          "w": 34,
+          "h": 16.58,
+          "text": "Same scene, new angle",
+          "glow": true
+        },
+        {
+          "id": "body-5",
+          "type": "text",
+          "style": "body",
+          "x": 4,
+          "y": 79.17,
+          "w": 34,
+          "h": 4.83,
+          "text": "A second stop in the same scene just moves the camera.",
+          "glow": true
+        }
+      ],
+      "offset": [
+        0.15,
+        -0.02
+      ],
+      "camera": {
+        "focus": [
+          0,
+          0.4,
+          0
+        ],
+        "azimuth": -40,
+        "elevation": 14,
+        "zoom": 0.6
+      }
+    },
+    {
+      "scene": "core",
+      "name": "Straight down from above",
+      "overlay": [
+        {
+          "id": "label-6",
+          "type": "text",
+          "style": "label",
+          "x": 4,
+          "y": 59.19,
+          "w": 34,
+          "h": 3.4,
+          "text": "Deeper",
+          "glow": true
+        },
+        {
+          "id": "title-6",
+          "type": "text",
+          "style": "title",
+          "x": 4,
+          "y": 62.59,
+          "w": 34,
+          "h": 16.58,
+          "text": "Straight down from above",
+          "glow": true
+        },
+        {
+          "id": "body-6",
+          "type": "text",
+          "style": "body",
+          "x": 4,
+          "y": 79.17,
+          "w": 34,
+          "h": 4.83,
+          "text": "Any angle works, including looking straight down.",
+          "glow": true
+        }
+      ],
+      "offset": [
+        0.15,
+        -0.02
+      ],
+      "camera": {
+        "focus": [
+          0,
+          0.3,
+          0
+        ],
+        "azimuth": 0,
+        "elevation": 89,
+        "zoom": 0.7
+      }
+    },
+    {
+      "scene": "inside",
+      "name": "Come back out",
+      "overlay": [
+        {
+          "id": "label-7",
+          "type": "text",
+          "style": "label",
+          "x": 4,
+          "y": 62.09,
+          "w": 34,
+          "h": 3.4,
+          "text": "Back out",
+          "glow": true
+        },
+        {
+          "id": "title-7",
+          "type": "text",
+          "style": "title",
+          "x": 4,
+          "y": 65.49,
+          "w": 34,
+          "h": 10.53,
+          "text": "Come back out",
+          "glow": true
+        },
+        {
+          "id": "body-7",
+          "type": "text",
+          "style": "body",
+          "x": 4,
+          "y": 76.02,
+          "w": 34,
+          "h": 7.98,
+          "text": "A stop can return to any scene it has been to. This one climbs back out and slowly circles.",
+          "glow": true
+        }
+      ],
+      "offset": [
+        0.15,
+        -0.02
+      ],
+      "camera": {
+        "focus": [
+          0,
+          0.5,
+          0
+        ],
         "azimuth": -60,
         "elevation": 26,
-        "zoom": 0.72
+        "zoom": 0.85
       },
       "motion": {
         "type": "orbit",
@@ -295,53 +1283,165 @@
       }
     },
     {
-      "scene": "mice",
-      "chapter": "Results",
-      "kicker": "Two mice",
-      "title": "Two mice, side by side",
-      "body": "Placeholder caption. From the city the camera travels across the floor to the next station.",
+      "scene": "growth",
+      "chapter": "Data",
+      "state": 1,
+      "name": "A chart that grows in",
+      "overlay": [
+        {
+          "id": "label-8",
+          "type": "text",
+          "style": "label",
+          "x": 4,
+          "y": 52.89,
+          "w": 34,
+          "h": 3.4,
+          "text": "Data",
+          "glow": true
+        },
+        {
+          "id": "title-8",
+          "type": "text",
+          "style": "title",
+          "x": 4,
+          "y": 56.29,
+          "w": 34,
+          "h": 16.58,
+          "text": "A chart that grows in",
+          "glow": true
+        },
+        {
+          "id": "body-8",
+          "type": "text",
+          "style": "body",
+          "x": 4,
+          "y": 72.87,
+          "w": 34,
+          "h": 11.13,
+          "text": "The scene is in its “Bars” state here, so the bar chart grows in on arrival. Change the values in the scene panel.",
+          "glow": true
+        }
+      ],
+      "offset": [
+        0.15,
+        -0.02
+      ],
+      "camera": {
+        "focus": [
+          0,
+          1,
+          0
+        ],
+        "azimuth": 0,
+        "elevation": 16,
+        "zoom": 1
+      }
+    },
+    {
+      "scene": "growth",
+      "state": 2,
+      "name": "Add the trend",
+      "overlay": [
+        {
+          "id": "label-9",
+          "type": "text",
+          "style": "label",
+          "x": 4,
+          "y": 62.09,
+          "w": 34,
+          "h": 3.4,
+          "text": "Data",
+          "glow": true
+        },
+        {
+          "id": "title-9",
+          "type": "text",
+          "style": "title",
+          "x": 4,
+          "y": 65.49,
+          "w": 34,
+          "h": 10.53,
+          "text": "Add the trend",
+          "glow": true
+        },
+        {
+          "id": "body-9",
+          "type": "text",
+          "style": "body",
+          "x": 4,
+          "y": 76.02,
+          "w": 34,
+          "h": 7.98,
+          "text": "The next state draws a line chart over the bars and counts up the total.",
+          "glow": true
+        }
+      ],
+      "offset": [
+        0.15,
+        -0.02
+      ],
+      "camera": {
+        "focus": [
+          0,
+          1.1,
+          0
+        ],
+        "azimuth": -20,
+        "elevation": 10,
+        "zoom": 0.95
+      }
+    },
+    {
+      "scene": "split",
+      "state": 0,
+      "name": "A donut for parts of a whole",
+      "overlay": [
+        {
+          "id": "label-10",
+          "type": "text",
+          "style": "label",
+          "x": 4,
+          "y": 56.04,
+          "w": 34,
+          "h": 3.4,
+          "text": "Shares",
+          "glow": true
+        },
+        {
+          "id": "title-10",
+          "type": "text",
+          "style": "title",
+          "x": 4,
+          "y": 59.44,
+          "w": 34,
+          "h": 16.58,
+          "text": "A donut for parts of a whole",
+          "glow": true
+        },
+        {
+          "id": "body-10",
+          "type": "text",
+          "style": "body",
+          "x": 4,
+          "y": 76.02,
+          "w": 34,
+          "h": 7.98,
+          "text": "Charts are objects like any other: move, turn and size them, and show them at the stops you choose.",
+          "glow": true
+        }
+      ],
+      "offset": [
+        0.15,
+        -0.02
+      ],
       "camera": {
         "focus": [
           0,
           0.4,
           0
         ],
-        "azimuth": 0,
-        "elevation": 22,
-        "zoom": 0.72
-      }
-    },
-    {
-      "scene": "mice",
-      "kicker": "Two mice",
-      "title": "A measurement for each",
-      "state": 1,
-      "body": "Placeholder caption. A bar chart slides in above both mice and settles. Swap the bar heights for your own values.",
-      "camera": {
-        "focus": [
-          0,
-          0.82,
-          0
-        ],
-        "azimuth": 0,
-        "elevation": 9,
-        "zoom": 0.86
-      }
-    },
-    {
-      "scene": "fox",
-      "kicker": "Animated model",
-      "title": "A model that brings its own motion",
-      "state": 1,
-      "body": "This fox is a model file with three animation clips. This stop plays the walk while the camera orbits the other way. Fox by PixelMannen, rigged by tomkranis, glTF by AsoboStudio and scurest, under CC BY 4.0.",
-      "camera": {
-        "focus": [
-          0,
-          0.55,
-          0
-        ],
         "azimuth": 14,
-        "elevation": 16,
+        "elevation": 30,
         "zoom": 1.05
       },
       "motion": {
@@ -350,78 +1450,224 @@
       }
     },
     {
-      "scene": "fox",
-      "kicker": "Animated model",
-      "title": "And pick up the pace",
-      "state": 2,
-      "body": "Same scene, next state: the run clip, with the camera panning side to side instead.",
+      "scene": "split",
+      "state": 1,
+      "name": "Point at what matters",
+      "overlay": [
+        {
+          "id": "label-11",
+          "type": "text",
+          "style": "label",
+          "x": 4,
+          "y": 56.04,
+          "w": 34,
+          "h": 3.4,
+          "text": "Shares",
+          "glow": true
+        },
+        {
+          "id": "title-11",
+          "type": "text",
+          "style": "title",
+          "x": 4,
+          "y": 59.44,
+          "w": 34,
+          "h": 16.58,
+          "text": "Point at what matters",
+          "glow": true
+        },
+        {
+          "id": "body-11",
+          "type": "text",
+          "style": "body",
+          "x": 4,
+          "y": 76.02,
+          "w": 34,
+          "h": 7.98,
+          "text": "A callout pops in at this state. Click it to open its note.",
+          "glow": true
+        }
+      ],
+      "offset": [
+        0.15,
+        -0.02
+      ],
       "camera": {
         "focus": [
           0,
-          0.55,
+          0.4,
           0
         ],
         "azimuth": -30,
-        "elevation": 24,
+        "elevation": 36,
         "zoom": 0.95
       },
       "motion": {
         "type": "pan",
-        "distance": 1.2,
+        "distance": 0.8,
         "period": 9
       }
     },
     {
-      "scene": "mechanism",
-      "chapter": "Chemistry",
-      "kicker": "Mechanism",
-      "title": "A state for every stop",
-      "body": "Hydroxide on the left, bromomethane on the right. This scene stores one arrangement per state, and Next plays the change between them.",
+      "scene": "steps",
+      "chapter": "States",
+      "name": "A state for every stop",
+      "overlay": [
+        {
+          "id": "label-12",
+          "type": "text",
+          "style": "label",
+          "x": 4,
+          "y": 56.04,
+          "w": 34,
+          "h": 3.4,
+          "text": "States",
+          "glow": true
+        },
+        {
+          "id": "title-12",
+          "type": "text",
+          "style": "title",
+          "x": 4,
+          "y": 59.44,
+          "w": 34,
+          "h": 16.58,
+          "text": "A state for every stop",
+          "glow": true
+        },
+        {
+          "id": "body-12",
+          "type": "text",
+          "style": "body",
+          "x": 4,
+          "y": 76.02,
+          "w": 34,
+          "h": 7.98,
+          "text": "This scene stores one arrangement per state, and Next plays the change between them.",
+          "glow": true
+        }
+      ],
+      "offset": [
+        0.15,
+        -0.02
+      ],
       "camera": {
         "focus": [
           0,
-          1.75,
+          0.6,
           0
         ],
         "azimuth": 0,
-        "elevation": 12,
+        "elevation": 16,
         "zoom": 1
       }
     },
     {
-      "scene": "mechanism",
-      "kicker": "Mechanism",
-      "title": "Backside attack",
+      "scene": "steps",
       "state": 1,
-      "notes": "The curly arrows draw themselves in: an arrow object with the \"Draw in\" entrance.",
-      "body": "The nucleophile approaches carbon from the side opposite bromine, in line with the C\u2013Br bond.",
-      "camera": {
-        "focus": [
-          -0.5,
-          1.75,
-          0
-        ],
-        "azimuth": -18,
-        "elevation": 12,
-        "zoom": 0.8
-      }
-    },
-    {
-      "scene": "mechanism",
-      "kicker": "Mechanism",
-      "title": "Transition state",
-      "state": 2,
-      "notes": "The callout is clickable (the pulsing ring): it opens a note card.",
-      "body": "Carbon is briefly bonded to five atoms. Its bonds to oxygen and bromine are both partial, and the three hydrogens sit flat in one plane.",
+      "name": "Arrows draw themselves in",
+      "overlay": [
+        {
+          "id": "label-13",
+          "type": "text",
+          "style": "label",
+          "x": 4,
+          "y": 56.04,
+          "w": 34,
+          "h": 3.4,
+          "text": "States",
+          "glow": true
+        },
+        {
+          "id": "title-13",
+          "type": "text",
+          "style": "title",
+          "x": 4,
+          "y": 59.44,
+          "w": 34,
+          "h": 16.58,
+          "text": "Arrows draw themselves in",
+          "glow": true
+        },
+        {
+          "id": "body-13",
+          "type": "text",
+          "style": "body",
+          "x": 4,
+          "y": 76.02,
+          "w": 34,
+          "h": 7.98,
+          "text": "In the “Arrows” state two arrows appear. Each object picks how it comes in and goes out.",
+          "glow": true
+        }
+      ],
+      "offset": [
+        0.15,
+        -0.02
+      ],
       "camera": {
         "focus": [
           0,
-          1.75,
+          0.6,
+          0
+        ],
+        "azimuth": -15,
+        "elevation": 14,
+        "zoom": 0.85
+      }
+    },
+    {
+      "scene": "steps",
+      "state": 2,
+      "name": "Objects glide to new places",
+      "overlay": [
+        {
+          "id": "label-14",
+          "type": "text",
+          "style": "label",
+          "x": 4,
+          "y": 56.04,
+          "w": 34,
+          "h": 3.4,
+          "text": "States",
+          "glow": true
+        },
+        {
+          "id": "title-14",
+          "type": "text",
+          "style": "title",
+          "x": 4,
+          "y": 59.44,
+          "w": 34,
+          "h": 16.58,
+          "text": "Objects glide to new places",
+          "glow": true
+        },
+        {
+          "id": "body-14",
+          "type": "text",
+          "style": "body",
+          "x": 4,
+          "y": 76.02,
+          "w": 34,
+          "h": 7.98,
+          "text": "The outer blocks move in. Positions belong to the state, so every stop that uses it agrees.",
+          "glow": true
+        }
+      ],
+      "offset": [
+        0.15,
+        -0.02
+      ],
+      "camera": {
+        "focus": [
+          0,
+          0.6,
           0
         ],
         "azimuth": 16,
-        "elevation": 9,
-        "zoom": 0.6
+        "elevation": 12,
+        "zoom": 0.7
       },
       "motion": {
         "type": "sweep",
@@ -430,41 +1676,111 @@
       }
     },
     {
-      "scene": "mechanism",
-      "kicker": "Mechanism",
-      "title": "Inversion",
+      "scene": "steps",
       "state": 3,
-      "body": "The C\u2013O bond completes and bromide leaves. The hydrogens have flipped to the far side, like an umbrella turning inside out.",
-      "camera": {
-        "focus": [
-          0.5,
-          1.75,
-          0
-        ],
-        "azimuth": 0,
-        "elevation": 12,
-        "zoom": 0.95
-      }
-    },
-    {
-      "scene": "earth",
-      "chapter": "Wrap-up",
-      "kicker": "Big picture",
-      "title": "End where you started",
-      "caption": {
-        "position": "center",
-        "size": "l"
-      },
-      "body": "Back to the whole world, from the other side. Press Next to return to the start.",
+      "name": "And end up somewhere new",
+      "overlay": [
+        {
+          "id": "label-15",
+          "type": "text",
+          "style": "label",
+          "x": 4,
+          "y": 56.04,
+          "w": 34,
+          "h": 3.4,
+          "text": "States",
+          "glow": true
+        },
+        {
+          "id": "title-15",
+          "type": "text",
+          "style": "title",
+          "x": 4,
+          "y": 59.44,
+          "w": 34,
+          "h": 16.58,
+          "text": "And end up somewhere new",
+          "glow": true
+        },
+        {
+          "id": "body-15",
+          "type": "text",
+          "style": "body",
+          "x": 4,
+          "y": 76.02,
+          "w": 34,
+          "h": 7.98,
+          "text": "The last state stacks the blocks. Going back plays every step in reverse.",
+          "glow": true
+        }
+      ],
+      "offset": [
+        0.15,
+        -0.02
+      ],
       "camera": {
         "focus": [
           0,
-          2.9,
+          0.9,
+          0
+        ],
+        "azimuth": 0,
+        "elevation": 14,
+        "zoom": 0.85
+      }
+    },
+    {
+      "scene": "shapes",
+      "chapter": "Wrap-up",
+      "name": "End where you started",
+      "overlay": [
+        {
+          "id": "label-16",
+          "type": "text",
+          "style": "label",
+          "x": 4,
+          "y": 56.04,
+          "w": 34,
+          "h": 3.4,
+          "text": "Wrap-up",
+          "glow": true
+        },
+        {
+          "id": "title-16",
+          "type": "text",
+          "style": "title",
+          "x": 4,
+          "y": 59.44,
+          "w": 34,
+          "h": 16.58,
+          "text": "End where you started",
+          "glow": true
+        },
+        {
+          "id": "body-16",
+          "type": "text",
+          "style": "body",
+          "x": 4,
+          "y": 76.02,
+          "w": 34,
+          "h": 7.98,
+          "text": "Back to the first scene, from the other side. Next returns to the start.",
+          "glow": true
+        }
+      ],
+      "offset": [
+        0.15,
+        -0.02
+      ],
+      "camera": {
+        "focus": [
+          0,
+          1,
           0
         ],
         "azimuth": 200,
-        "elevation": 20,
-        "zoom": 1.2
+        "elevation": 24,
+        "zoom": 1.15
       },
       "motion": {
         "type": "orbit",

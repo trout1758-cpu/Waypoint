@@ -15,6 +15,11 @@ await cmd('paste the copied view');
 const pasted = await deck(() => [window.deck.deck.stops[1].scene, window.deck.deck.stops[11].scene]);
 console.log('stop 2 scene after paste', JSON.stringify(pasted));
 check(pasted[0] === pasted[1], 'pasting the copied view did not move stop 2 to stop 12’s scene');
+await t.settle(400);
+const showing = (await t.state()).scene;
+console.log('view shows', showing);
+check(showing === pasted[1], 'after pasting, the editor view still shows the old scene (' + showing + ')');
+await t.shot('palette-pasted');
 
 const n0 = await deck(() => window.deck.deck.stops.length);
 await cmd('duplicate this stop');
