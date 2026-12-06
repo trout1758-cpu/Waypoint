@@ -69,7 +69,7 @@ The owner uses this app to **build** decks, not to present from it. The goal (no
 
 - **No build tooling beyond `build.mjs`.** Modules are concatenated, so names are shared across `src/*.js` within a bundle. Watch for clashes (e.g. the editor's `const CSS`; use `window.CSS.escape`).
 - **After UI changes, run the relevant checks and look at the screenshots** before calling the work done. Write a new check in `test/` for new behaviour and add it to `ALL` in `test/run.mjs`.
-- **Inside Claude, the published artifact** (a claude.ai artifact) loads from `dist/` with real `window.claude` services and a 256 KB limit on the saved deck. The local server has no limit.
+- **Inside Claude, the published artifact** (a claude.ai artifact) loads from `dist/` with real `window.claude` services and a 256 KB limit on the saved deck. The local server has no limit. A new artifact must declare the capabilities `user`, `db` (rule: path `deck`, read `view`, write `admin`), `assets` and `downloads`; without `user` the Edit button never appears.
 
 ## Next up
 
