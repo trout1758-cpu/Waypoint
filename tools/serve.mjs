@@ -13,6 +13,8 @@ import { randomBytes } from 'node:crypto';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist'), DECKS = join(ROOT, 'decks'), ASSETS = join(ROOT, 'assets');
 const PORT = +(process.env.PORT || 5173);
+const THREE_DIR = join(ROOT, 'node_modules', 'three');
+const LOCAL_THREE = existsSync(join(THREE_DIR, 'build', 'three.module.min.js'));   // after npm install: no internet needed for three.js
 const MAIN = join(DECKS, 'main.json'), ASSET_INDEX = join(ASSETS, 'index.json');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.bin': 'application/octet-stream', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.ogg': 'audio/ogg', '.m4a': 'audio/mp4' };
 
@@ -91,10 +93,20 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': (assetIndex()[id] || {}).type || 'application/octet-stream' });
       return createReadStream(file).pipe(res);
     }
+    if (LOCAL_THREE && path.startsWith('/_three/')) {
+      const file = inside(THREE_DIR, path.slice('/_three/'.length));
+      if (!file || !existsSync(file) || statSync(file).isDirectory()) return send(res, 404, 'not found', 'text/plain');
+      res.writeHead(200, { 'content-type': TYPES[extname(file).toLowerCase()] || 'application/octet-stream' });
+      return createReadStream(file).pipe(res);
+    }
     // Static files from dist/; the page gets the stand-in services.
     const rel = path === '/' ? 'index.html' : path.slice(1), file = inside(DIST, rel);
     if (!file || !existsSync(file) || statSync(file).isDirectory()) return send(res, 404, 'not found', 'text/plain');
-    if (rel === 'index.html') return send(res, 200, readFileSync(file, 'utf8').replace('<head>', '<head>\n' + SHIM), TYPES['.html']);
+    if (rel === 'index.html') {
+      let html = readFileSync(file, 'utf8').replace('<head>', '<head>\n' + SHIM);
+      if (LOCAL_THREE) html = html.replace(/https:\/\/cdn\.jsdelivr\.net\/npm\/three@[\d.]+\//g, '/_three/');
+      return send(res, 200, html, TYPES['.html']);
+    }
     res.writeHead(200, { 'content-type': TYPES[extname(file).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-store' });
     createReadStream(file).pipe(res);
   } catch (err) { console.error(err); send(res, 500, String(err && err.message), 'text/plain'); }
@@ -107,8 +119,14 @@ for (const dir of ['src', 'public']) { const d = join(ROOT, dir); if (existsSync
 if (existsSync(DECKS)) watch(DECKS, () => later(() => { try { if (existsSync(MAIN) && readFileSync(MAIN, 'utf8') !== ownWrite) { ownWrite = readFileSync(MAIN, 'utf8'); reload('decks/main.json changed'); } } catch (err) { /* mid-write */ } }));
 try { ownWrite = readFileSync(MAIN, 'utf8'); } catch (err) { /* no deck yet */ }
 
-server.listen(PORT, '127.0.0.1', () => {
-  console.log('Waypoint editor: http://localhost:' + PORT + '/#edit');
-  console.log('Preview only:    http://localhost:' + PORT + '/');
-  console.log('Saving to ' + MAIN);
+// `ready` resolves with the port once the server listens (tools/app.mjs waits on it).
+export const ready = new Promise((ok, fail) => {
+  server.once('error', fail);
+  server.listen(PORT, '127.0.0.1', () => {
+    console.log('Waypoint editor: http://localhost:' + PORT + '/#edit');
+    console.log('Preview only:    http://localhost:' + PORT + '/');
+    console.log('Saving to ' + MAIN);
+    ok(PORT);
+  });
 });
+if (!process.env.WAYPOINT_APP) ready.catch((err) => { console.error(err.code === 'EADDRINUSE' ? 'Port ' + PORT + ' is already in use (is Waypoint already running?)' : err); process.exit(1); });

@@ -5,6 +5,7 @@
   "description": "A 3D presentation editor: the camera flies between stops in nested three.js scenes, with editable on-screen text and shapes.",
   "type": "module",
   "scripts": {
+    "start": "node tools/app.mjs",
     "dev": "node tools/serve.mjs",
     "build": "node build.mjs",
     "test": "node build.mjs && node test/run.mjs",
