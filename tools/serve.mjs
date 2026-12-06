@@ -19,7 +19,7 @@ const MAIN = join(DECKS, 'main.json'), ASSET_INDEX = join(ASSETS, 'index.json');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.bin': 'application/octet-stream', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.ogg': 'audio/ogg', '.m4a': 'audio/mp4' };
 
 function build() {
-  const r = spawnSync(process.execPath, [join(ROOT, 'build.mjs')], { cwd: ROOT, env: { ...process.env, QUIET: '1' }, encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [join(ROOT, 'build.mjs')], { cwd: ROOT, env: { ...process.env, QUIET: '1', ELECTRON_RUN_AS_NODE: '1' }, encoding: 'utf8' });
   if (r.status !== 0) { console.error('Build failed:\n' + (r.stderr || r.stdout)); return false; }
   return true;
 }
@@ -119,14 +119,18 @@ for (const dir of ['src', 'public']) { const d = join(ROOT, dir); if (existsSync
 if (existsSync(DECKS)) watch(DECKS, () => later(() => { try { if (existsSync(MAIN) && readFileSync(MAIN, 'utf8') !== ownWrite) { ownWrite = readFileSync(MAIN, 'utf8'); reload('decks/main.json changed'); } } catch (err) { /* mid-write */ } }));
 try { ownWrite = readFileSync(MAIN, 'utf8'); } catch (err) { /* no deck yet */ }
 
-// `ready` resolves with the port once the server listens (tools/app.mjs waits on it).
-export const ready = new Promise((ok, fail) => {
-  server.once('error', fail);
-  server.listen(PORT, '127.0.0.1', () => {
-    console.log('Waypoint editor: http://localhost:' + PORT + '/#edit');
-    console.log('Preview only:    http://localhost:' + PORT + '/');
-    console.log('Saving to ' + MAIN);
-    ok(PORT);
+// listen(port) resolves with the port the server got (0 = any free one); tools/app.mjs and app/main.mjs call it.
+export function listen(port) {
+  return new Promise((ok, fail) => {
+    server.once('error', fail);
+    server.listen(port, '127.0.0.1', () => {
+      server.off('error', fail);
+      const p = server.address().port;
+      console.log('Waypoint editor: http://localhost:' + p + '/#edit');
+      console.log('Preview only:    http://localhost:' + p + '/');
+      console.log('Saving to ' + MAIN);
+      ok(p);
+    });
   });
-});
-if (!process.env.WAYPOINT_APP) ready.catch((err) => { console.error(err.code === 'EADDRINUSE' ? 'Port ' + PORT + ' is already in use (is Waypoint already running?)' : err); process.exit(1); });
+}
+if (!process.env.WAYPOINT_APP) listen(PORT).catch((err) => { console.error(err.code === 'EADDRINUSE' ? 'Port ' + PORT + ' is already in use (is Waypoint already running?)' : err); process.exit(1); });

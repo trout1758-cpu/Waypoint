@@ -5,20 +5,23 @@
   "description": "A 3D presentation editor: the camera flies between stops in nested three.js scenes, with editable on-screen text and shapes.",
   "type": "module",
   "scripts": {
-    "start": "node tools/app.mjs",
+    "start": "electron .",
     "dev": "node tools/serve.mjs",
     "build": "node build.mjs",
     "test": "node build.mjs && node test/run.mjs",
     "test:install": "playwright install chromium",
-    "make-demo": "node tools/make-deck.mjs"
+    "make-demo": "node tools/make-deck.mjs",
+    "browser-app": "node tools/app.mjs"
   },
   "dependencies": {
     "three": "0.160.0"
   },
   "devDependencies": {
+    "electron": "45.5.0",
     "playwright": "^1.55.0"
   },
   "engines": {
     "node": ">=20"
-  }
+  },
+  "main": "app/main.mjs"
 }

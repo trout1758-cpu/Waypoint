@@ -1,4 +1,5 @@
-// Waypoint as a desktop app: `npm start`, or double-click Waypoint.command (Mac) / Waypoint.bat (Windows).
+// Waypoint in a browser app window: `npm run browser-app`. (The desktop app is app/main.mjs, run by `npm start`;
+// this is the fallback when Electron can't be used.)
 //
 // Starts the local editor server (tools/serve.mjs: saves to decks/main.json and assets/) and opens the
 // editor in its own window, using Chrome, Edge, Chromium or Brave in app mode (no tabs or address bar).
@@ -42,8 +43,8 @@ function openDefault(url) {
 
 let alreadyRunning = false;
 try {
-  const { ready } = await import('./serve.mjs');
-  await ready;
+  const { listen } = await import('./serve.mjs');
+  await listen(PORT);
 } catch (err) {
   if (err && err.code === 'EADDRINUSE') { alreadyRunning = true; console.log('Waypoint is already running; opening another window.'); }
   else { console.error(err); process.exit(1); }

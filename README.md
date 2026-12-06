@@ -4,15 +4,23 @@ A 3D presentation editor. Build scenes (they can sit inside each other), set up 
 
 ## Run it as an app
 
-You need Node.js 20 or newer (the LTS download from https://nodejs.org).
+Waypoint is a desktop app (built with Electron). You need Node.js 20 or newer (the LTS download from https://nodejs.org).
 
-- **Mac:** double-click `Waypoint.command`.
-- **Windows:** double-click `Waypoint.bat`.
-- **Any system:** `npm start` in this folder.
+**The first time**, double-click the launcher in this folder:
 
-The first run fetches three.js once (`npm install`), after which Waypoint works without internet. It opens the editor in its own window, using Chrome, Edge, Chromium or Brave if you have one. Closing that window stops Waypoint. Without one of those browsers it opens in your default browser instead, and Waypoint runs until you close the terminal window.
+- **Windows:** `Waypoint.bat`. It gets what Waypoint needs (a minute or two, once), then opens it. It also adds **Waypoint** to the Start menu and puts a shortcut on the desktop, so from then on you open it like any other app and can pin it to the taskbar.
+- **Mac:** `Waypoint.command`. Use it each time (or keep it in the Dock).
+- **Any system:** `npm install`, then `npm start`.
 
-The editor saves as you go into `decks/main.json`. Pictures and models you upload go into `assets/`. Both are plain files in this folder, so back up the folder to keep your work.
+Closing the window quits Waypoint. Once set up it works without internet.
+
+The editor saves as you go into `decks/main.json`. Pictures and models you upload go into `assets/`. Both are plain files in this folder, so back up the folder (or commit and push them with GitHub Desktop) to keep your work.
+
+**After updating** (Pull in GitHub Desktop), close and reopen Waypoint. If the update changed what Waypoint needs, double-click the launcher once instead and it installs that first.
+
+In the app: F12 opens the developer tools, Ctrl+R (Cmd+R on a Mac) reloads.
+
+If Electron won't run, `npm run browser-app` opens the same editor in a Chrome or Edge app window instead.
 
 ## Working on the code
 
