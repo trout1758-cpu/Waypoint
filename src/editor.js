@@ -106,7 +106,7 @@ const CSS = `
 #ed .f { display: grid; gap: 4px; margin: 8px 0; }
 #ed .f > span { font-size: 12.5px; color: var(--muted); font-weight: 500; }
 #ed .f.inline { grid-template-columns: 1fr auto; align-items: center; }
-#ed input[type=text], #ed input[type=number], #ed textarea, #ed select { width: 100%; box-sizing: border-box; padding: 7px 9px; border: 1px solid var(--ed-line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; font-size: 13.5px; }
+#ed input[type=text], #ed input[type=password], #ed input[type=number], #ed textarea, #ed select { width: 100%; box-sizing: border-box; padding: 7px 9px; border: 1px solid var(--ed-line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; font-size: 13.5px; }
 #ed textarea { min-height: 76px; resize: vertical; line-height: 1.45; }
 #ed input:focus, #ed textarea:focus, #ed select:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
 #ed .vec { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
@@ -303,7 +303,7 @@ export async function open(api, env) {
 
   /* ---------- 3D handles ---------- */
   const tc = new TransformControls(api.camera, api.canvas);
-  tc.setSize(0.85);
+  tc.setSize(window.matchMedia && matchMedia('(any-pointer: coarse)').matches ? 1.25 : 0.85);   // bigger for fingers
   api.scene.add(tc);
   let tcTarget = null;              // { kind: 'object'|'nested'|'root', id, index, node }
   let boxHelper = null;
@@ -687,6 +687,7 @@ export async function open(api, env) {
       h('h2', { text: 'Stop ' + (i + 1) }),
       textField('Name', () => st.name || '', (v) => { if (v.trim()) st.name = v; else delete st.name; }, { relist: true, placeholder: stopName(st), hint: 'Only shown in your list of stops.' }),
       h('div', { class: 'acts' }, btn('▶ Preview from here', () => present(i), { primary: true }), btn('Duplicate', () => dupStop(i)), btn('Delete', () => delStop(i), { danger: true, disabled: deck.stops.length < 2 })),
+      h('div', { class: 'acts' }, btn('Move earlier', () => moveStop(i, i - 1), { disabled: i === 0 }), btn('Move later', () => moveStop(i, i + 1), { disabled: i === deck.stops.length - 1 })),
 
       // Words, shapes and pictures on the screen.
       h('h3', { text: 'On screen' }),
@@ -697,7 +698,7 @@ export async function open(api, env) {
       // The camera and the space: where it looks, how it moves, what is there.
       h('h3', { text: 'Staging' }),
       selectField('Scene', sceneOpts, () => st.scene || '', (v) => { if (v) { st.scene = v; delete st.overview; } else { delete st.scene; st.overview = true; } }, { apply: {} }),
-      h('p', { class: 'sub', text: 'Aim the camera by dragging in the view (Shift-drag slides it, scroll zooms), then save it for this stop.' }),
+      h('p', { class: 'sub', text: 'Aim the camera by dragging in the view (Shift-drag or two fingers slide it, scroll or pinch zooms), then save it for this stop.' }),
       h('div', { class: 'acts' }, btn('📷 Save this camera view', () => useView(i), { primary: true }), btn('Back to the saved view', () => api.flyTo(i, { quiet: true, instant: true }))),
     );
     const m = st.motion && st.motion.type ? st.motion : { type: 'none' }, info = MOTION_INFO[m.type] || MOTION_INFO.none;
@@ -1668,12 +1669,15 @@ export async function open(api, env) {
     const menu = h('div', { class: 'menu', role: 'menu' },
       h('div', { class: 'g' }, 'This presentation'),
       item('Save a copy to this computer', exportFile), item('Open a saved copy…', importDeck),
+      ...hostItems().flatMap((g, k) => [h('div', { class: 'g', text: g.title }), ...g.items.map((m) => item(m.label, m.run))]),
       h('div', { class: 'g' }, 'Preview'),
       h('label', { class: 'mcheck' }, h('input', { type: 'checkbox', checked: statsPref(), onchange: (e) => { statsPref(e.target.checked); } }), h('span', { text: 'Show stats while previewing' })),
       h('div', { class: 'g' }, 'Start again'),
       item('Replace it with the example presentation', resetDeck));
     popup(menu, anchor);
   }
+  // Extra File-menu groups from the app the editor runs in (the Android app adds GitHub sync: src/android.js).
+  function hostItems() { try { return (window.waypointHost && window.waypointHost.menu()) || []; } catch (err) { return []; } }
   // Whether the preview shows the stats readout (counts, cost, what it will run on). Kept per browser.
   function statsPref(v) {
     if (v === undefined) { try { return localStorage.getItem('waypoint-preview-stats') === '1'; } catch (err) { return false; } }
@@ -1781,6 +1785,7 @@ export async function open(api, env) {
     [['auto', 'Follow the device'], ['light', 'Light'], ['dark', 'Dark']].forEach(([m, l]) => add('Theme: ' + l, 'Theme', () => commit(() => { deck.theme = Object.assign({}, deck.theme, { mode: m }); }, { light: true })));
     api.FONT_PAIRS.forEach((f) => add('Font: ' + FONT_LABEL[f], 'Theme', () => commit(() => { deck.theme = Object.assign({}, deck.theme, { font: f }); }, { light: true })));
     add('Save a copy to this computer', 'File', exportFile); add('Open a saved copy…', 'File', importDeck);
+    hostItems().forEach((g) => g.items.forEach((m) => add(m.label, 'File', m.run)));
     deck.stops.forEach((s2, k) => add('Go to stop ' + (k + 1) + ' · ' + (s2.title || (s2.overview ? 'Overview' : labelOf(s2.scene))), 'Go', () => selectStop(k)));
     deck.scenes.forEach((sc) => add('Open scene ' + labelOf(sc.id), 'Go', () => selectScene(sc.id)));
     deck.scenes.forEach((sc) => (sc.objects || []).forEach((o, k) => add('Select ' + (o.name || o.type) + ' in ' + labelOf(sc.id), 'Go', () => selectObject(sc.id, k))));
@@ -1988,5 +1993,6 @@ export async function open(api, env) {
     if (window.innerWidth < 900) api.toast('The editor works best on a wider screen.', 6000);
   }
   show();
+  if (window.waypointHost && window.waypointHost.attach) { try { window.waypointHost.attach({ modal }); } catch (err) { console.error(err); } }
   return { show, present };
 }

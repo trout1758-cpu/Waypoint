@@ -925,7 +925,7 @@ const Waypoint = (() => {
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       spin = 0;
       if (pointers.size === 1) drag = { x: e.clientX, y: e.clientY, t0: performance.now(), moved: 0, pan: editing && (e.button === 2 || e.button === 1 || e.shiftKey) };
-      else if (pointers.size === 2) { const [a, b] = [...pointers.values()]; drag = null; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, zoom: rig.zoom }; }
+      else if (pointers.size === 2) { const [a, b] = [...pointers.values()]; drag = null; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, zoom: rig.zoom, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; }
     });
     canvas.addEventListener('contextmenu', (e) => { if (editing) e.preventDefault(); });
     canvas.addEventListener('pointermove', (e) => {
@@ -934,7 +934,12 @@ const Waypoint = (() => {
       p.x = e.clientX; p.y = e.clientY;
       if (pinch && pointers.size === 2) {
         const [a, b] = [...pointers.values()];
-        if (!flight) { rig.zoom = clamp(pinch.zoom * pinch.d / (Math.hypot(a.x - b.x, a.y - b.y) || 1), editing ? 0.02 : ZMIN, editing ? 20 : ZMAX); dirty = true; }
+        if (!flight) {
+          rig.zoom = clamp(pinch.zoom * pinch.d / (Math.hypot(a.x - b.x, a.y - b.y) || 1), editing ? 0.02 : ZMIN, editing ? 20 : ZMAX);
+          const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;                // editor: two fingers also slide the view
+          if (editing) panBy(mx - pinch.mx, my - pinch.my);
+          pinch.mx = mx; pinch.my = my; dirty = true;
+        }
         return;
       }
       if (!drag) return;
@@ -942,14 +947,7 @@ const Waypoint = (() => {
       drag.moved += Math.abs(dx) + Math.abs(dy);
       drag.x = e.clientX; drag.y = e.clientY;
       if (flight || drag.moved < 5) return;
-      if (drag.pan) {                                                      // editor: slide the focus point
-        const d = rig.dist * rig.zoom * 2 * Math.tan(box.fov * DEG / 2) / H;
-        rig.focus.x -= (Math.cos(rig.az) * dx - Math.sin(rig.el) * Math.sin(rig.az) * dy) * d;
-        rig.focus.z -= (-Math.sin(rig.az) * dx - Math.sin(rig.el) * Math.cos(rig.az) * dy) * d;
-        rig.focus.y += Math.cos(rig.el) * dy * d;
-        dirty = true;
-        return;
-      }
+      if (drag.pan) { panBy(dx, dy); return; }                            // editor: slide the focus point
       const da = -dx / W * Math.PI * 1.2;
       rig.az += da;
       if (editing) rig.el = clamp(rig.el + dy / H * Math.PI * 0.8, -80 * DEG, 89.5 * DEG);
@@ -957,6 +955,13 @@ const Waypoint = (() => {
       lastMove = now; dirty = true;
       if (!hinted) { hinted = true; $('hint').classList.remove('show'); }
     });
+    function panBy(dx, dy) {                                              // slide the focus point with the screen
+      const d = rig.dist * rig.zoom * 2 * Math.tan(box.fov * DEG / 2) / H;
+      rig.focus.x -= (Math.cos(rig.az) * dx - Math.sin(rig.el) * Math.sin(rig.az) * dy) * d;
+      rig.focus.z -= (-Math.sin(rig.az) * dx - Math.sin(rig.el) * Math.cos(rig.az) * dy) * d;
+      rig.focus.y += Math.cos(rig.el) * dy * d;
+      dirty = true;
+    }
     const release = (e) => {
       if (!pointers.delete(e.pointerId)) return;
       if (pointers.size < 2) pinch = null;

@@ -8,15 +8,20 @@
     "start": "electron .",
     "dev": "node tools/serve.mjs",
     "build": "node build.mjs",
-    "test": "node build.mjs && node test/run.mjs",
+    "test": "node build.mjs android && node test/run.mjs",
     "test:install": "playwright install chromium",
     "make-demo": "node tools/make-deck.mjs",
-    "browser-app": "node tools/app.mjs"
+    "browser-app": "node tools/app.mjs",
+    "build:android": "node build.mjs android && cap sync android"
   },
   "dependencies": {
+    "@capacitor/android": "8.3.6",
+    "@capacitor/core": "8.3.6",
+    "@capacitor/filesystem": "8.1.5",
     "three": "0.160.0"
   },
   "devDependencies": {
+    "@capacitor/cli": "8.3.6",
     "electron": "45.5.0",
     "playwright": "^1.55.0"
   },

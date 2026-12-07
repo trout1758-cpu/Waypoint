@@ -22,6 +22,24 @@ In the app: F12 opens the developer tools, Ctrl+R (Cmd+R on a Mac) reloads.
 
 If Electron won't run, `npm run browser-app` opens the same editor in a Chrome or Edge app window instead.
 
+## On an Android tablet
+
+The Waypoint app for Android is the same editor, with touch and pen support. It keeps its own copy of your deck and models on the tablet (so it works offline) and syncs them with this GitHub repository.
+
+**Install it:** on the tablet, sign in to github.com in the browser, open this repository's **Releases**, and download the newest `Waypoint-android-….apk`. Open it; Android asks you to allow installs from the browser the first time. Installing a newer one later keeps your settings and work.
+
+**Set up sync:** in the app, File → **Set up GitHub sync…**. Enter the repository (owner/name), the branch (`main`), and a GitHub access token:
+
+1. On github.com: your picture → **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**.
+2. Name it “Waypoint tablet”, pick an expiry, and under **Repository access** choose **Only select repositories** → this repository.
+3. Under **Permissions → Repository permissions**, set **Contents** to **Read and write**. Generate it and paste it into the app.
+
+The app fetches the latest deck when it opens, and sends your changes about a minute after you edit, when you switch away from it, or from File → **Sync with GitHub now**. Each send is one commit. On your computer, **Pull** in GitHub Desktop to get the tablet's changes (close Waypoint first), and **commit and Push** your computer's changes so the tablet gets them. If the deck changed on both since the last sync, the app asks which version to keep; the other stays in the repository's history.
+
+By touch: drag to turn the view, two fingers to slide and pinch to zoom; tap to select, double-tap text to type. A keyboard works as on the computer.
+
+**Building it** (needs the Android SDK and Java 21): `npm run build:android`, then `cd android && ./gradlew assembleRelease`. The app is `android/app/build/outputs/apk/release/app-release.apk`. It is signed with a fixed key so every build can update the app already on the tablet. The key is not in the repository: put it at `android/app/waypoint-sideload.jks` with `android/keystore.properties` (storePassword, keyAlias, keyPassword) beside it; both are gitignored.
+
 ## Working on the code
 
 ```
