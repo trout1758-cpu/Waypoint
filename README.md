@@ -26,7 +26,7 @@ If Electron won't run, `npm run browser-app` opens the same editor in a Chrome o
 
 The Waypoint app for Android is the same editor, with touch and pen support. It keeps its own copy of your deck and models on the tablet (so it works offline) and syncs them with this GitHub repository.
 
-**Install it:** on the tablet, sign in to github.com in the browser, open this repository's **Releases**, and download the newest `Waypoint-android-….apk`. Open it; Android asks you to allow installs from the browser the first time. Installing a newer one later keeps your settings and work.
+**Install it:** get the `Waypoint-android-….apk` file onto the tablet (Claude sends it in the chat after a build; open that chat in the Claude app on the tablet and download it) and open it. Android asks you to allow installs from that app the first time. Installing a newer build later keeps your settings and work, as long as it was signed with the same key (see Building it).
 
 **Set up sync:** in the app, File → **Set up GitHub sync…**. Enter the repository (owner/name), the branch (`main`), and a GitHub access token:
 
