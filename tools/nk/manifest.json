@@ -1,0 +1,254 @@
+{
+  "CXCL12_surface": {
+    "id": "8851d2043239157bf1f065f68743248a",
+    "name": "CXCL12_surface.glb",
+    "size": 312892,
+    "kind": "model",
+    "from": "sandbox"
+  },
+  "CXCR4_bound_surface": {
+    "id": "eb5c8c4f490939f11da6bb73523c18e7",
+    "name": "CXCR4_bound_surface.glb",
+    "size": 1611170,
+    "kind": "model",
+    "from": "sandbox"
+  },
+  "CXCR4_unbound_surface": {
+    "id": "afbbec3cf32f0d3921caf7a3b1683d47",
+    "name": "CXCR4_unbound_surface.glb",
+    "size": 1430374,
+    "kind": "model",
+    "from": "sandbox"
+  },
+  "Screenshot 2026-11-24 011732": {
+    "id": "ee994ddafb7fc03030b0bfc8ba374d22",
+    "name": "Screenshot 2026-11-24 011732.png",
+    "size": 102167,
+    "kind": "image",
+    "from": "sandbox"
+  },
+  "TGF-beta_dimer_surface": {
+    "id": "ccc16d5223a31c4e06737423c00de845",
+    "name": "TGF-beta_dimer_surface.glb",
+    "size": 770825,
+    "kind": "model",
+    "from": "sandbox"
+  },
+  "TGFb_receptor_bound_surface": {
+    "id": "fbe1c2edcb64d114db83c915df342345",
+    "name": "TGFb_receptor_bound_surface.glb",
+    "size": 5180183,
+    "kind": "model",
+    "from": "sandbox"
+  },
+  "TGFb_receptor_bound_surface~ad658fd": {
+    "id": "ad658fdadcdd394b820229a95dc6b3c3",
+    "name": "TGFb_receptor_bound_surface.glb",
+    "size": 5180183,
+    "kind": "model",
+    "from": "sandbox"
+  },
+  "TGFb_receptor_unbound_surface": {
+    "id": "04389e44b1ab8e372bdb26ad48ff45b0",
+    "name": "TGFb_receptor_unbound_surface.glb",
+    "size": 5021076,
+    "kind": "model",
+    "from": "sandbox"
+  },
+  "TGFb_receptor_unbound_surface~fbbf97a": {
+    "id": "fbbf97a6944ddd79025e83ba4a699bf0",
+    "name": "TGFb_receptor_unbound_surface.glb",
+    "size": 5021076,
+    "kind": "model",
+    "from": "sandbox"
+  },
+  "autophagosome_cutaway": {
+    "id": "64eebb0da1e5e81df7665e6921342f7c",
+    "name": "autophagosome_cutaway.glb",
+    "size": 199512,
+    "kind": "model",
+    "from": "models-in"
+  },
+  "diagram_mechanism": {
+    "id": "c121a753139520f6f60fcb99d2305b95",
+    "name": "image12.jpg",
+    "size": 231121,
+    "kind": "image",
+    "from": "figures"
+  },
+  "diagram_therapy_cycle": {
+    "id": "11d7c36741ad22e4914a64942d70bd31",
+    "name": "image8.png",
+    "size": 571464,
+    "kind": "image",
+    "from": "figures"
+  },
+  "fig_becn1_killing": {
+    "id": "0c2aa22e8b5fe1819b47d3405c433a06",
+    "name": "image3.png",
+    "size": 187060,
+    "kind": "image",
+    "from": "figures"
+  },
+  "fig_becn1_protein": {
+    "id": "caee3e2ace2ce0a5ca4eec14d8e23ff8",
+    "name": "image13.png",
+    "size": 87098,
+    "kind": "image",
+    "from": "figures"
+  },
+  "fig_cxcl12_flux": {
+    "id": "bc5859ab68ec0f5656ade40e17247b18",
+    "name": "image7.png",
+    "size": 101431,
+    "kind": "image",
+    "from": "figures"
+  },
+  "fig_cxcl12_killing": {
+    "id": "04d79658418b83ecb2e93d439e37887b",
+    "name": "image11.png",
+    "size": 63745,
+    "kind": "image",
+    "from": "figures"
+  },
+  "fig_cxcr4_mfi": {
+    "id": "1c5ea552b6f5cbf74530c006714e69bc",
+    "name": "image9.png",
+    "size": 177011,
+    "kind": "image",
+    "from": "figures"
+  },
+  "fig_human_flux": {
+    "id": "e47baa69de1bf1c2345497ce149f1554",
+    "name": "image10.png",
+    "size": 121630,
+    "kind": "image",
+    "from": "figures"
+  },
+  "fig_met_human": {
+    "id": "44c1e3592edf4ba3aa7d883e24a0aef7",
+    "name": "image1.png",
+    "size": 174638,
+    "kind": "image",
+    "from": "figures"
+  },
+  "fig_met_mouse": {
+    "id": "f86605d37b0c80e8ef120b06328742b0",
+    "name": "image6.png",
+    "size": 152992,
+    "kind": "image",
+    "from": "figures"
+  },
+  "fig_mouse_flux": {
+    "id": "9544400a1f442583258c1455de71384f",
+    "name": "image2.png",
+    "size": 102792,
+    "kind": "image",
+    "from": "figures"
+  },
+  "fig_plerix_flux": {
+    "id": "2102b20783251ba8914168305529c99e",
+    "name": "image4.png",
+    "size": 107093,
+    "kind": "image",
+    "from": "figures"
+  },
+  "fig_plerix_killing": {
+    "id": "a662916cad9ade65a2283f92a9c7eec1",
+    "name": "image5.png",
+    "size": 88600,
+    "kind": "image",
+    "from": "figures"
+  },
+  "nk_cell_animated": {
+    "id": "6e6fbb10db86a2bae276a14f1c23d032",
+    "name": "nk_cell_animated.glb",
+    "size": 5254291,
+    "kind": "model",
+    "from": "sandbox"
+  },
+  "nk_cell_crawl_b": {
+    "id": "d1390b0f88fe95618132eef1d6a6514d",
+    "name": "nk_cell_crawl_b.glb",
+    "size": 1967524,
+    "kind": "model",
+    "from": "sandbox"
+  },
+  "nk_cell_lite": {
+    "id": "8e39378512acb6c0a383f69ad334c6af",
+    "name": "nk_cell_lite.glb",
+    "size": 5064463,
+    "kind": "model",
+    "from": "sandbox"
+  },
+  "nk_cell_medium": {
+    "id": "ecc833d9471a08f49efaff83d1a6e8af",
+    "name": "nk_cell_medium.glb",
+    "size": 11352160,
+    "kind": "model",
+    "from": "sandbox"
+  },
+  "nk_cell_reach": {
+    "id": "33ddc38bf8379d3f8bcc9105a5aab046",
+    "name": "nk_cell_reach.glb",
+    "size": 1967518,
+    "kind": "model",
+    "from": "sandbox"
+  },
+  "nk_cell_stylized": {
+    "id": "2bb9a52b37b514d0afe20ef936893dc1",
+    "name": "nk_cell_stylized.glb",
+    "size": 492945,
+    "kind": "model",
+    "from": "sandbox"
+  },
+  "phagophore": {
+    "id": "705db298b83de73d8301aa6d0c359475",
+    "name": "phagophore.glb",
+    "size": 181064,
+    "kind": "model",
+    "from": "models-in"
+  },
+  "prostate_tumor_lite": {
+    "id": "d1339de2f3c73cac6627a8edf8590d29",
+    "name": "prostate_tumor_lite.glb",
+    "size": 1639345,
+    "kind": "model",
+    "from": "sandbox"
+  },
+  "tumor_tissue_lite": {
+    "id": "84138ec6f121352d63ffbb87ede08a3c",
+    "name": "tumor_tissue_lite.glb",
+    "size": 4644509,
+    "kind": "model",
+    "from": "sandbox"
+  },
+  "tumor_v3_lite": {
+    "id": "ec22418d5734f5e020107fee763ae8b6",
+    "name": "tumor_v3_lite.glb",
+    "size": 2675592,
+    "kind": "model",
+    "from": "sandbox"
+  },
+  "tumor_v3_lite~4918f4c": {
+    "id": "4918f4c099c40c6cfeb8f1625f524a34",
+    "name": "tumor_v3_lite.glb",
+    "size": 3996613,
+    "kind": "model",
+    "from": "sandbox"
+  },
+  "tumor_v3_lite~4e77073": {
+    "id": "4e7707303e342275f202ab228f921836",
+    "name": "tumor_v3_lite.glb",
+    "size": 3572817,
+    "kind": "model",
+    "from": "sandbox"
+  },
+  "tumor_with_nk_lite": {
+    "id": "045d9138ba64da475ad09965468e181e",
+    "name": "tumor_with_nk_lite.glb",
+    "size": 6703905,
+    "kind": "model",
+    "from": "sandbox"
+  }
+}
