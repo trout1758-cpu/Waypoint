@@ -11,7 +11,9 @@
     "test": "node build.mjs && node test/run.mjs",
     "test:install": "playwright install chromium",
     "make-demo": "node tools/make-deck.mjs",
-    "browser-app": "node tools/app.mjs"
+    "browser-app": "node tools/app.mjs",
+    "make-nk": "node tools/make-nk-deck.mjs",
+    "nk:install": "node -e \"require('fs').copyFileSync('decks/nk.json','decks/main.json')\""
   },
   "dependencies": {
     "three": "0.160.0"
