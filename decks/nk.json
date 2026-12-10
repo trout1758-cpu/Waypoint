@@ -336,11 +336,11 @@
      "type": "model",
      "name": "Tumour wall",
      "src": "/_blob/ec22418d5734f5e020107fee763ae8b6",
-     "height": 3.2,
+     "height": 5.2,
      "position": [
-      -3,
-      -1.6,
-      0
+      -5.4,
+      -2.6,
+      -0.6
      ],
      "rotation": [
       0,
@@ -359,13 +359,13 @@
      "type": "text",
      "name": "Tumor",
      "text": "Tumor",
-     "size": 0.24,
+     "size": 0.26,
      "fill": "rgba(11,15,20,0.78)",
      "color": "#E8EEF2",
      "position": [
-      -3,
-      1.85,
-      0.4
+      -3.45,
+      -0.1,
+      1.5
      ],
      "rotation": [
       0,
@@ -399,58 +399,6 @@
       3.8,
       3.8
      ]
-    },
-    {
-     "id": "m-tgfbR",
-     "type": "model",
-     "name": "TGF-β receptor",
-     "src": "/_blob/04389e44b1ab8e372bdb26ad48ff45b0",
-     "height": 1,
-     "position": [
-      -0.2413,
-      0.6255,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      64.9995
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ],
-     "appear": {
-      "style": "fade"
-     },
-     "exit": "fade"
-    },
-    {
-     "id": "m-cxcr4",
-     "type": "model",
-     "name": "CXCR4",
-     "src": "/_blob/afbbec3cf32f0d3921caf7a3b1683d47",
-     "height": 0.8,
-     "position": [
-      -0.3279,
-      -0.5769,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      112.0019
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ],
-     "appear": {
-      "style": "fade"
-     },
-     "exit": "fade"
     },
     {
      "id": "m-nucleus",
@@ -544,98 +492,6 @@
      ]
     },
     {
-     "id": "m-mito1",
-     "type": "box",
-     "name": "mitochondrion_healthy (placeholder)",
-     "color": "#55606B",
-     "opacity": 0.5,
-     "position": [
-      2.15,
-      -1.27,
-      -0.45
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      0.6,
-      0.26,
-      0.3
-     ]
-    },
-    {
-     "id": "m-mito1~label",
-     "type": "text",
-     "name": "mitochondrion_healthy (missing)",
-     "text": "mitochondrion_healthy.glb",
-     "size": 0.12,
-     "fill": "rgba(85,96,107,0.9)",
-     "color": "#FFFFFF",
-     "position": [
-      2.15,
-      -1.02,
-      -0.45
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
-    },
-    {
-     "id": "m-mito2",
-     "type": "box",
-     "name": "mitochondrion_healthy (placeholder)",
-     "color": "#55606B",
-     "opacity": 0.5,
-     "position": [
-      0.85,
-      1.18,
-      -0.7
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      0.6,
-      0.26,
-      0.3
-     ]
-    },
-    {
-     "id": "m-mito2~label",
-     "type": "text",
-     "name": "mitochondrion_healthy (missing)",
-     "text": "mitochondrion_healthy.glb",
-     "size": 0.12,
-     "fill": "rgba(85,96,107,0.9)",
-     "color": "#FFFFFF",
-     "position": [
-      0.85,
-      1.43,
-      -0.7
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
-    },
-    {
      "id": "m-l-apg",
      "type": "text",
      "name": "autophagosome",
@@ -680,11 +536,6 @@
       1,
       1
      ],
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     },
      "appear": {
       "style": "fade"
      },
@@ -711,11 +562,6 @@
       1,
       1
      ],
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     },
      "appear": {
       "style": "fade"
      },
@@ -741,12 +587,7 @@
       1,
       1,
       1
-     ],
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     }
+     ]
     },
     {
      "id": "m-cxcr4-x2",
@@ -768,12 +609,7 @@
       1,
       1,
       1
-     ],
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     }
+     ]
     },
     {
      "id": "m-cxcr4-x3",
@@ -795,12 +631,7 @@
       1,
       1,
       1
-     ],
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     }
+     ]
     },
     {
      "id": "m-tgfb",
@@ -809,25 +640,20 @@
      "src": "/_blob/ccc16d5223a31c4e06737423c00de845",
      "height": 0.3,
      "position": [
-      -2.0667,
-      0.7311,
+      -1.0751,
+      1.0143,
       0
      ],
      "rotation": [
       0,
       0,
-      77.0002
+      64.9995
      ],
      "scale": [
       1,
       1,
       1
      ],
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     },
      "tint": "#E0913C"
     },
     {
@@ -851,11 +677,6 @@
       1,
       1
      ],
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     },
      "tint": "#E0913C"
     },
     {
@@ -865,25 +686,20 @@
      "src": "/_blob/8851d2043239157bf1f065f68743248a",
      "height": 0.42,
      "position": [
-      -2.018,
-      -0.7198,
+      -0.9398,
+      -0.8241,
       0
      ],
      "rotation": [
       0,
       0,
-      102.9998
+      112.0019
      ],
      "scale": [
       1,
       1,
       1
      ],
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     },
      "tint": "#ee1b65"
     },
     {
@@ -907,11 +723,6 @@
       1,
       1
      ],
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     },
      "tint": "#ee1b65"
     },
     {
@@ -934,12 +745,7 @@
       1,
       1,
       1
-     ],
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     }
+     ]
     },
     {
      "id": "m-a-tgfb",
@@ -955,7 +761,7 @@
      "color": "#D5DEE4",
      "head": 1,
      "position": [
-      -3.63,
+      -2.53,
       0.3815,
       0
      ],
@@ -971,11 +777,6 @@
      ],
      "appear": {
       "style": "draw"
-     },
-     "states": {
-      "0": {
-       "hidden": true
-      }
      }
     },
     {
@@ -992,7 +793,7 @@
      "color": "#D5DEE4",
      "head": 1,
      "position": [
-      -3.5702,
+      -2.4702,
       -0.7589,
       0
      ],
@@ -1008,11 +809,6 @@
      ],
      "appear": {
       "style": "draw"
-     },
-     "states": {
-      "0": {
-       "hidden": true
-      }
      }
     },
     {
@@ -1029,7 +825,7 @@
      "color": "#D5DEE4",
      "head": 1,
      "position": [
-      -1.1258,
+      -0.0258,
       0.65,
       0
      ],
@@ -1045,11 +841,6 @@
      ],
      "appear": {
       "style": "draw"
-     },
-     "states": {
-      "0": {
-       "hidden": true
-      }
      }
     },
     {
@@ -1066,7 +857,7 @@
      "color": "#D5DEE4",
      "head": 1,
      "position": [
-      -1.2474,
+      -0.1474,
       -0.6356,
       0
      ],
@@ -1082,11 +873,6 @@
      ],
      "appear": {
       "style": "draw"
-     },
-     "states": {
-      "0": {
-       "hidden": true
-      }
      }
     },
     {
@@ -1103,7 +889,7 @@
      "color": "#D5DEE4",
      "head": 1,
      "position": [
-      0.95,
+      2.05,
       0.05,
       0.2
      ],
@@ -1119,11 +905,6 @@
      ],
      "appear": {
       "style": "draw"
-     },
-     "states": {
-      "0": {
-       "hidden": true
-      }
      }
     },
     {
@@ -1149,11 +930,6 @@
      ],
      "appear": {
       "style": "pop"
-     },
-     "states": {
-      "0": {
-       "hidden": true
-      }
      }
     },
     {
@@ -1179,191 +955,6 @@
      ],
      "appear": {
       "style": "pop"
-     },
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     }
-    },
-    {
-     "id": "m-cut1-a",
-     "type": "capsule",
-     "name": "m-cut1-a",
-     "color": "#E5484D",
-     "rough": 0.5,
-     "position": [
-      0.0518,
-      0.1114,
-      0.12
-     ],
-     "rotation": [
-      0,
-      0,
-      45
-     ],
-     "scale": [
-      0.14,
-      0.3,
-      0.14
-     ],
-     "appear": {
-      "style": "pop"
-     },
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     }
-    },
-    {
-     "id": "m-cut1-b",
-     "type": "capsule",
-     "name": "m-cut1-b",
-     "color": "#E5484D",
-     "rough": 0.5,
-     "position": [
-      0.0518,
-      0.1114,
-      0.12
-     ],
-     "rotation": [
-      0,
-      0,
-      -45
-     ],
-     "scale": [
-      0.14,
-      0.3,
-      0.14
-     ],
-     "appear": {
-      "style": "pop"
-     },
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     }
-    },
-    {
-     "id": "m-cut2-a",
-     "type": "capsule",
-     "name": "m-cut2-a",
-     "color": "#E5484D",
-     "rough": 0.5,
-     "position": [
-      -2.0716,
-      -1.0631,
-      0.12
-     ],
-     "rotation": [
-      0,
-      0,
-      45
-     ],
-     "scale": [
-      0.14,
-      0.3,
-      0.14
-     ],
-     "appear": {
-      "style": "pop"
-     },
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     }
-    },
-    {
-     "id": "m-cut2-b",
-     "type": "capsule",
-     "name": "m-cut2-b",
-     "color": "#E5484D",
-     "rough": 0.5,
-     "position": [
-      -2.0716,
-      -1.0631,
-      0.12
-     ],
-     "rotation": [
-      0,
-      0,
-      -45
-     ],
-     "scale": [
-      0.14,
-      0.3,
-      0.14
-     ],
-     "appear": {
-      "style": "pop"
-     },
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     }
-    },
-    {
-     "id": "m-add-a",
-     "type": "capsule",
-     "name": "m-add-a",
-     "color": "#2BB3A8",
-     "rough": 0.5,
-     "position": [
-      -3.3334,
-      -1.0235,
-      0.1
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      0.14,
-      0.26,
-      0.14
-     ],
-     "appear": {
-      "style": "pop"
-     },
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     }
-    },
-    {
-     "id": "m-add-b",
-     "type": "capsule",
-     "name": "m-add-b",
-     "color": "#2BB3A8",
-     "rough": 0.5,
-     "position": [
-      -3.3334,
-      -1.0235,
-      0.1
-     ],
-     "rotation": [
-      0,
-      0,
-      90
-     ],
-     "scale": [
-      0.14,
-      0.26,
-      0.14
-     ],
-     "appear": {
-      "style": "pop"
-     },
-     "states": {
-      "0": {
-       "hidden": true
-      }
      }
     },
     {
@@ -1389,11 +980,6 @@
      ],
      "appear": {
       "style": "pop"
-     },
-     "states": {
-      "0": {
-       "hidden": true
-      }
      }
     },
     {
@@ -1419,11 +1005,6 @@
      ],
      "appear": {
       "style": "pop"
-     },
-     "states": {
-      "0": {
-       "hidden": true
-      }
      }
     },
     {
@@ -1435,9 +1016,9 @@
      "fill": "rgba(11,15,20,0.78)",
      "color": "#E8EEF2",
      "position": [
-      -2.9392,
-      1.1946,
-      0
+      -2.3,
+      1.38,
+      0.3
      ],
      "rotation": [
       0,
@@ -1448,12 +1029,7 @@
       1,
       1,
       1
-     ],
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     }
+     ]
     },
     {
      "id": "m-l-tgfbR",
@@ -1477,12 +1053,7 @@
       1,
       1,
       1
-     ],
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     }
+     ]
     },
     {
      "id": "m-l-cxcl12",
@@ -1493,9 +1064,9 @@
      "fill": "rgba(11,15,20,0.78)",
      "color": "#E8EEF2",
      "position": [
-      -2.7509,
-      -1.3412,
-      0.1
+      -2.45,
+      -1.88,
+      0.3
      ],
      "rotation": [
       0,
@@ -1506,12 +1077,7 @@
       1,
       1,
       1
-     ],
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     }
+     ]
     },
     {
      "id": "m-l-cxcr4",
@@ -1535,12 +1101,7 @@
       1,
       1,
       1
-     ],
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     }
+     ]
     },
     {
      "id": "m-l-cebpb",
@@ -1564,12 +1125,7 @@
       1,
       1,
       1
-     ],
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     }
+     ]
     },
     {
      "id": "m-l-genes",
@@ -1593,99 +1149,99 @@
       1,
       1,
       1
-     ],
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     }
+     ]
     },
     {
-     "id": "m-l-fig6b",
-     "type": "text",
-     "name": "Fig. 6B",
-     "text": "Fig. 6B",
-     "size": 0.12,
-     "fill": "rgba(11,15,20,0.85)",
-     "color": "#B9C6CF",
+     "id": "m-tgfb-g1",
+     "type": "model",
+     "name": "TGF-β (free)",
+     "src": "/_blob/ccc16d5223a31c4e06737423c00de845",
+     "height": 0.3,
      "position": [
-      0.1018,
-      -0.2086,
-      0.22
+      -2.3,
+      0.28,
+      0.3
      ],
      "rotation": [
-      0,
-      0,
-      0
+      10,
+      60,
+      40
      ],
      "scale": [
       1,
       1,
       1
      ],
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     }
+     "tint": "#E0913C"
     },
     {
-     "id": "m-l-fig5ij",
-     "type": "text",
-     "name": "Fig. 5I–J",
-     "text": "Fig. 5I–J",
-     "size": 0.12,
-     "fill": "rgba(11,15,20,0.85)",
-     "color": "#B9C6CF",
+     "id": "m-tgfb-g2",
+     "type": "model",
+     "name": "TGF-β (free)",
+     "src": "/_blob/ccc16d5223a31c4e06737423c00de845",
+     "height": 0.3,
      "position": [
-      -3.3334,
-      -1.3235,
-      0.1
+      -1.75,
+      0.45,
+      -0.3
      ],
      "rotation": [
-      0,
-      0,
-      0
+      -30,
+      20,
+      30
      ],
      "scale": [
       1,
       1,
       1
      ],
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     }
+     "tint": "#E0913C"
     },
     {
-     "id": "m-l-fig5gh",
-     "type": "text",
-     "name": "Fig. 5G–H, 5K–L",
-     "text": "Fig. 5G–H, 5K–L",
-     "size": 0.12,
-     "fill": "rgba(11,15,20,0.85)",
-     "color": "#B9C6CF",
+     "id": "m-cxcl12-g1",
+     "type": "model",
+     "name": "CXCL12 (free)",
+     "src": "/_blob/8851d2043239157bf1f065f68743248a",
+     "height": 0.42,
      "position": [
-      -2.0716,
-      -1.3831,
-      0.12
+      -1.9,
+      -0.66,
+      0.2
      ],
      "rotation": [
       0,
-      0,
-      0
+      40,
+      80
      ],
      "scale": [
       1,
       1,
       1
      ],
-     "states": {
-      "0": {
-       "hidden": true
-      }
-     }
+     "tint": "#ee1b65"
+    },
+    {
+     "id": "m-cxcl12-g2",
+     "type": "model",
+     "name": "CXCL12 (free)",
+     "src": "/_blob/8851d2043239157bf1f065f68743248a",
+     "height": 0.42,
+     "position": [
+      -1.95,
+      -1.5,
+      -0.2
+     ],
+     "rotation": [
+      20,
+      -60,
+      160
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "tint": "#ee1b65"
     }
    ]
   },
@@ -4811,7 +4367,18 @@
      "text": "EXPERIMENT 2",
      "glow": true
     }
-   ]
+   ],
+   "tweaks": {
+    "metformin": {
+     "hidden": false
+    },
+    "ampk": {
+     "hidden": false
+    },
+    "ampk~label": {
+     "hidden": false
+    }
+   }
   },
   {
    "scene": "dish",
@@ -5052,6 +4619,14 @@
      "shadow": true
     }
    ],
+   "tweaks": {
+    "beclin1": {
+     "hidden": false
+    },
+    "beclin1~label": {
+     "hidden": false
+    }
+   },
    "offset": [
     -0.22,
     0
@@ -5214,6 +4789,14 @@
      "align": "right"
     }
    ],
+   "tweaks": {
+    "beclin1": {
+     "hidden": false
+    },
+    "beclin1~label": {
+     "hidden": false
+    }
+   },
    "offset": [
     -0.22,
     0
@@ -7219,13 +6802,13 @@
    "name": "The mechanism",
    "camera": {
     "focus": [
-     -0.6,
-     0,
+     -0.35,
+     -0.05,
      0
     ],
-    "azimuth": 0,
-    "elevation": 4,
-    "zoom": 1.15
+    "azimuth": -6,
+    "elevation": 5,
+    "zoom": 0.7
    },
    "transition": {
     "type": "auto"

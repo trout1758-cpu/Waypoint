@@ -61,10 +61,10 @@ function midway(key) {
   const [a, b, bend] = ARROWS[key], d = [b[0] - a[0], b[1] - a[1]], len = Math.hypot(...d), left = [-d[1] / len, d[0] / len];
   return [r4((a[0] + b[0]) / 2 + left[0] * bend * len), r4((a[1] + b[1]) / 2 + left[1] * bend * len), r4((a[2] + b[2]) / 2 + 0.12)];
 }
-function arrow(id, key) {
+function arrow(id, key, o) {
   const [a, b, bend, name] = ARROWS[key], d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
   return later({ id, type: 'arrow', name, to: [r4(Math.hypot(d[0], d[1])), 0, r4(d[2])], bend, width: 0.035, color: '#D5DEE4', head: 1,
-    position: a, rotation: [0, 0, r4(Math.atan2(d[1], d[0]) / DEG)], scale: [1, 1, 1], appear: { style: 'draw' } });
+    position: add(a, o), rotation: [0, 0, r4(Math.atan2(d[1], d[0]) / DEG)], scale: [1, 1, 1], appear: { style: 'draw' } });
 }
 // One stroke of a mark, from a capsule: the cut ✖, the added +, the ⊣ of the inhibition.
 const stroke = (id, at, len, turn, color, w = 0.07) => later({ id, type: 'capsule', name: id, color, rough: 0.5,
@@ -108,7 +108,7 @@ export function cellParts(p, o = [0, 0, 0]) {
     ...model(p + 'cxcl12', 'CXCL12_surface', { position: at(AWAY.cxcl12.position), rotation: AWAY.cxcl12.rotation, height: 0.42, tint: COLORS.cxcl12, name: 'CXCL12', props: { states: LATER } }),
     ...model(p + 'cxcl12-f1', 'CXCL12_surface', { position: at(FREE_CXCL12), rotation: [10, -20, 115], height: 0.42, tint: COLORS.cxcl12, name: 'CXCL12 (free)', props: { states: LATER } }),
     ...model(p + 'cebpb', 'cebpb_on_dna', { position: at([GENE[0], GENE[1] - 0.24, GENE[2]]), height: 0.48, size: [1.3, 0.48, 0.3], labelSize: 0.13, name: 'C/EBP-β on the autophagy genes', props: { states: LATER } }),
-    ...Object.keys(ARROWS).map((k) => arrow(p + k, k)),
+    ...Object.keys(ARROWS).map((k) => arrow(p + k, k, o)),
     // C/EBP-β ⊣ the genes: a short stem from the dimer, capped against the DNA to its right.
     stroke(p + 'inh-bar', at([GENE[0] + 0.24, GENE[1] + 0.26, GENE[2] + 0.22]), 0.22, 90, COLORS.cut, 0.045),
     stroke(p + 'inh-cap', at([GENE[0] + 0.35, GENE[1] + 0.26, GENE[2] + 0.22]), 0.18, 0, COLORS.cut, 0.045),

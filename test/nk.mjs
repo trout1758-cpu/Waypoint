@@ -174,6 +174,39 @@ if (!section || section === 'exp3') {
   }
 }
 
+// ---- the finale: back to the tissue, then into the assembled mechanism ----
+if (!section || section === 'finale') {
+  const names = Object.keys(SECTIONS), first = names.slice(0, names.indexOf('finale')).reduce((n, j) => n + SECTIONS[j].length, 0);
+  const [a, b] = [deck.stops[first], deck.stops[first + 1]];
+  check(a.scene === 'tissue' && b.scene === 'model', 'the finale is tissue → model, got ' + a.scene + ' → ' + b.scene);
+  check(a.transition && a.transition.type === 'fade', 'the finale opens with a fade (a teleport back to the tissue)');
+  check(!b.transition || b.transition.type !== 'fade', 'tissue → model is a dive, not a fade');
+  // The final picture is the paper's diagram: every link of the chain at once, and none of Experiment 3's marks.
+  const model = scenes.model.objects, ids = model.map((o) => o.id), has = (id) => ids.includes(id);
+  for (const id of ['m-tgfbR-bound', 'm-cxcr4-bound', 'm-tgfb', 'm-cxcl12', 'm-cebpb', 'm-a-tgfb', 'm-a-cxcl12', 'm-a-signal', 'm-a-inward', 'm-a-genes', 'm-apgx-a', 'm-inh-bar', 'm-l-tumour'])
+    check(has(id), 'the model has ' + id);
+  for (const id of ['m-cut1-a', 'm-cut2-a', 'm-add-a', 'm-l-fig6b', 'm-l-fig5ij', 'm-l-fig5gh', 'm-tgfbR', 'm-cxcr4'])
+    check(!has(id), 'the model has no ' + id + ' (an experiment\'s mark, or a receptor before binding)');
+  const t = await open({ width: 1600, height: 1000, dark: true, reduce: true });
+  await t.settle(600);
+  await t.page.evaluate((k) => window.deck.goTo(k + 1), first + 1);
+  await t.settle(300);
+  await t.page.waitForFunction(() => window.deck.state().loaded.includes('model'), null, { timeout: 60000 });
+  const shown = await t.page.evaluate((n) => Array.from({ length: n }, (_, i) => window.deck.visFor(window.deck.state().stop, 'model', window.deck.deck.scenes.find((s) => s.id === 'model').objects[i].id).show), model.length);
+  model.forEach((o, i) => check(shown[i], 'at the final stop ' + o.id + ' shows'));
+  // Every model file in it has arrived (each model object has meshes), not just the scene.
+  const files = model.map((o, i) => [o, i]).filter(([o]) => o.type === 'model');
+  const empty = await t.page.evaluate(async (list) => {
+    for (let w = 0; w < 240; w++) {
+      const out = list.filter(([, i]) => { const n = window.deck.nodeOf('model', i); let m = 0; if (n) n.traverse((x) => { if (x.isMesh) m++; }); return !m; });
+      if (!out.length || w === 239) return out.map(([id]) => id);
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  }, files.map(([o, i]) => [o.id, i]));
+  check(empty.length === 0, 'model files never arrived at the final stop: ' + empty.join(', '));
+  await t.browser.close();
+}
+
 // ---- every stop is legible as a still frame (reduced motion: no flights) ----
 {
   const names = Object.keys(SECTIONS), start = (k) => names.slice(0, names.indexOf(k)).reduce((n, j) => n + SECTIONS[j].length, 0);
