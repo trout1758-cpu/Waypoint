@@ -1,14 +1,14 @@
 /* ==========================================================================
    ENGINE — plays a deck. You should not need to edit this.
 
-   · Scenes are places. A scene with no parent stands on its own plinth on the floor plan.
+   · Scenes are places. A scene with no parent has its own spot on the floor plan (on a plinth if it asks for one).
      A scene with a parent sits inside that parent, shrunk by its "scale", so the camera
      can swoop down into it and back out again.
    · Stops are the presentation, in order. Each stop points at a scene and sets the camera,
      the caption, the scene's state and an optional camera motion (orbit, sweep, pan, dolly).
      Any stop can point at any scene, so you can come back to a place later.
    · Only scenes near the current stop are built. Far scenes are freed and replaced by a
-     small picture on their plinth.
+     small picture in their spot.
    ========================================================================== */
 const Waypoint = (() => {
   const DEG = Math.PI / 180, TAU = Math.PI * 2;
@@ -186,7 +186,7 @@ const Waypoint = (() => {
     function drawFloor() {
       if (plinths) { scene.remove(plinths); plinths.dispose(); }
       if (route) { scene.remove(route); route.dispose(); route = null; }
-      const standing = roots.filter((r) => r.def.plinth !== false);
+      const standing = roots.filter((r) => r.def.plinth === true);   // plinths are opt-in
       plinths = new T.InstancedMesh(plinthGeo, plinthMat, Math.max(1, standing.length));
       plinths.count = standing.length;
       standing.forEach((r, i) => {

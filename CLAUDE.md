@@ -65,6 +65,7 @@ The owner uses this app to **build** decks, not to present from it. The goal (no
 - **Text uses user-editable styles** (Title, Heading, Body, Label to start). Single items can override a style.
 - **Preview shows only the presentation.** Top right has exactly three buttons: Stops, Edit, Fullscreen. No title or readout text, no hints, no shortcut nudges, no presenter tools. Stats appear in Preview only when File → “Show stats while previewing” is on. Presenting features (remote, recording, live follow, blackout) belong in the exported file later, not here.
 - **Removed on purpose; don't bring these back:** speaker notes, autoplay, laser pointer, drawing on screen, handout, outline import, the ready-made example scenes (earth, city, lab, mice, fox, SN2 reaction, etc.) and figure objects (scientist, mouse, mannequin).
+- **Plinths are opt-in.** A root scene stands on a disc only with `plinth: true` (the scene panel's “Stand on a plinth” box). The owner dislikes them as a built-in default; they are an occasional effect, not the look.
 - **Objects to keep:** the basic shapes (fillers), labels and signs, arrows and callouts, the charts, pictures and model files. The owner mainly adds their own 3D geometry.
 - **Use plain words in the UI** (“Shown at this stop”, “Back to where the state puts it”) and avoid jargon. Calling it a “deck” is fine.
 

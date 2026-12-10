@@ -569,7 +569,7 @@ export async function open(api, env) {
     } else {
       const cur = sel.kind === 'scene' || sel.kind === 'object' ? sel.scene : null;
       leftBar.append(
-        h('button', { class: 'b small', type: 'button', onclick: (e) => templateMenu(e.currentTarget, null), title: 'A new scene with its own plinth on the floor plan, blank or from a template' }, '+ Scene'),
+        h('button', { class: 'b small', type: 'button', onclick: (e) => templateMenu(e.currentTarget, null), title: 'A new scene with its own spot on the floor plan, blank or from a template' }, '+ Scene'),
         h('button', { class: 'b small', type: 'button', disabled: !cur, onclick: (e) => templateMenu(e.currentTarget, cur), title: 'A new scene placed inside the selected one' }, '+ Inside selected'),
         h('button', { class: 'b small danger', type: 'button', disabled: !cur, onclick: () => delScene(cur) }, 'Delete'));
       leftList.classList.add('tree');
@@ -827,7 +827,7 @@ export async function open(api, env) {
     put(
       sceneTools(),
       h('h2', { text: labelOf(id) }),
-      h('p', { class: 'sub', text: parent ? 'A scene inside ' + labelOf(parent.id) + '. The camera dives into it from there.' : 'A scene with its own plinth on the floor plan.' }),
+      h('p', { class: 'sub', text: parent ? 'A scene inside ' + labelOf(parent.id) + '. The camera dives into it from there.' : 'A scene with its own spot on the floor plan.' }),
       textField('Name', () => d.label || '', (v) => { d.label = v; }, { relist: true, apply: {} }),
       h('div', { class: 'acts' }, btn('Look at it', () => api.viewScene(id)), btn('Add a stop for this scene', () => addStopFor(id))),
       h('h3', { text: 'What it contains' }),
@@ -856,12 +856,12 @@ export async function open(api, env) {
           numField('Floor Z', () => r3(p.z ?? at.z), (v) => { p.z = v; if (p.x == null) p.x = r3(at.x); }, { step: 0.5 })),
         checkField('Face along the route automatically', () => p.yaw == null || p.yaw === '', (on) => { if (on) delete p.yaw; else p.yaw = r3(at.yaw); }),
         p.yaw != null && p.yaw !== '' ? numField('Facing (degrees)', () => p.yaw, (v) => { p.yaw = v; }, { step: 5 }) : null,
-        checkField('Stand on a plinth', () => d.plinth !== false, (on) => { if (on) delete d.plinth; else d.plinth = false; }),
+        checkField('Stand on a plinth', () => d.plinth === true, (on) => { if (on) d.plinth = true; else delete d.plinth; }),
         h('div', { class: 'acts' }, btn(sel.handles ? 'Hide handles' : 'Move with handles', () => { sel.handles = !sel.handles; attachGizmo(); renderRight(); })),
       );
     }
     put(
-      numField('Room it takes up', () => d.radius ?? (pre ? pre.radius : 3), (v) => { d.radius = Math.max(0.05, v); }, { step: 0.1, hint: 'In its own units. Sets how far away the camera starts and how big the plinth is.' }),
+      numField('Room it takes up', () => d.radius ?? (pre ? pre.radius : 3), (v) => { d.radius = Math.max(0.05, v); }, { step: 0.1, hint: 'In its own units. Sets how far away the camera starts, and how big its plinth is if it has one.' }),
     );
     put(h('div', { class: 'acts' }, btn('Delete this scene', () => delScene(id), { danger: true })));
   }
