@@ -1,5 +1,6 @@
 // The page as a claude.ai artifact: a fake window.claude with a db (one document store) and an asset store served
 // at /_blob/<id>. Uploads a model file, checks the deck autosaves to the db, then reloads and checks both come back.
+import { fileURLToPath } from 'node:url';
 import { open, check, errorsOf } from './lib.mjs';
 const store = new Map(), blobs = new Map();
 async function withRuntime(o) {
@@ -24,7 +25,7 @@ await t.page.click('#btnEdit');
 await t.page.waitForSelector('#ed .ed-left .item');
 await t.page.click('#ed .tab >> text=Scenes'); await t.page.click('#ed .ed-left .item >> text=Shares'); await t.settle(1200);
 const [chooser] = await Promise.all([t.page.waitForEvent('filechooser'), t.page.click('#ed .ed-right >> text=+ Model file')]);
-await chooser.setFiles(new URL('./fixtures/cube.obj', import.meta.url).pathname);
+await chooser.setFiles(fileURLToPath(new URL('./fixtures/cube.obj', import.meta.url)));   // .pathname is /C:/… on Windows
 await t.page.waitForFunction(() => (window.deck.deck.scenes.find((s) => s.id === 'split').objects || []).some((o) => o.type === 'model'), null, { timeout: 120000 });
 const obj = await t.page.evaluate(() => window.deck.deck.scenes.find((s) => s.id === 'split').objects.find((o) => o.type === 'model'));
 console.log('added', JSON.stringify(obj), 'asset bytes', [...blobs.values()].map((b) => b.length));
