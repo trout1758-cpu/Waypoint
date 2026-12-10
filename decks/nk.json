@@ -1,0 +1,128 @@
+{
+ "version": 2,
+ "name": "How Tumors Disable Natural Killer Cells",
+ "title": "How Tumors Disable Natural Killer Cells",
+ "theme": {
+  "mode": "dark",
+  "accent": "#ee1b65",
+  "background": "#0B0F14",
+  "grid": false,
+  "route": false
+ },
+ "textStyles": [
+  {
+   "id": "title",
+   "name": "Title",
+   "font": "display",
+   "size": 5.2,
+   "bold": true,
+   "spacing": -0.03,
+   "line": 1.04,
+   "color": "#F2F5F7"
+  },
+  {
+   "id": "heading",
+   "name": "Heading",
+   "font": "display",
+   "size": 3.2,
+   "bold": true,
+   "spacing": -0.02,
+   "line": 1.1,
+   "color": "#F2F5F7"
+  },
+  {
+   "id": "body",
+   "name": "Body",
+   "font": "body",
+   "size": 2.1,
+   "color": "#B9C6CF",
+   "line": 1.5
+  },
+  {
+   "id": "label",
+   "name": "Label",
+   "font": "mono",
+   "size": 1.45,
+   "upper": true,
+   "spacing": 0.14,
+   "color": "#ee1b65"
+  }
+ ],
+ "assets": [],
+ "scenes": [
+  {
+   "id": "tissue",
+   "label": "Tissue",
+   "radius": 4,
+   "place": {
+    "x": 0,
+    "z": 0,
+    "yaw": 0
+   },
+   "objects": []
+  },
+  {
+   "id": "model",
+   "label": "The mechanism",
+   "parent": "tissue",
+   "radius": 3,
+   "place": {
+    "position": [
+     0,
+     1,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scale": 0.2
+   },
+   "objects": []
+  },
+  {
+   "id": "clinic",
+   "label": "NK cell therapy",
+   "radius": 3,
+   "place": {
+    "x": 40,
+    "z": 0,
+    "yaw": 0
+   },
+   "objects": []
+  },
+  {
+   "id": "dish",
+   "label": "The dish",
+   "radius": 3,
+   "place": {
+    "x": 80,
+    "z": 0,
+    "yaw": 0
+   },
+   "objects": []
+  },
+  {
+   "id": "cell",
+   "label": "NK cell",
+   "parent": "dish",
+   "radius": 3,
+   "place": {
+    "position": [
+     0,
+     0.5,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scale": 0.15
+   },
+   "objects": []
+  }
+ ],
+ "stops": []
+}
