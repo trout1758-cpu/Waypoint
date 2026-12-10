@@ -218,6 +218,11 @@ const Models = (() => {
     try {
       if (!cloneFn) cloneFn = (await import('three/addons/utils/SkeletonUtils.js')).clone;
       const model = await get(src, o), obj = cloneFn(model.root);
+      // A clone shares the cached file's materials, so a tint recolours copies of them: other instances keep their colour.
+      if (o.tint) {
+        const tinted = (mat) => { const c = mat.clone(); if (c.color) c.color.set(o.tint); return c; };
+        obj.traverse((m) => { if (m.isMesh && m.material) m.material = Array.isArray(m.material) ? m.material.map(tinted) : tinted(m.material); });
+      }
       const size = model.box.getSize(new T.Vector3()), mid = model.box.getCenter(new T.Vector3());
       let s = o.scale ?? 1;
       if (o.height) s *= o.height / (size.y || 1);

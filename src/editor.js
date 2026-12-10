@@ -989,7 +989,10 @@ export async function open(api, env) {
       if (o.src && !files.some(([v]) => v === o.src)) files.push([o.src, o.src]);
       put(selectField('File', files, () => o.src || '', (v) => { o.src = v; }, { apply: rebuild }),
         h('div', { class: 'acts' }, btn('Upload a model file…', () => pickModelFile(id, i))),
-        numField('Height (0 keeps the file\'s own size)', () => o.height ?? 0, (v) => { o.height = Math.max(0, v); }, { step: 0.1, apply: rebuild }));
+        numField('Height (0 keeps the file\'s own size)', () => o.height ?? 0, (v) => { o.height = Math.max(0, v); }, { step: 0.1, apply: rebuild }),
+        colorField('Colour', () => o.tint, (v) => { o.tint = v; }, { apply: rebuild }),
+        o.tint ? h('div', { class: 'acts' }, btn('Use the file’s own colours', () => commit(() => { delete o.tint; }, rebuild)))
+          : h('p', { class: 'sub', text: 'Shows the file’s own colours. Pick a colour to recolour the whole model.' }));
       const node = api.nodeOf(id, i), info = node && node.userData.mover.children[0] && node.userData.mover.children[0].userData.model;
       if (info && info.clips.length) put(selectField('Animation', [['', 'First clip'], ...info.clips.map((c) => [c, c]), ['false', 'None']], () => (o.clip === false ? 'false' : o.clip ?? ''), (v) => { if (v === '') delete o.clip; else o.clip = v === 'false' ? false : v; }, { apply: rebuild }));
     }
