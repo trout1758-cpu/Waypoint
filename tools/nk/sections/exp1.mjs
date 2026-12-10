@@ -25,9 +25,9 @@ export default function exp1() {
     stop('cell', 'CYTO-ID lights the vesicles', cam([0.6, -0.85, 0.2], 6, 10, 0.5), [K()], { tweaks: show(E1.lit) }),
     stop('cell', 'Exit blocked: vesicles pile up', cam([0.85, -0.95, 0.25], 15, 10, 0.5), [K()], { tweaks: show(E1.blocked, { 'c-l-apg': { hidden: true } }) }),
     stop('cell', 'Two cells compared', cam([-2.5, -0.4, 0], 0, 5, 1.05), [K()], { tweaks: BOTH }),
-    stop('cell', 'Human flux', cam([-1.45, 0.3, 0], 0, 0, 1.6), data(), { offset: LEFT, tweaks: BOTH }),
-    stop('cell', 'Mouse flux', cam([-1.45, 0.3, 0], 0, 0, 1.6), [...data(),
+    stop('cell', 'Human flux', cam([-1.45, 0.3, 0], 0, 0, 2.0), data(), { offset: [-0.19, 0], tweaks: BOTH }),
+    stop('cell', 'Mouse flux', cam([-1.45, 0.3, 0], 0, 0, 2.0), [...data(),
       caption('e1-m-l', 'MOUSE · PTEN-NULL', 75, 19, 22, { style: 'label' }),
-      panel('e1-m', 'fig_mouse_flux', 75, 23, 22, 44)], { offset: LEFT, tweaks: BOTH }),
+      panel('e1-m', 'fig_mouse_flux', 75, 23, 22, 44)], { offset: [-0.19, 0], tweaks: BOTH }),
   ];
 }

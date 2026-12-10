@@ -76,6 +76,20 @@
     "kind": "model",
     "from": "sandbox"
   },
+  "ampk": {
+    "id": "9a6d82668b52ba1d816a4bed6c2c088f",
+    "name": "ampk.glb",
+    "size": 360076,
+    "kind": "model",
+    "from": "models-in"
+  },
+  "autolysosome_cutaway": {
+    "id": "835468c83c8e664f99d24c2e337d823a",
+    "name": "autolysosome_cutaway.glb",
+    "size": 272032,
+    "kind": "model",
+    "from": "models-in"
+  },
   "autophagosome_cutaway": {
     "id": "86ca8526b0a53802a982a9851236b9b2",
     "name": "autophagosome_cutaway.glb",
@@ -111,10 +125,31 @@
     "kind": "model",
     "from": "models-in"
   },
+  "centrifuge_tubes": {
+    "id": "3b035fb3bf723fd4dcbbcf2be090c26d",
+    "name": "centrifuge_tubes.glb",
+    "size": 217676,
+    "kind": "model",
+    "from": "models-in"
+  },
   "culture_flask": {
     "id": "19502dc6d625c22e597d75d0ebca073f",
     "name": "culture_flask.glb",
     "size": 135828,
+    "kind": "model",
+    "from": "models-in"
+  },
+  "culture_well": {
+    "id": "b4e01c47c5828e266d34a4f47f02d5c5",
+    "name": "culture_well.glb",
+    "size": 210792,
+    "kind": "model",
+    "from": "models-in"
+  },
+  "culture_well_plate": {
+    "id": "c89ce33f17440e1f9755fda0741d0156",
+    "name": "culture_well_plate.glb",
+    "size": 442756,
     "kind": "model",
     "from": "models-in"
   },
@@ -230,6 +265,13 @@
     "kind": "model",
     "from": "models-in"
   },
+  "lc3_protein": {
+    "id": "9ed57c0ef5797102dd341f901327078b",
+    "name": "lc3_protein.glb",
+    "size": 109444,
+    "kind": "model",
+    "from": "models-in"
+  },
   "ly2109761": {
     "id": "d64d8ebeb37eb4ab58474b8c6062c3cb",
     "name": "ly2109761.glb",
@@ -329,9 +371,9 @@
     "from": "models-in"
   },
   "patient_figure": {
-    "id": "28b89673f17e4d0d74b1031bbc0c3a00",
+    "id": "bb326def2fbf408816c2c27238431606",
     "name": "patient_figure.glb",
-    "size": 135192,
+    "size": 110284,
     "kind": "model",
     "from": "models-in"
   },

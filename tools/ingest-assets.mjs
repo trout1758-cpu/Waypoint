@@ -126,8 +126,11 @@ writeFileSync(MANIFEST, JSON.stringify(sorted, null, 2) + '\n');
 // What the model requests still need.
 const doc = join(root, 'docs/model-requests.md');
 if (existsSync(doc)) {
-  const requested = [...readFileSync(doc, 'utf8').matchAll(/^## \d+\. `([^`]+)\.glb`/gm)].map((m) => m[1]);
-  const missing = requested.filter((n) => !(manifest[n] && manifest[n].from === 'models-in'));
+  // One section per request; a **Status.** line saying Dropped takes it off the list, and a model may arrive as numbered variants (name_1, name_2).
+  const requested = readFileSync(doc, 'utf8').split(/^(?=## \d+\. `)/m).map((sec) => [sec.match(/^## \d+\. `([^`]+)\.glb`/), sec])
+    .filter(([m, sec]) => m && !/^\*\*Status\.\*\*.*\bdropped\b/im.test(sec)).map(([m]) => m[1]);
+  const arrived = (n) => [n, n + '_1'].some((k) => manifest[k] && manifest[k].from === 'models-in');
+  const missing = requested.filter((n) => !arrived(n));
   console.log('manifest: ' + Object.keys(sorted).length + ' names · requested models still missing: ' + missing.length);
   if (missing.length && missing.length < requested.length) console.log('  ' + missing.join(', '));
 }

@@ -41,15 +41,58 @@ function pairing() {
   ];
 }
 
+// Experiment 2's killing assay: NK cells against PC3 targets. The right well's NK cell (metformin-treated: the one the
+// camera dives into) has killed its neighbour, which lies in pieces, apoptotic bodies, where the live PC3 stood; the left
+// well's untreated, tumour-conditioned NK cell sits among live targets. Hidden in the dish's own look; Experiment 2's
+// dish stops show them (and hide the live PC3 that died).
+const DEAD_AT = [1.7, 0.36, 0.3];
+const BITS = [[0, 0, 0, 0.13], [0.11, 0.04, 0.07, 0.08], [-0.06, 0.07, 0.11, 0.07], [0.09, -0.01, -0.09, 0.09], [-0.11, 0.01, -0.05, 0.06], [0.02, 0.09, -0.02, 0.06]];
+const dead = () => BITS.map(([x, y, z, d], i) => ({ id: 'e2-dead-' + (i + 1), type: 'sphere', name: 'killed PC3 (apoptotic body)', color: COLORS.tumour,
+  opacity: 0.9, rough: 0.6, position: [DEAD_AT[0] + x, DEAD_AT[1] + y, DEAD_AT[2] + z], rotation: [0, 0, 0], scale: [d, d, d], ...e1, appear: { style: 'pop' }, exit: 'pop' }));
+const DEAD = BITS.map((_, i) => 'e2-dead-' + (i + 1));
+export const E2_DISH = {
+  assay: [...DEAD, 'e2-l-target', 'e2-l-dead'],
+  wells: [...DEAD, 'e2-pc3-l1', 'e2-pc3-l2', 'e2-well-l', 'e2-well-r'],
+};
+function killing() {
+  const props = { ...e1 };
+  return [
+    ...dead(),
+    ...model('e2-pc3-l1', 'pc3_cancer_cell', { position: [-0.95, 0.3, 0.4], rotation: [0, -20, 0], height: 0.3, size: [0.75, 0.3, 0.75], labelSize: 0.16, name: 'PC3 target', props }),
+    ...model('e2-pc3-l2', 'pc3_cancer_cell', { position: [-1.8, 0.3, -0.4], rotation: [0, 110, 0], height: 0.26, size: [0.65, 0.26, 0.65], labelSize: 0.16, name: 'PC3 target', props }),
+    { ...sceneLabel('e2-l-target', 'PC3 target', [0.8, 0.78, 0.35], { size: 0.13 }), ...e1 },
+    { ...sceneLabel('e2-l-dead', 'killed', [2.05, 0.5, 0.5], { size: 0.13, color: '#FFD9DA' }), ...e1 },
+    { ...sceneLabel('e2-well-l', 'Tumor-conditioned', [WELL.left[0], 0.2, 1.3], { size: 0.2 }), ...e1 },
+    { ...sceneLabel('e2-well-r', '+ Metformin', [WELL.right[0], 0.2, 1.3], { size: 0.2 }), ...e1 },
+  ];
+}
+
+// Before the conclusion, "The setting": the two wells turn out to be two of a 6-well plate's, and the label names what
+// fills them. The plate's wells are spaced 39 mm apart, the wells 35 mm across: at height PLATE_H its pitch is the
+// 2.7 between WELL.left and WELL.right. Turned a quarter, its two columns run back from the two wells, which fill its
+// front row; the one well the file comes with filled (its front middle) lands behind the right well, a third in use.
+const WELL_H = 1.127;                           // culture_well.glb is 1.95 times as wide as it is tall: 2.2 across
+const WELL_SEE = 0.3;                           // walls and medium see-through, so the cells on the well floor show
+const PLATE_H = 1.311;                          // culture_well_plate.glb: 2.06 units between wells at height 1
+export const PLATE_AT = [0, -0.06, -2.7];       // its well floors level with the wells' (its rim skirt goes lower)
+export const LIM_DISH = ['lim-l-medium', 'plate'];
+const limits = () => [
+  ...model('plate', 'culture_well_plate', { position: PLATE_AT, rotation: [0, 90, 0], height: PLATE_H, size: [8.8, PLATE_H, 5.9], name: '6-well plate',
+    props: { hideInside: true, opacity: WELL_SEE, states: { 0: { hidden: true } }, appear: { style: 'fade' }, exit: 'fade' } }),
+  { ...sceneLabel('lim-l-medium', 'tumor-conditioned medium', [0, 1.4, 1.2], { size: 0.42 }), hideInside: true, states: { 0: { hidden: true } }, appear: { style: 'fade' }, exit: 'fade' },
+];
+
 export default function dish() {
   return { id: 'dish', label: 'The dish', radius: 3, place: { x: 80, z: 0, yaw: 0 }, objects: [
-    ...model('well-l', 'culture_well', { position: WELL.left, height: 0.8, size: [2.2, 0.8, 2.2], props: { hideInside: true } }),
-    ...model('well-r', 'culture_well', { position: WELL.right, height: 0.8, size: [2.2, 0.8, 2.2], props: { hideInside: true } }),
+    ...model('well-l', 'culture_well', { position: WELL.left, height: WELL_H, size: [2.2, WELL_H, 2.2], props: { hideInside: true, opacity: WELL_SEE } }),
+    ...model('well-r', 'culture_well', { position: WELL.right, height: WELL_H, size: [2.2, WELL_H, 2.2], props: { hideInside: true, opacity: WELL_SEE } }),
     ...model('nk-l', 'nk_cell_stylized', { position: [-1.35, 0.35, 0], height: 0.45, tint: COLORS.nk, name: 'NK cell (left well)', props: { hideInside: true } }),
     ...model('nk-r', 'nk_cell_stylized', { position: [1.35, 0.35, 0], height: 0.45, tint: COLORS.nk, name: 'NK cell (right well)', props: { hideInside: true } }),
-    ...model('pc3', 'pc3_cancer_cell', { position: [1.95, 0.3, 0.55], rotation: [0, -30, 0], height: 0.3, size: [0.75, 0.3, 0.75], labelSize: 0.16, name: 'PC3 cancer cell', props: { hideInside: true } }),
-    ...model('pc3-2', 'pc3_cancer_cell', { position: [0.8, 0.3, -0.5], rotation: [0, 70, 0], height: 0.26, size: [0.65, 0.26, 0.65], labelSize: 0.16, name: 'PC3 cancer cell', props: { hideInside: true } }),
+    ...model('pc3', 'pc3_cancer_cell', { position: [1.75, 0.3, 0.35], rotation: [0, -30, 0], height: 0.3, size: [0.75, 0.3, 0.75], labelSize: 0.16, name: 'PC3 cancer cell', props: { hideInside: true } }),
+    ...model('pc3-2', 'pc3_cancer_cell', { position: [0.95, 0.3, -0.45], rotation: [0, 70, 0], height: 0.26, size: [0.65, 0.26, 0.65], labelSize: 0.16, name: 'PC3 cancer cell', props: { hideInside: true } }),
     ...secreted(),
     ...pairing(),
+    ...killing(),
+    ...limits(),
   ] };
 }

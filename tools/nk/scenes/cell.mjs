@@ -27,6 +27,7 @@ export function facing(θ, φ = 0) {
 }
 export const LATER = { 0: { hidden: true } };   // hidden in the cell's own look; Experiment 3's stops show it
 const later = (o) => ({ ...o, states: LATER });
+const ids = (list) => list.flatMap((o) => o.id ? [o.id] : []);
 
 // Where the receptors stand (degrees round the cell), and how deep their base sits inside the membrane.
 export const TGFBR = 155, CXCR4 = 202;
@@ -160,6 +161,31 @@ function normalCell() {
   const furniture = cellParts('k-', NORMAL_AT).filter((o) => !o.states && o.id !== 'k-l-apg').map((o) => ({ ...o, ...fade, states: LATER }));
   return [...furniture, ...e1Layer('k-', NORMAL_AT, PILE_NORMAL)];
 }
+// The exit open: the autophagosome has fused with the lysosome into an autolysosome, where its load is digested. Blocked,
+// none forms, and that is when the vesicles pile up.
+const ALYS_AT = [1.55, -0.5, -0.05], ALYS_H = 0.34;
+const autolysosome = () => [
+  ...model('c-e1-alys', 'autolysosome_cutaway', { position: [ALYS_AT[0], ALYS_AT[1] - ALYS_H / 2, ALYS_AT[2]], rotation: [0, -20, 0], height: ALYS_H,
+    size: [ALYS_H, ALYS_H, ALYS_H], labelSize: 0.12, name: 'autolysosome', props: { states: LATER, ...pops } }),
+  label('c-e1-l-alys', 'autolysosome', [1.95, -0.35, 0.3]),
+];
+// LC3-II, the stain the flux figures count (slide 6's title): studs on the autophagosomes' outer membrane. The cutaways
+// open toward the camera, so the studs sit round their outline. Shown from the blocked stop on, when they have piled up.
+const LC3_H = 0.07;
+const LC3_DIRS = [[1, 0.25, -0.2], [-0.95, 0.4, -0.2], [0.25, 1, -0.15], [-0.5, -0.85, -0.2], [0.75, -0.7, -0.15]].map((v) => {
+  const n = Math.hypot(...v); return v.map((x) => x / n);
+});
+function lc3() {
+  const on = (id, c, r, dirs) => dirs.flatMap((d, i) => model(id + '-' + (i + 1), 'lc3_protein', {
+    position: [0, 1, 2].map((k) => +(c[k] + d[k] * (r + LC3_H * 0.35) - (k === 1 ? LC3_H / 2 : 0)).toFixed(4)),
+    rotation: [((i * 53) % 90) - 45, (i * 71) % 360, ((i * 29) % 60) - 30], height: LC3_H, name: 'LC3-II', props: { states: LATER, ...pops } }));
+  return [
+    ...on('c-e1-lc3-0', AT.autophagosome, 0.33, LC3_DIRS),
+    ...PILE.flatMap((c, j) => on('c-e1-lc3-' + (j + 1), c, VH / 2, [0, 1, 2].map((k) => LC3_DIRS[(k + j) % LC3_DIRS.length]))),
+    label('c-e1-l-lc3', 'LC3-II', [0.4, -0.12, 0.72], { color: '#F0D78C' }),
+  ];
+}
+const LC3_IDS = ids(lc3()).filter((id) => id !== 'c-e1-l-lc3');
 const E1_LABELS = [
   label('c-e1-l-cyto', 'CYTO-ID', [-0.3, -0.6, 0.7], { color: '#BDF7CC' }),
   label('c-e1-l-lyso', 'lysosome', [1.75, -0.8, 0.5]),
@@ -168,15 +194,14 @@ const E1_LABELS = [
   label('e1-l-normal', 'Normal', [NORMAL_AT[0], -2.4, 0.3], { size: 0.42 }),
   label('e1-l-tumor', 'Tumor', [0, -2.4, 0.3], { size: 0.42 }),
 ];
-const ids = (list) => list.flatMap((o) => o.id ? [o.id] : []);
 const TUMOUR_E1 = e1Layer('c-', [0, 0, 0], PILE);
 const vesicle = (n) => ['c-e1-h0', ...Array.from({ length: n }, (_, i) => ['c-e1-v' + (i + 1), 'c-e1-h' + (i + 1)]).flat()];
 // What Experiment 1's stops show.
 export const E1 = {
-  lit: [...vesicle(OPEN), 'c-e1-l-cyto', 'c-e1-l-lyso', 'c-e1-l-phago'],
-  blocked: [...vesicle(PILE.length), 'c-e1-block-a', 'c-e1-block-b', 'c-e1-l-cyto', 'c-e1-l-lyso', 'c-e1-l-block'],
+  lit: [...vesicle(OPEN), 'c-e1-alys', 'c-e1-l-alys', 'c-e1-l-cyto', 'c-e1-l-lyso', 'c-e1-l-phago'],
+  blocked: [...vesicle(PILE.length), ...LC3_IDS, 'c-e1-block-a', 'c-e1-block-b', 'c-e1-l-cyto', 'c-e1-l-lyso', 'c-e1-l-block', 'c-e1-l-lc3'],
   // Both cells, both blocked, with their labels; the tumour cell's own small labels give way to the cells' names.
-  both: [...vesicle(PILE.length), 'c-e1-block-a', 'c-e1-block-b', ...ids(normalCell()), 'e1-l-normal', 'e1-l-tumor'],
+  both: [...vesicle(PILE.length), ...LC3_IDS, 'c-e1-block-a', 'c-e1-block-b', ...ids(normalCell()), 'e1-l-normal', 'e1-l-tumor'],
 };
 
 // The experiments' drugs and switches. Hidden in the cell's own look; their stops show them.
@@ -189,13 +214,87 @@ function tools() {
     // Plerixafor plugs CXCR4's pocket, outside.
     ...model('plerix', 'plerixafor', { position: add(onCell(CXCR4, 0.42), [0, 0, 0.15]), rotation: facing(CXCR4), height: 0.3, size: [0.45, 0.3, 0.2], labelSize: 0.13, props: hidden }),
     later(sceneLabel('l-plerix', 'Plerixafor', add(onCell(CXCR4, 0.42), [-0.25, 0.42, 0.3]), { size: 0.12, color: '#FFD9DA' })),
-    ...model('metformin', 'metformin', { position: [-0.95, 0.35, 0.9], height: 0.16, size: [0.25, 0.16, 0.18], labelSize: 0.14, props: hidden }),
-    ...model('ampk', 'ampk', { position: [-0.65, -0.45, 0.9], height: 0.35, size: [0.4, 0.35, 0.3], labelSize: 0.14, props: hidden }),
-    ...model('beclin1', 'beclin1', { position: [0.05, -0.95, 0.85], height: 0.28, size: [0.3, 0.28, 0.2], labelSize: 0.14, props: hidden }),
   ];
 }
 
+// Experiment 2: switch autophagy back on. Metformin crosses in and AMPK lights (a warm halo); new phagophores and
+// autophagosomes form. CRISPRa raises Beclin-1, which gathers at the phagophores. Hidden in the cell's own look;
+// Experiment 2's stops show what each needs. Ids: metformin, ampk, beclin1 and e2-….
+const E2_SWITCH = '#FFD36E';   // "switched on"
+// All of it in the cell's lower left, clear of the receptors: metformin crosses the membrane below CXCR4, AMPK lights
+// just inside, and the phagophores it starts sit along the bottom beside the cell's own.
+const MET = [[onCell(236, 0.42, 14), [10, 30, 20]], [onCell(224, 0.62, 26), [-20, 80, 40]]];
+const MET_IN = onCell(231, 0.05, 20);   // where metformin crosses the membrane: AMPK's arrow starts here
+const MET_H = 0.3;
+const AMPK_AT = [-0.85, -0.62, 0.55], AMPK_H = 0.42;
+const NEW_PHAGO = [[-0.15, -1.62, 0.5, 0.32], [-0.95, -1.2, 0.35, 0.32]];
+const NEW_APG = [[0.95, -1.25, 0.35], [0.75, -0.45, 0.45]];
+const BEC_H = 0.1;
+// Extra Beclin-1 gathered at the rims of the phagophores, two to each: the cell's own (AT.phagophore, 0.42 tall) and
+// the two new ones. Each is a short rod tilted onto the cup's rim.
+const RIMS = [[...AT.phagophore, 0.42], ...NEW_PHAGO];
+const BECLIN = RIMS.flatMap(([x, y, z, h]) => [[x - 0.13, y + h / 2 + 0.02, z + 0.1, 32], [x + 0.13, y + h / 2 + 0.02, z + 0.1, -32]]);
+const BEC_IDS = BECLIN.map((_, i) => (i ? 'e2-bec-' + (i + 1) : 'beclin1'));
+const e2Arrow = (id, a, b, bend, name) => {
+  const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+  return later({ id, type: 'arrow', name, to: [r4(Math.hypot(d[0], d[1])), 0, r4(d[2])], bend, width: 0.03, color: '#D5DEE4', head: 1,
+    position: a, rotation: [0, 0, r4(Math.atan2(d[1], d[0]) / DEG)], scale: [1, 1, 1], appear: { style: 'draw' } });
+};
+function exp2() {
+  const hidden = { states: LATER, ...pops };
+  return [
+    ...MET.flatMap(([at, rot], i) => model(i ? 'e2-met-' + (i + 1) : 'metformin', 'metformin', { position: add(at, [0, -MET_H / 2, 0]), rotation: rot, height: MET_H,
+      size: [0.3, MET_H, 0.2], labelSize: 0.14, name: 'metformin', props: hidden })),
+    ...model('ampk', 'ampk', { position: AMPK_AT, height: AMPK_H, size: [0.4, AMPK_H, 0.3], labelSize: 0.14, name: 'AMPK', props: hidden }),
+    later({ id: 'e2-ampk-h', type: 'sphere', name: 'AMPK on', color: E2_SWITCH, glow: 0.9, opacity: 0.25, rough: 1,
+      position: add(AMPK_AT, [0, AMPK_H / 2, 0]), rotation: [0, 0, 0], scale: [0.62, 0.62, 0.62], appear: { style: 'fade' }, exit: 'fade' }),
+    e2Arrow('e2-a-met', MET_IN, add(AMPK_AT, [-0.05, -0.08, 0.05]), 0.2, 'metformin → AMPK'),
+    e2Arrow('e2-a-ampk', add(AMPK_AT, [0.3, 0.05, 0.05]), add(AT.phagophore, [-0.05, 0.28, 0.1]), -0.25, 'AMPK → phagophore'),
+    ...NEW_PHAGO.flatMap(([x, y, z, h], i) => model('e2-ph' + (i + 1), 'phagophore', { position: [x, y - h / 2, z], rotation: [0, i ? 35 : -30, 0], height: h,
+      tint: COLORS.vesicle, name: 'phagophore', props: hidden })),
+    ...NEW_APG.flatMap(([x, y, z], i) => model('e2-v' + (i + 1), 'autophagosome_cutaway', { position: [x, y - VH / 2, z], rotation: [0, i ? 20 : -15, 0], height: VH,
+      tint: COLORS.vesicle, name: 'autophagosome', props: hidden })),
+    ...BECLIN.flatMap(([x, y, z, rz], i) => model(BEC_IDS[i], 'beclin1', { position: add([x, y - BEC_H / 2, z], [0, 0, 0]), rotation: [0, 15, rz], height: BEC_H,
+      size: [0.5, BEC_H, 0.2], labelSize: 0.12, name: 'Beclin-1', props: hidden })),
+    label('e2-l-met', 'metformin', add(MET[1][0], [-0.15, 0.32, 0.1])),
+    label('e2-l-ampk', 'AMPK', add(AMPK_AT, [0.05, AMPK_H + 0.3, 0.15]), { color: '#FFE7A8' }),
+    label('e2-l-bec', 'Beclin-1', [-0.35, -0.62, 0.6]),
+    label('e2-l-phago', 'phagophore', [-0.6, -1.98, 0.6]),
+  ];
+}
+// What Experiment 2's stops show in the cell.
+export const E2 = {
+  metformin: ['metformin', 'e2-met-2', 'ampk', 'e2-ampk-h', 'e2-a-met', 'e2-a-ampk', 'e2-ph1', 'e2-ph2', 'e2-v1', 'e2-v2', 'e2-l-met', 'e2-l-ampk'],
+  beclin: [...BEC_IDS, 'e2-ph1', 'e2-ph2', 'e2-l-bec', 'e2-l-phago'],
+  rescued: [...BEC_IDS, 'e2-ph1', 'e2-ph2', 'e2-v1', 'e2-v2', 'e2-l-bec', 'e2-l-phago'],
+};
+
+// Before the conclusion, what isn't settled yet. "The cells": this NK cell is NK-92, a line. "The tools": every
+// intervention the deck used, at once, each at its own point. "The arrow": a healthy and a damaged mitochondrion side
+// by side in front of the lysosome's place, with a loop of arrows between the damage and the autophagosome: which
+// drives which is open. Ids: lim-…; "The tools" reuses Experiment 2's and 3's own pieces.
+const DMG_AT = [1.3, -0.95, 0.4], OK_AT = [1.5, -0.2, 0.4];
+function limits() {
+  const fades = { appear: { style: 'fade' }, exit: 'fade' };
+  return [
+    label('lim-l-nk92', 'NK-92 cell line', onCell(58, 0.35), { size: 0.24 }),
+    ...model('lim-mito-ok', 'mitochondrion_healthy_1', { position: OK_AT, rotation: [0, 20, 78], height: 0.28, size: [0.6, 0.28, 0.3], name: 'mitochondrion (healthy)', props: { states: LATER, ...fades } }),
+    ...model('lim-mito-dmg', 'mitochondrion_damaged', { position: DMG_AT, rotation: [0, -20, 60], height: 0.34, size: [0.6, 0.34, 0.34], name: 'mitochondrion (damaged)', props: { states: LATER, ...fades } }),
+    // A loop: the top arrow runs from the damage to the autophagosome, the bottom one back.
+    e2Arrow('lim-a-1', [1.12, -0.82, 0.62], [0.7, -0.82, 0.55], -0.45, 'damage → broken autophagy?'),
+    e2Arrow('lim-a-2', [0.7, -1.18, 0.55], [1.12, -1.18, 0.62], -0.45, 'broken autophagy → damage?'),
+    label('lim-l-q', '?', [0.91, -1.0, 0.72], { size: 0.24, color: '#FFE7A8' }),
+    label('lim-l-ok', 'healthy', add(OK_AT, [0.05, 0.45, 0.2])),
+    label('lim-l-dmg', 'damaged', add(DMG_AT, [0.05, -0.45, 0.25])),
+  ];
+}
+export const LIM = {
+  cells: ['lim-l-nk92'],
+  tools: ['metformin', 'e2-met-2', 'ampk', 'e2-ampk-h', 'e2-l-met', 'e2-l-ampk', ...BEC_IDS, 'e2-ph1', 'e2-ph2', 'e2-l-bec', 'ly', 'l-ly', 'plerix', 'l-plerix'],
+  arrow: ['lim-mito-ok', 'lim-mito-dmg', 'lim-a-1', 'lim-a-2', 'lim-l-q', 'lim-l-ok', 'lim-l-dmg'],
+};
+
 export default function cell() {
   return { id: 'cell', label: 'NK cell', parent: 'dish', radius: 3, place: { position: [1.35, 0.575, 0], rotation: [0, 0, 0], scale: 0.12 },
-    objects: [...cellParts('c-'), ...TUMOUR_E1, ...normalCell(), ...E1_LABELS, ...tools()] };
+    objects: [...cellParts('c-'), ...TUMOUR_E1, ...autolysosome(), ...lc3(), ...normalCell(), ...E1_LABELS, ...tools(), ...exp2(), ...limits()] };
 }

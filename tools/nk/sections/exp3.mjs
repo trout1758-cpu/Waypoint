@@ -3,7 +3,7 @@
 // finished mechanism. What shows at each stop is listed in full there: tweaks hold for one stop only.
 import { header, kicker, title, caption, rowHead } from '../palette.mjs';
 import { panel } from '../assets.mjs';
-import { stop, cam, show, LEFT } from '../stop.mjs';
+import { stop, cam, show } from '../stop.mjs';
 import { AT, DOCK } from '../scenes/cell.mjs';
 import { CANDIDATES, CHOSEN } from '../scenes/dish.mjs';
 
@@ -43,7 +43,7 @@ export default function exp3() {
     ...panels,
     caption('e3-cite', 'Experiment 3 · Fig. 6B, 5I–J, 5G–H · Portale et al. 2024', 30, 94, 66, { align: 'right' }),
   ];
-  const WHOLE = cam([-1.4, -0.1, 0], -8, 6, 0.6), BEAT = (az) => cam([-1.0, -0.1, 0], az, 6, 1.15);
+  const WHOLE = cam([-1.4, -0.1, 0], -8, 6, 0.6), BEAT = (az) => cam([-1.0, -0.1, 0], az, 6, 1.35), BEAT_AT = [-0.235, 0];
   return [
     // The dish: the tumour's secreted factors around the cell, then only the one that matters.
     stop('dish', 'Experiment 3', cam([1.35, 0.7, 0], -12, 18, 0.3), header('e3', 'EXPERIMENT 3', 'So what is the tumor actually secreting — and how does it reach the autophagy genes?'),
@@ -79,14 +79,14 @@ export default function exp3() {
     stop('cell', 'Beat 1: TGF-β raises CXCR4', BEAT(-4), beat('1 · TGF-β Raises CXCR4', [
       panel('e3-mfi', 'fig_cxcr4_mfi', 56, 20.5, 34, 50),
       caption('e3-mfi-l', 'CXCR4 (MFI)', 56, 71.5, 34, { align: 'center' }),
-    ]), { offset: LEFT, tweaks: show(MECHANISM, BOTH_BOUND) }),
+    ]), { offset: BEAT_AT, tweaks: show(MECHANISM, BOTH_BOUND) }),
     stop('cell', 'Beat 2: CXCL12 alone is enough', BEAT(-2), beat('2 · CXCL12 Alone Is Enough', [
       panel('e3-c12f', 'fig_cxcl12_flux', 52, 22, 22, 34),
       panel('e3-c12k', 'fig_cxcl12_killing', 75, 22, 22, 34),
-    ]), { offset: LEFT, tweaks: show([...MECHANISM, ...c('add-a', 'add-b')], BOTH_BOUND) }),
+    ]), { offset: BEAT_AT, tweaks: show([...MECHANISM, ...c('add-a', 'add-b')], BOTH_BOUND) }),
     stop('cell', 'Beat 3: blocking CXCR4 restores both', BEAT(0), beat('3 · Blocking CXCR4 Restores Both', [
       panel('e3-plf', 'fig_plerix_flux', 52, 21, 22, 48),
       panel('e3-plk', 'fig_plerix_killing', 75, 21, 22, 48),
-    ]), { offset: LEFT, tweaks: show(RESTORED, { ...TGFB_BOUND, ...NO_MITO }) }),
+    ]), { offset: BEAT_AT, tweaks: show(RESTORED, { ...TGFB_BOUND, ...NO_MITO }) }),
   ];
 }

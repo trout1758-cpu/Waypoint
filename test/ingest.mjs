@@ -47,9 +47,13 @@ for (const key of ['nk_cell_stylized', 'tumor_tissue_lite', 'TGFb_receptor_unbou
 // Same-named sandbox files with different content stay reachable: three different tumor_v3_lite.glb exist.
 check(Object.keys(manifest).filter((k) => k.startsWith('tumor_v3_lite')).length === 3, 'expected all three tumor_v3_lite versions in the manifest');
 // It reports which requested models have not arrived: every `name.glb` heading in the request doc, less models-in/.
-const requested = [...read('docs/model-requests.md').matchAll(/^## \d+\. `([^`]+)\.glb`/gm)].map((m) => m[1]);
-check(requested.length === 24, 'expected 24 requested models in docs/model-requests.md, found ' + requested.length);
-const arrived = requested.filter((n) => existsSync(root + 'models-in/' + n + '.glb'));
-for (const n of arrived) check(manifest[n] && manifest[n].kind === 'model', 'arrived render ' + n + ' missing from the manifest');
+// A request whose **Status.** line says Dropped is off the list; one delivered as numbered variants (name_1.glb) counts.
+const sections = read('docs/model-requests.md').split(/^(?=## \d+\. `)/m).map((sec) => [sec.match(/^## \d+\. `([^`]+)\.glb`/), sec]).filter(([m]) => m);
+check(sections.length === 24, 'expected 24 requested models in docs/model-requests.md, found ' + sections.length);
+const dropped = sections.filter(([, sec]) => /^\*\*Status\.\*\*.*\bdropped\b/im.test(sec)).map(([m]) => m[1]);
+check(dropped.join() === 'flow_cytometer', 'expected only flow_cytometer marked dropped, found ' + (dropped.join() || 'none'));
+const requested = sections.map(([m]) => m[1]).filter((n) => !dropped.includes(n));
+const arrived = requested.filter((n) => existsSync(root + 'models-in/' + n + '.glb') || existsSync(root + 'models-in/' + n + '_1.glb'));
+for (const n of arrived) { const k = manifest[n] ? n : n + '_1'; check(manifest[k] && manifest[k].kind === 'model', 'arrived render ' + n + ' missing from the manifest'); }
 const missing = requested.length - arrived.length;
 check(new RegExp('still missing: ' + missing + '\\b').test(out2), 'the ingest did not report ' + missing + ' requested models still missing');

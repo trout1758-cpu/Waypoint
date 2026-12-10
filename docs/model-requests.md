@@ -289,6 +289,8 @@ image textures. No cameras, lights or empties.
 
 ## 6. `mitochondrion_healthy.glb`
 
+**Status.** Delivered as two variants, `mitochondrion_healthy_1.glb` and `mitochondrion_healthy_2.glb`; the deck uses both.
+
 **Vision.** The reference state. Needed so the damaged one means something — and the paper's
 limitations slide turns on whether broken mitochondria or broken autophagy comes first.
 
@@ -1062,6 +1064,8 @@ cameras, lights or empties.
 ---
 
 ## 23. `flow_cytometer.glb`
+
+**Status.** Dropped by the owner on 2026-12-10: not wanted in the presentation.
 
 **Vision.** "Read on a flow cytometer one cell at a time" — slide 5's own words. A stylised cutaway
 of the flow cell, showing single cells in a stream crossing a laser, makes the method visible in one

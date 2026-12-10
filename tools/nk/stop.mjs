@@ -25,5 +25,8 @@ export function show(ids, more = {}) {
   return tw;
 }
 
-// Where the 3D subject goes when figure panels fill the right half of the view.
+// Where the 3D subject goes when figure panels fill the right half of the view: the focus sits 28% of the way across.
+// The engine keeps the vertical view and shows more at the sides on a wider screen, so a subject on the left grows,
+// as a share of the width, on a narrower one. Each figure stop is framed to clear the panels and the left edge on a
+// 4:3 projector as well as a 16:9 or ultrawide screen; a stop whose subject is lopsided nudges the focus with its own offset.
 export const LEFT = [-0.22, 0];

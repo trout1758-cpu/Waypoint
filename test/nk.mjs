@@ -27,7 +27,7 @@ const SECTIONS = {
   exp1: ['dish', 'dish', 'cell', 'cell', 'cell', 'cell', 'cell'],
   exp2: ['cell', 'cell', 'dish', 'dish', 'dish', 'cell', 'cell'],
   exp3: ['dish', 'dish', 'cell', 'cell', 'cell', 'cell', 'cell', 'cell', 'cell', 'cell', 'cell', 'cell', 'cell', 'cell'],
-  limits: ['dish', 'dish', 'dish', 'dish'],
+  limits: ['cell', 'dish', 'cell', 'cell'],
   finale: ['tissue', 'model'],
 };
 const ROOT = { tissue: 'tissue', model: 'tissue', clinic: 'clinic', dish: 'dish', cell: 'dish' };
@@ -103,21 +103,21 @@ deck.stops.forEach((st, i) => {
 // ---- helpers the sections share ----
 const stopIdx = (name) => { const i = deck.stops.findIndex((s) => s.name === name); check(i >= 0, 'no stop named ' + name); return i; };
 const sectionStart = (k) => { const names = Object.keys(SECTIONS); return names.slice(0, names.indexOf(k)).reduce((n, j) => n + SECTIONS[j].length, 0); };
-// Figure panels beside the cell, never on it: in a very wide and a very tall window every panel stays on screen and,
+// Figure panels beside the subject (the stop's scene: the cell, or the dish), never on it: in a very wide window, a 4:3 projector and a very tall window every panel stays on screen and,
 // when the window is wider than tall, clear of everything the cell scene draws.
 async function figuresClear(names, tag) {
-  for (const [w, h] of [[2560, 1080], [900, 1400]]) {
+  for (const [w, h] of [[2560, 1080], [1024, 768], [900, 1400]]) {
     const v = await open({ width: w, height: h, dark: true, reduce: true });
     await v.settle(600);
     for (const name of names) {
       await v.page.evaluate((k) => window.deck.goTo(k + 1), stopIdx(name));
       await v.settle(300);
       await v.page.evaluate(() => new Promise((r) => { let n = 0; const f = () => (++n >= 40 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }));
-      const m = await v.page.evaluate(() => {
+      const m = await v.page.evaluate((scene) => {
         const { THREE: T, camera } = window.deck, W = innerWidth, H = innerHeight;
         const panels = [...document.querySelectorAll('#overlay img')].map((el) => el.getBoundingClientRect()).filter((r) => r.width > 0).map((r) => ({ l: r.left, t: r.top, r: r.right, b: r.bottom }));
         // The cell's screen bounds: every visible mesh of the cell scene, projected.
-        const rec = window.deck.rec('cell'), box = { l: Infinity, t: Infinity, r: -Infinity, b: -Infinity }, v3 = new T.Vector3();
+        const rec = window.deck.rec(scene), box = { l: Infinity, t: Infinity, r: -Infinity, b: -Infinity }, v3 = new T.Vector3();
         camera.updateMatrixWorld();
         const shown = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
         rec.group.traverse((o) => {
@@ -130,9 +130,11 @@ async function figuresClear(names, tag) {
           }
         });
         return { W, H, panels, box };
-      });
+      }, deck.stops[stopIdx(name)].scene);
       const at = name + ' at ' + w + '×' + h;
       check(m.panels.length > 0, at + ': no figure panel on screen');
+      // Beside the figures the subject stays whole: nothing of it runs off the left or right edge.
+      if (w > h) check(m.box.l >= -1 && m.box.r <= m.W + 1, at + ': the subject runs off the side of the screen ' + JSON.stringify({ l: Math.round(m.box.l), r: Math.round(m.box.r), W: m.W }));
       for (const p of m.panels) {
         check(p.l >= 0 && p.t >= 0 && p.r <= m.W + 0.5 && p.b <= m.H + 0.5, at + ': a figure runs off the screen ' + JSON.stringify(p));
         // A tall window gets no view shift (the engine centres the subject), so there the figures may cover the cell.
@@ -204,6 +206,117 @@ if (!section || section === 'exp1') {
     check(imgs.every((it) => it.fit === 'contain'), name + ': every figure is fit: contain, so none is cropped');
   }
   await figuresClear(Object.keys(FIGS), 'nk-e1-');
+}
+
+// ---- Experiment 2: switch autophagy back on and the killing comes back; row 1, the objection, then row 2 ----
+const E2 = /^(e2-|metformin|ampk|beclin1)/;
+if (!section || section === 'exp2') {
+  const first = stopIdx('Experiment 2'), met = stopIdx('Metformin switches autophagy on'), assay = stopIdx('The killing assay');
+  const pred = stopIdx('The prediction'), row1 = stopIdx('Row 1: metformin'), bec = stopIdx('Beclin-1 at the phagophore'), row2 = stopIdx('Row 2: CRISPRa');
+  // The pacing is the owner's: row 1 lands and holds, the objection is said, and row 2 comes two stops later.
+  const imgs = (i) => (deck.stops[i].overlay || []).filter((it) => it.type === 'image').map((it) => it.src);
+  const R1 = ['fig_met_mouse', 'fig_met_human'].map((k) => asset(k).src), R2 = ['fig_becn1_protein', 'fig_becn1_killing'].map((k) => asset(k).src);
+  check(R1.every((x) => imgs(row1).includes(x)) && !R2.some((x) => imgs(row1).includes(x)), 'row 1 alone at "Row 1: metformin"');
+  check(!R2.some((x) => imgs(bec).includes(x)), 'row 2 is not up yet at "Beclin-1 at the phagophore" (the close-up that explains CRISPRa)');
+  check(row2 === row1 + 2 && R1.concat(R2).every((x) => imgs(row2).includes(x)), 'both rows show at "Row 2: CRISPRa", two stops after row 1');
+  for (const i of [row1, bec, row2]) check((deck.stops[i].overlay || []).filter((it) => it.type === 'image').every((it) => it.fit === 'contain'), 'stop ' + (i + 1) + ': every figure is fit: contain');
+  const t = await open({ width: 1600, height: 1000, dark: true, reduce: true });
+  await t.settle(600);
+  const cellE2 = scenes.cell.objects.map((o) => o.id).filter((id) => E2.test(id)), dishE2 = scenes.dish.objects.map((o) => o.id).filter((id) => E2.test(id));
+  check(cellE2.length > 15 && dishE2.length > 8, 'Experiment 2 has its own pieces in the cell (' + cellE2.length + ') and the dish (' + dishE2.length + ')');
+  for (const o of [...scenes.cell.objects, ...scenes.dish.objects].filter((o) => E2.test(o.id))) check(o.states && o.states[0] && o.states[0].hidden, o.id + ' should be hidden in its scene\'s own look');
+  // Autophagy back on: metformin crosses in, AMPK lights, and the tumour cell makes more phagophores and autophagosomes.
+  const machinery = scenes.cell.objects.filter((o) => ['phagophore', 'autophagosome'].includes(o.name) && o.type !== 'text' && !E1.test(o.id)).map((o) => o.id);
+  const nFirst = (await shownAt(t, first, 'cell', machinery)).length, nMet = (await shownAt(t, met, 'cell', machinery)).length;
+  check(nMet > nFirst, 'metformin brings more phagophores and autophagosomes: ' + nFirst + ' → ' + nMet);
+  check((await shownAt(t, met, 'cell', ['metformin', 'ampk', 'e2-ampk-h'])).length === 3, 'metformin, AMPK and its halo show at "Metformin switches autophagy on"');
+  check((await shownAt(t, first, 'cell', ['metformin', 'ampk', 'e2-ampk-h'])).length === 0, 'no metformin at the opening');
+  // CRISPRa: extra Beclin-1 gathers at the phagophores, with no drug in sight.
+  const beclin = scenes.cell.objects.filter((o) => o.name === 'Beclin-1' && o.type !== 'text').map((o) => o.id);
+  check((await shownAt(t, bec, 'cell', beclin)).length >= 3, 'Beclin-1 gathers at "Beclin-1 at the phagophore"');
+  check((await shownAt(t, bec, 'cell', ['metformin', 'ampk'])).length === 0, 'CRISPRa needs no metformin');
+  // The killing assay: the treated cell's target lies in pieces where it stood; next to it, the untreated well's targets live.
+  const dead = dishE2.filter((id) => id.startsWith('e2-dead-'));
+  for (const i of [assay, pred, row1]) {
+    check((await shownAt(t, i, 'dish', dead)).length === dead.length && !(await shownAt(t, i, 'dish', ['pc3'])).length, 'stop ' + (i + 1) + ': the killed PC3 lies in pieces, the live one gone');
+  }
+  check((await shownAt(t, pred, 'dish', ['e2-pc3-l1', 'e2-pc3-l2', 'e2-well-l', 'e2-well-r'])).length === 4, 'at "The prediction" the untreated well has live targets and both wells are named');
+  check((await shownAt(t, first, 'dish', ['pc3'])).length === 1, 'before the assay the live PC3 still stands beside the right well\'s NK cell');
+  // Nothing of Experiment 2 at another section's stops ("The tools", before the conclusion, gathers every intervention on purpose).
+  const mine = (i) => i >= sectionStart('exp2') && i < sectionStart('exp2') + SECTIONS.exp2.length;
+  for (let i = 0; i < deck.stops.length; i++) {
+    if (mine(i) || !['cell', 'dish'].includes(deck.stops[i].scene) || deck.stops[i].name === 'The tools') continue;
+    const leaked = await shownAt(t, i, deck.stops[i].scene, deck.stops[i].scene === 'cell' ? cellE2 : dishE2);
+    check(!leaked.length, 'stop ' + (i + 1) + ' (' + deck.stops[i].name + ') shows Experiment 2\'s ' + leaked.join(', '));
+  }
+  await t.browser.close();
+  await figuresClear(['Row 1: metformin', 'Row 2: CRISPRa'], 'nk-e2-');
+}
+
+// ---- The clinic: the PowerPoint's therapy-cycle chart, in 3D ----
+if (!section || section === 'clinic') {
+  const cl = scenes.clinic.objects, stopsIn = deck.stops.filter((st) => st.scene === 'clinic');
+  check(stopsIn.length === 2, 'the clinic has exactly 2 stops (has ' + stopsIn.length + ')');
+  for (const st of stopsIn) check((st.overlay || []).some((it) => it.text === 'Natural Killer Cell Therapies'), st.name + ' is titled "Natural Killer Cell Therapies"');
+  const stand = cl.filter((o) => /~label$/.test(o.id)).map((o) => o.text);
+  check(!stand.length, 'the clinic draws no missing-model stand-ins: ' + stand.join(', '));
+  // The four stations, named as the chart names them, run clockwise round the ring from the patient, as seen from the camera
+  // (from the front and above: screen-up is the far side, -z). The angle is measured clockwise from the far side.
+  const at = (o) => (Math.atan2(o.position[0], -o.position[2]) * 180 / Math.PI + 360) % 360;
+  const patient = cl.find((o) => o.id === 'patient');
+  check(!!patient && patient.type === 'model', 'the patient is the patient_figure model');
+  const NAMES = ['ISOLATION', 'PURIFICATION', 'EXPANSION', 'REINFUSION'], lab = NAMES.map((n) => cl.find((o) => o.type === 'text' && o.text === n));
+  NAMES.forEach((n, i) => check(!!lab[i], 'the station label ' + n + ' is there'));
+  if (patient && lab.every(Boolean)) {
+    const from = at(patient), turn = lab.map((o) => (at(o) - from + 360) % 360);
+    check(turn.every((v, i) => v > 0 && (i === 0 || v > turn[i - 1])), 'the stations run clockwise from the patient in the chart\'s order: ' + NAMES.map((n, i) => n + ' ' + Math.round(turn[i]) + '°').join(', '));
+  }
+  // The cycle closes: an arrow lands back at the patient.
+  check(cl.filter((o) => o.type === 'arrow' && o.head !== 0).length >= 5, 'five arrows carry the cycle round, the last back to the patient');
+}
+
+// ---- Before the conclusion: what isn't settled yet ----
+const LIM = /^lim-/;
+if (!section || section === 'limits') {
+  const cellsI = stopIdx('The cells'), setting = stopIdx('The setting'), toolsI = stopIdx('The tools'), arrowI = stopIdx('The arrow');
+  check(deck.stops[setting].scene === 'dish', '"The setting" is a dish stop, not a cell one');
+  for (const i of [cellsI, toolsI, arrowI]) check(deck.stops[i].scene === 'cell', 'stop ' + (i + 1) + ' (' + deck.stops[i].name + ') is inside the cell');
+  const t = await open({ width: 1600, height: 1000, dark: true, reduce: true });
+  await t.settle(600);
+  // The pull-out is the point: of every stop in the dish or inside it, "The setting" holds the camera furthest from the dish.
+  const inDish = deck.stops.map((_, i) => i).filter((i) => ['dish', 'cell'].includes(deck.stops[i].scene));
+  const dist = {};
+  for (const i of inDish) {
+    await t.page.evaluate((k) => window.deck.goTo(k + 1), i);
+    await t.settle(300);
+    dist[i] = await t.page.evaluate(() => { const D = window.deck, g = D.rec('dish').group; return D.camera.position.distanceTo(g.getWorldPosition(new D.THREE.Vector3())); });
+  }
+  const next = Math.max(...inDish.filter((i) => i !== setting).map((i) => dist[i]));
+  check(dist[setting] > next, '"The setting" pulls out furthest from the dish: ' + dist[setting].toFixed(2) + ' against the next ' + next.toFixed(2));
+  // The cells: the NK cell is named for what it is, a line.
+  check((await shownAt(t, cellsI, 'cell', ['lim-l-nk92'])).length === 1, 'the NK-92 label shows at "The cells"');
+  // The tools: every intervention the deck used, at once, each at its own point in the chain.
+  check((await shownAt(t, toolsI, 'cell', ['metformin', 'ampk', 'beclin1', 'ly', 'plerix'])).length === 5, 'metformin, AMPK, Beclin-1, LY2109761 and Plerixafor all show at "The tools"');
+  // The arrow: a healthy and a damaged mitochondrion side by side, and both models actually load.
+  const src = (key) => asset(key).src, mito = scenes.cell.objects.filter((o) => LIM.test(o.id) && o.type === 'model' && /mitochondrion/.test(o.name || ''));
+  const dmg = mito.filter((o) => o.src === src('mitochondrion_damaged')), ok = mito.filter((o) => o.src !== src('mitochondrion_damaged'));
+  check(dmg.length >= 1 && ok.length >= 1, 'the arrow has its own healthy (' + ok.length + ') and damaged (' + dmg.length + ') mitochondria');
+  const shown = await shownAt(t, arrowI, 'cell', mito.map((o) => o.id));
+  check(shown.length === mito.length, '"The arrow" shows them: ' + shown.join(', '));
+  await t.page.evaluate((k) => window.deck.goTo(k + 1), arrowI);
+  await t.settle(1500);
+  const meshes = await t.page.evaluate((idx) => idx.map((i) => { const n = window.deck.nodeOf('cell', i); let m = 0; if (n) n.traverse((c) => { if (c.isMesh) m++; }); return m; }),
+    mito.map((o) => scenes.cell.objects.indexOf(o)));
+  check(meshes.every((m) => m > 0), 'both mitochondrion models load at "The arrow" (meshes per model: ' + meshes.join(', ') + ')');
+  // Nothing of the limitations layer anywhere else.
+  const limIds = scenes.cell.objects.map((o) => o.id).filter((id) => LIM.test(id));
+  const mine = (i) => i >= sectionStart('limits') && i < sectionStart('limits') + SECTIONS.limits.length;
+  for (let i = 0; i < deck.stops.length; i++) {
+    if (mine(i) || deck.stops[i].scene !== 'cell') continue;
+    const leaked = await shownAt(t, i, 'cell', limIds);
+    check(!leaked.length, 'stop ' + (i + 1) + ' (' + deck.stops[i].name + ') shows the limitations\' ' + leaked.join(', '));
+  }
+  await t.browser.close();
 }
 
 // ---- Experiment 3: the chain, link by link, as the engine sees it (visFor), and its figure stops ----
