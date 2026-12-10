@@ -3,7 +3,7 @@
 
 export const COLORS = {
   tumour: '#9B7FB5',   // tumour and cancer cells
-  nk: '#6FB5B0',       // NK cell, its membrane and cytoplasm
+  nk: '#E8EDEF',       // NK cells, their membrane and cytoplasm: off-white (the owner's call; keeps them apart from the purple tumour)
   tgfb: '#E0913C',     // TGF-β and its receptor
   cxcl12: '#ee1b65',   // CXCL12 and CXCR4 (the deck's accent)
   cebpb: '#5FA86B',    // C/EBP-β

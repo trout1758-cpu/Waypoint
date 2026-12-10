@@ -35,6 +35,10 @@ const [withProps] = model('wp', 'CXCR4_bound_surface', { props: { hideInside: tr
 check(withProps.hideInside === true, 'props should be copied onto a real model');
 const [phBox, phTag] = model('wp2', 'never_rendered_either', { props: { hideInside: true } });
 check(phBox.hideInside === true && phTag.hideInside === true, 'hideInside should reach a placeholder box and its label');
+// A piece hidden in the scene's own look (states[0].hidden) hides its placeholder's label with it.
+const later = { 0: { hidden: true } };
+const [hBox, hTag] = model('wp3', 'never_rendered_either', { props: { states: later } });
+check(JSON.stringify(hBox.states) === JSON.stringify(later) && JSON.stringify(hTag.states) === JSON.stringify(later), 'states should reach a placeholder box and its label, got ' + JSON.stringify([hBox.states, hTag.states]));
 
 // A figure panel shows the whole picture.
 const pn = panel('p1', 'fig_human_flux', 52, 20, 22, 40);

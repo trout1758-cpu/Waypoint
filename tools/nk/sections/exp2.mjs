@@ -2,7 +2,7 @@
 // Metformin in the cell, the killing assay in the well, then the two rows of rescue figures.
 import { header, kicker, title, caption, rowHead } from '../palette.mjs';
 import { panel } from '../assets.mjs';
-import { stop, cam, LEFT } from '../stop.mjs';
+import { stop, cam, show, LEFT } from '../stop.mjs';
 import { AT } from '../scenes/cell.mjs';
 
 const K = () => kicker('e2', 'EXPERIMENT 2');
@@ -26,11 +26,12 @@ export default function exp2() {
   ];
   return [
     stop('cell', 'Experiment 2', cam([0, 0, 0], 15, 8, 1.0), header('e2', 'EXPERIMENT 2', 'If autophagy is the cause, forcing it back up should restore the killing')),
-    stop('cell', 'Metformin switches autophagy on', cam([-0.6, -0.3, 0.7], 20, 12, 0.5), [K()]),
+    // The cell keeps its drugs hidden in its own look; each stop shows the ones it is about.
+    stop('cell', 'Metformin switches autophagy on', cam([-0.6, -0.3, 0.7], 20, 12, 0.5), [K()], { tweaks: show(['metformin', 'ampk']) }),
     stop('dish', 'The killing assay', cam([1.35, 0.45, 0], 25, 30, 0.45), [K()]),
     stop('dish', 'The prediction', cam([0, 0.4, 0], 0, 24, 0.75), [K()]),
     stop('dish', 'Row 1: metformin', cam([0, 0.4, 0], -10, 28, 1.05), row1(), { offset: LEFT }),
-    stop('cell', 'Beclin-1 at the phagophore', cam(AT.phagophore, 10, 10, 0.4), row1(), { offset: LEFT }),
-    stop('cell', 'Row 2: CRISPRa', cam(AT.phagophore, 20, 12, 0.55), [...row1(), ...row2()], { offset: LEFT }),
+    stop('cell', 'Beclin-1 at the phagophore', cam(AT.phagophore, 10, 10, 0.4), row1(), { offset: LEFT, tweaks: show(['beclin1']) }),
+    stop('cell', 'Row 2: CRISPRa', cam(AT.phagophore, 20, 12, 0.55), [...row1(), ...row2()], { offset: LEFT, tweaks: show(['beclin1']) }),
   ];
 }

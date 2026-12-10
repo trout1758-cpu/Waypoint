@@ -51,6 +51,7 @@ export function model(id, key, o = {}) {
   const tag = { id: id + '~label', type: 'text', name: key + ' (missing)', text: key + '.glb', size: o.labelSize ?? 0.2, fill: 'rgba(85,96,107,0.9)', color: '#FFFFFF',
     position: at(2).map((v, i) => (i === 1 ? +(v + (o.labelSize ?? 0.2)).toFixed(4) : v)), rotation: [0, 0, 0], scale: [1, 1, 1] };
   if (props.hideInside) tag.hideInside = true;
+  if (props.states) tag.states = props.states;   // hidden in the scene's own look: the label hides with its box
   return [
     { id, type: 'box', name: (o.name ?? key) + ' (placeholder)', color: '#55606B', opacity: 0.5,
       position: at(1), rotation, scale: [w * scale[0], h * scale[1], d * scale[2]], ...props },

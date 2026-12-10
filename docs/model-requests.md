@@ -1169,11 +1169,38 @@ it so you know it's handled and can veto any of it.
 
 | Model | Current | Change to |
 |---|---|---|
-| `TGFb_receptor_*_surface` | — | orange `#E0913C` |
-| `TGF-beta_dimer_surface` | — | orange `#E0913C`, slightly lighter than the receptor |
-| `CXCR4_*_surface` | — | magenta `#ee1b65` |
-| `CXCL12_surface` | — | magenta `#ee1b65`, lighter than the receptor |
-| `nk_cell_*` | — | teal `#6FB5B0` |
+| `TGFb_receptor_*_surface` | blue and green chains | **kept as they are** (changed 2026-12-10: tinted the same orange as TGF-β, a docked ligand vanished into its receptor; the paper's figure draws the receptor blue) |
+| `TGF-beta_dimer_surface` | — | orange `#E0913C` |
+| `CXCR4_*_surface` | lavender | **kept as they are** (same reason; the paper's figure draws CXCR4 purple) |
+| `CXCL12_surface` | — | magenta `#ee1b65` |
+| `nucleus_cutaway` | pale blue | slate blue `#6F8FAE`, so the white DNA of `cebpb_on_dna` shows inside it |
+| `nk_cell_*` | — | off-white `#E8EDEF` (done 2026-12-10, per your note below) |
 | `tumor_*` | — | muted purple `#9B7FB5` |
+
+**Your notes:** Make the NK cells - At least the healthy ones - White. They are... white blood cells, after all. Also, out of all of the things I wanted recolored, the tumor was the one I actually wanted to stay as its original color. If you could change that back to the multicolor it was when I gave it to you; grey with the red blood vessels, that would be great.
+
+---
+
+## Lighter versions of models you already have
+
+The two TGF-β receptor surfaces are about **210,000 triangles each**, four times anything else in the cell.
+With the whole Experiment 3 mechanism on screen the cell draws about 1.3 million triangles (the shadow pass
+counts everything twice), and roughly a third of that is this one receptor. Same look, fewer triangles:
+
+**Prompt:**
+
+```
+Open TGFb_receptor_unbound_surface.glb and TGFb_receptor_bound_surface.glb (Waypoint's assets folder, or the
+originals you made them from). For each, make a lighter copy that looks the same at presentation size:
+decimate (Collapse, or remesh then shrinkwrap) to a target of 50,000 triangles, ceiling 60,000. Keep the
+silhouette of every chain, the blob shape of the kinase domains at the bottom and the ligand-binding domains at
+the top, and keep both chain colours (blue and green) exactly as they are. Keep the same orientation (+Z up in
+Blender, kinase end down), the same origin and the same scale (longest dimension 2.0 units), so the two files
+drop in where the old ones were.
+
+OUTPUT. glTF 2.0 binary, .glb, one file each, named TGFb_receptor_unbound_lite.glb and
+TGFb_receptor_bound_lite.glb. Blender +Z up, standard glTF +Y-up conversion on. Apply all transforms and
+modifiers. Principled BSDF only, no image textures. No cameras, lights or empties.
+```
 
 **Your notes:**

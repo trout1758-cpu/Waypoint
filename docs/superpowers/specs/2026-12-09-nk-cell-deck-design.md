@@ -166,9 +166,9 @@ deck ends up. The existing molecule colours get replaced with these.
 | Thing | Colour |
 |---|---|
 | Tumour / cancer cells | muted purple `#9B7FB5` |
-| NK cell, membrane, cytoplasm | teal `#6FB5B0` |
-| TGF-β and its receptor | orange `#E0913C` |
-| CXCL12 and CXCR4 | magenta `#ee1b65` (the deck's existing accent) |
+| NK cell, membrane, cytoplasm | off-white `#E8EDEF` (changed from teal at the owner's request, 2026-12-09) |
+| TGF-β | orange `#E0913C`; its receptor keeps its own blue and green chains (changed 2026-12-10: a docked ligand in the same colour vanished into its receptor) |
+| CXCL12 | magenta `#ee1b65` (the deck's existing accent); CXCR4 keeps its own lavender, as the paper's figure draws it |
 | C/EBP-β | green `#5FA86B` |
 | Autophagosome, lysosome | pale blue-grey `#BFD4DC` |
 | "Cut here" markers | red |
@@ -184,7 +184,7 @@ organelles and molecules against empty space, and a mid-tone background washes t
 
 ## Slide → stop map
 
-37 stops. Most are a small object change with a small camera adjustment, not a flight.
+38 stops (37 in the skeleton; Experiment 3 added "TGF-β arrives" so the ligand is seen before it binds). Most are a small object change with a small camera adjustment, not a flight.
 
 | Slide | Space | Stops | What happens |
 |---|---|---|---|
@@ -196,7 +196,7 @@ organelles and molecules against empty space, and a mid-tone background washes t
 | 7 Experiment 2 setup | CELL → DISH | 4 | Header · metformin arrives, AMPK lights, autophagosomes re-form · the killing assay in the well · prediction framing. |
 | 8 Experiment 2 data | DISH → CELL | 3 | Row 1 (metformin) lands and holds · Beclin-1 appears at the phagophore · row 2 (CRISPRa). |
 | 9 Experiment 3 setup | DISH | 2 | Header · the candidate field narrows to CXCL12–CXCR4. |
-| 10 Experiment 3 chain | CELL | 8 | TGF-β binds · CXCR4 multiplies · cut 1 (LY2109761) · CXCL12 docks · cut 2 (Plerixafor) · signal inward · C/EBP-β on the genes · the autophagosome dies. |
+| 10 Experiment 3 chain | CELL | 9 | TGF-β arrives · TGF-β binds · CXCR4 multiplies · cut 1 (LY2109761) · CXCL12 docks · cut 2 (Plerixafor) · signal inward · C/EBP-β on the genes · the autophagosome dies. |
 | 11 Experiment 3 data | CELL | 3 | Beat 1 (CXCR4 MFI) · beat 2 (CXCL12 alone) · beat 3 (Plerixafor restores). |
 | 12 Limitations | DISH | 4 | The cells · the setting (full pull-out; it is a dish) · the tools · the arrow. |
 | 13 The model | TISSUE → MODEL | 2 | Tissue wide, as at the start · dive into the assembled mechanism in a real tumour. |

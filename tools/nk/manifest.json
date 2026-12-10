@@ -63,9 +63,23 @@
     "from": "sandbox"
   },
   "autophagosome_cutaway": {
-    "id": "30a8c81809b76183442f8802ff16e2e8",
+    "id": "86ca8526b0a53802a982a9851236b9b2",
     "name": "autophagosome_cutaway.glb",
-    "size": 199516,
+    "size": 199508,
+    "kind": "model",
+    "from": "models-in"
+  },
+  "cebpb_dimer": {
+    "id": "a8b83fdb5d45f0aee393d88bba4e23b7",
+    "name": "cebpb_dimer.glb",
+    "size": 120396,
+    "kind": "model",
+    "from": "models-in"
+  },
+  "cebpb_on_dna": {
+    "id": "27d482a201287ecb6d502b82a61f59cf",
+    "name": "cebpb_on_dna.glb",
+    "size": 1191176,
     "kind": "model",
     "from": "models-in"
   },
@@ -160,6 +174,34 @@
     "kind": "image",
     "from": "figures"
   },
+  "lab_mouse": {
+    "id": "5852476fbabe1412255bbc05c2cc37a1",
+    "name": "lab_mouse.glb",
+    "size": 142888,
+    "kind": "model",
+    "from": "models-in"
+  },
+  "ly2109761": {
+    "id": "d64d8ebeb37eb4ab58474b8c6062c3cb",
+    "name": "ly2109761.glb",
+    "size": 249968,
+    "kind": "model",
+    "from": "models-in"
+  },
+  "lysosome": {
+    "id": "6d759a7461d5db419ef670e9a9a4c4bc",
+    "name": "lysosome.glb",
+    "size": 549648,
+    "kind": "model",
+    "from": "models-in"
+  },
+  "metformin": {
+    "id": "628cff3eb8b355e850674065936a232a",
+    "name": "metformin.glb",
+    "size": 146448,
+    "kind": "model",
+    "from": "models-in"
+  },
   "nk_cell_animated": {
     "id": "6e6fbb10db86a2bae276a14f1c23d032",
     "name": "nk_cell_animated.glb",
@@ -202,10 +244,24 @@
     "kind": "model",
     "from": "sandbox"
   },
+  "nucleus_cutaway": {
+    "id": "f118eabb33657fa47e190870011e7a52",
+    "name": "nucleus_cutaway.glb",
+    "size": 540940,
+    "kind": "model",
+    "from": "models-in"
+  },
   "phagophore": {
     "id": "705db298b83de73d8301aa6d0c359475",
     "name": "phagophore.glb",
     "size": 181064,
+    "kind": "model",
+    "from": "models-in"
+  },
+  "plerixafor": {
+    "id": "d4254152bd851d628cce36082a635449",
+    "name": "plerixafor.glb",
+    "size": 250044,
     "kind": "model",
     "from": "models-in"
   },

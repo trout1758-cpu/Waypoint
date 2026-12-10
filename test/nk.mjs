@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { isDeepStrictEqual } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { open, check } from './lib.mjs';
+import { asset } from '../tools/nk/assets.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const norm = (v) => JSON.parse(JSON.stringify(v));
@@ -25,7 +26,7 @@ const SECTIONS = {
   question: ['tissue'],
   exp1: ['dish', 'dish', 'cell', 'cell', 'cell', 'cell', 'cell'],
   exp2: ['cell', 'cell', 'dish', 'dish', 'dish', 'cell', 'cell'],
-  exp3: ['dish', 'dish', 'cell', 'cell', 'cell', 'cell', 'cell', 'cell', 'cell', 'cell', 'cell', 'cell', 'cell'],
+  exp3: ['dish', 'dish', 'cell', 'cell', 'cell', 'cell', 'cell', 'cell', 'cell', 'cell', 'cell', 'cell', 'cell', 'cell'],
   limits: ['dish', 'dish', 'dish', 'dish'],
   finale: ['tissue', 'model'],
 };
@@ -99,6 +100,80 @@ deck.stops.forEach((st, i) => {
   await t.browser.close();
 }
 
+// ---- Experiment 3: the chain, link by link, as the engine sees it (visFor), and its figure stops ----
+if (!section || section === 'exp3') {
+  const idx = (name) => { const i = deck.stops.findIndex((s) => s.name === name); check(i >= 0, 'no stop named ' + name); return i; };
+  const binds = idx('TGF-β binds'), mult = idx('CXCR4 multiplies'), cut1 = idx('Cut 1: LY2109761'), docks = idx('CXCL12 docks'), cut2 = idx('Cut 2: Plerixafor');
+  const t = await open({ width: 1600, height: 1000, dark: true, reduce: true });
+  await t.settle(600);
+  const vis = (i, id) => t.page.evaluate(([i, id]) => window.deck.visFor(i, 'cell', id).show, [i, id]);
+  const cellIds = scenes.cell.objects.map((o) => o.id);
+  const cxcr4 = cellIds.filter((id) => /^c-cxcr4(-bound|-x\d+)?$/.test(id));
+  const countCxcr4 = async (i) => { let n = 0; for (const id of cxcr4) if (await vis(i, id)) n++; return n; };
+  // Binding is a swap of models at the stop, not a scene state.
+  check(await vis(binds, 'c-tgfbR-bound') && !(await vis(binds, 'c-tgfbR')), 'at "TGF-β binds" the bound TGF-β receptor shows and the unbound one does not');
+  check(!(await vis(binds - 1, 'c-tgfbR-bound')) && await vis(binds - 1, 'c-tgfbR'), 'before "TGF-β binds" the receptor is unbound');
+  // More antennas: CXCR4 multiplies, and blocking the TGF-β receptor stops it rising.
+  const [nB, nM, nC] = [await countCxcr4(mult - 1), await countCxcr4(mult), await countCxcr4(cut1)];
+  check(nM > nB, 'CXCR4 should multiply at "CXCR4 multiplies": ' + nB + ' → ' + nM);
+  check(nC < nM, 'with LY2109761 CXCR4 never rises: ' + nC + ' at the cut vs ' + nM);
+  check(await vis(cut1, 'ly'), 'LY2109761 shows at cut 1');
+  // CXCL12 docks into CXCR4; Plerixafor plugs it and CXCL12 is off again.
+  check(await vis(docks, 'c-cxcr4-bound') && !(await vis(docks, 'c-cxcr4')), 'at "CXCL12 docks" CXCR4 is bound');
+  check(await vis(cut2, 'plerix') && await vis(cut2, 'c-cxcr4') && !(await vis(cut2, 'c-cxcr4-bound')), 'at cut 2 Plerixafor shows and CXCR4 is unbound');
+  // Experiment 3's pieces stay out of Experiment 1: everything the cell hides in its own look stays hidden there.
+  const names = Object.keys(SECTIONS), start = (k) => names.slice(0, names.indexOf(k)).reduce((n, j) => n + SECTIONS[j].length, 0);
+  const layer = scenes.cell.objects.filter((o) => o.states && o.states[0] && o.states[0].hidden).map((o) => o.id);
+  check(layer.length > 10, 'the cell keeps its Experiment 3 pieces hidden in its own look (found ' + layer.length + ')');
+  for (let i = start('exp1'); i < start('exp1') + SECTIONS.exp1.length; i++) if (deck.stops[i].scene === 'cell')
+    for (const id of layer) check(!(await vis(i, id)), 'stop ' + (i + 1) + ' (Experiment 1) shows ' + id + ', which belongs to Experiment 3');
+  await t.browser.close();
+  // The three figure stops: the paper's own images, uncropped, beside the cell and never on it.
+  const BEATS = { 'Beat 1: TGF-β raises CXCR4': ['fig_cxcr4_mfi'], 'Beat 2: CXCL12 alone is enough': ['fig_cxcl12_flux', 'fig_cxcl12_killing'], 'Beat 3: blocking CXCR4 restores both': ['fig_plerix_flux', 'fig_plerix_killing'] };
+  for (const [name, keys] of Object.entries(BEATS)) {
+    const imgs = (deck.stops[idx(name)].overlay || []).filter((it) => it.type === 'image');
+    check(isDeepStrictEqual(imgs.map((it) => it.src), keys.map((k) => asset(k).src)), name + ' shows ' + keys.join(', '));
+    check(imgs.every((it) => it.fit === 'contain'), name + ': every figure is fit: contain, so none is cropped');
+  }
+  for (const [w, h] of [[2560, 1080], [900, 1400]]) {
+    const v = await open({ width: w, height: h, dark: true, reduce: true });
+    await v.settle(600);
+    for (const name of Object.keys(BEATS)) {
+      await v.page.evaluate((k) => window.deck.goTo(k + 1), idx(name));
+      await v.settle(300);
+      await v.page.evaluate(() => new Promise((r) => { let n = 0; const f = () => (++n >= 40 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }));
+      const m = await v.page.evaluate(() => {
+        const { THREE: T, camera } = window.deck, W = innerWidth, H = innerHeight;
+        const panels = [...document.querySelectorAll('#overlay img')].map((el) => el.getBoundingClientRect()).filter((r) => r.width > 0).map((r) => ({ l: r.left, t: r.top, r: r.right, b: r.bottom }));
+        // The cell's screen bounds: every visible mesh of the cell scene, projected.
+        const rec = window.deck.rec('cell'), box = { l: Infinity, t: Infinity, r: -Infinity, b: -Infinity }, v3 = new T.Vector3();
+        camera.updateMatrixWorld();
+        const shown = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+        rec.group.traverse((o) => {
+          if (!(o.isMesh || o.isSprite) || !shown(o)) return;
+          const b = new T.Box3().setFromObject(o); if (b.isEmpty()) return;
+          for (let c = 0; c < 8; c++) {
+            v3.set(c & 1 ? b.max.x : b.min.x, c & 2 ? b.max.y : b.min.y, c & 4 ? b.max.z : b.min.z).project(camera);
+            const x = (v3.x + 1) / 2 * W, y = (1 - v3.y) / 2 * H;
+            box.l = Math.min(box.l, x); box.r = Math.max(box.r, x); box.t = Math.min(box.t, y); box.b = Math.max(box.b, y);
+          }
+        });
+        return { W, H, panels, box };
+      });
+      const tag = name + ' at ' + w + '×' + h;
+      check(m.panels.length > 0, tag + ': no figure panel on screen');
+      for (const p of m.panels) {
+        check(p.l >= 0 && p.t >= 0 && p.r <= m.W + 0.5 && p.b <= m.H + 0.5, tag + ': a figure runs off the screen ' + JSON.stringify(p));
+        // A tall window gets no view shift (the engine centres the subject), so there the figures may cover the cell.
+        const hit = p.l < m.box.r && p.r > m.box.l && p.t < m.box.b && p.b > m.box.t;
+        if (w > h) check(!hit, tag + ': a figure ' + JSON.stringify(p) + ' overlaps the cell ' + JSON.stringify(m.box));
+      }
+      await v.shot('nk-e3-' + w + 'x' + h + '-' + name.slice(0, 6).replace(/\W/g, ''));
+    }
+    await v.browser.close();
+  }
+}
+
 // ---- every stop is legible as a still frame (reduced motion: no flights) ----
 {
   const names = Object.keys(SECTIONS), start = (k) => names.slice(0, names.indexOf(k)).reduce((n, j) => n + SECTIONS[j].length, 0);
@@ -124,6 +199,7 @@ deck.stops.forEach((st, i) => {
     console.log(String(i + 1).padStart(2), deck.stops[i].scene.padEnd(6), (deck.stops[i].name || '').padEnd(36), 'calls', s.calls, 'tris', s.triangles);
     check(s.stop === i, 'did not arrive at stop ' + (i + 1));
     check(s.calls > 0, 'stop ' + (i + 1) + ' drew nothing');
+    if (i >= start('exp3') && i < start('exp3') + SECTIONS.exp3.length) check(s.triangles < 1400000, 'stop ' + (i + 1) + ' draws ' + s.triangles + ' triangles; Experiment 3 stays under 1,400,000');
     await t.shot('nk-' + String(i + 1).padStart(2, '0'));
   }
   const bad = t.logs.filter((l) => /PAGEERROR|^error:/.test(l) && !/ReadPixels|GPU stall/.test(l));

@@ -79,6 +79,36 @@
    "size": 1430374
   },
   {
+   "id": "f118eabb33657fa47e190870011e7a52",
+   "name": "nucleus_cutaway.glb",
+   "size": 540940
+  },
+  {
+   "id": "86ca8526b0a53802a982a9851236b9b2",
+   "name": "autophagosome_cutaway.glb",
+   "size": 199508
+  },
+  {
+   "id": "705db298b83de73d8301aa6d0c359475",
+   "name": "phagophore.glb",
+   "size": 181064
+  },
+  {
+   "id": "6d759a7461d5db419ef670e9a9a4c4bc",
+   "name": "lysosome.glb",
+   "size": 549648
+  },
+  {
+   "id": "fbe1c2edcb64d114db83c915df342345",
+   "name": "TGFb_receptor_bound_surface.glb",
+   "size": 5180183
+  },
+  {
+   "id": "eb5c8c4f490939f11da6bb73523c18e7",
+   "name": "CXCR4_bound_surface.glb",
+   "size": 1611170
+  },
+  {
    "id": "ccc16d5223a31c4e06737423c00de845",
    "name": "TGF-beta_dimer_surface.glb",
    "size": 770825
@@ -89,14 +119,24 @@
    "size": 312892
   },
   {
-   "id": "30a8c81809b76183442f8802ff16e2e8",
-   "name": "autophagosome_cutaway.glb",
-   "size": 199516
+   "id": "27d482a201287ecb6d502b82a61f59cf",
+   "name": "cebpb_on_dna.glb",
+   "size": 1191176
   },
   {
-   "id": "705db298b83de73d8301aa6d0c359475",
-   "name": "phagophore.glb",
-   "size": 181064
+   "id": "d64d8ebeb37eb4ab58474b8c6062c3cb",
+   "name": "ly2109761.glb",
+   "size": 249968
+  },
+  {
+   "id": "d4254152bd851d628cce36082a635449",
+   "name": "plerixafor.glb",
+   "size": 250044
+  },
+  {
+   "id": "628cff3eb8b355e850674065936a232a",
+   "name": "metformin.glb",
+   "size": 146448
   },
   {
    "id": "e47baa69de1bf1c2345497ce149f1554",
@@ -222,7 +262,7 @@
       1
      ],
      "hideInside": true,
-     "tint": "#6FB5B0"
+     "tint": "#E8EDEF"
     },
     {
      "id": "nk-2",
@@ -245,7 +285,7 @@
       1,
       1
      ],
-     "tint": "#6FB5B0"
+     "tint": "#E8EDEF"
     },
     {
      "id": "nk-3",
@@ -268,7 +308,7 @@
       1,
       1
      ],
-     "tint": "#6FB5B0"
+     "tint": "#E8EDEF"
     }
    ]
   },
@@ -342,8 +382,8 @@
      "id": "m-body",
      "type": "sphere",
      "name": "NK cell membrane",
-     "color": "#6FB5B0",
-     "opacity": 0.16,
+     "color": "#E8EDEF",
+     "opacity": 0.14,
      "position": [
       1.1,
       0,
@@ -365,23 +405,26 @@
      "type": "model",
      "name": "TGF-β receptor",
      "src": "/_blob/04389e44b1ab8e372bdb26ad48ff45b0",
-     "height": 0.95,
+     "height": 1,
      "position": [
-      -0.17,
-      0.89,
+      -0.2413,
+      0.6255,
       0
      ],
      "rotation": [
       0,
       0,
-      55
+      64.9995
      ],
      "scale": [
       1,
       1,
       1
      ],
-     "tint": "#E0913C"
+     "appear": {
+      "style": "fade"
+     },
+     "exit": "fade"
     },
     {
      "id": "m-cxcr4",
@@ -390,101 +433,34 @@
      "src": "/_blob/afbbec3cf32f0d3921caf7a3b1683d47",
      "height": 0.8,
      "position": [
-      -0.17,
-      -0.89,
+      -0.3279,
+      -0.5769,
       0
      ],
      "rotation": [
       0,
       0,
-      125
+      112.0019
      ],
      "scale": [
       1,
       1,
       1
      ],
-     "tint": "#ee1b65"
-    },
-    {
-     "id": "m-tgfb",
-     "type": "model",
-     "name": "TGF-β",
-     "src": "/_blob/ccc16d5223a31c4e06737423c00de845",
-     "height": 0.32,
-     "position": [
-      -1.35,
-      1.29,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ],
-     "tint": "#E0913C"
-    },
-    {
-     "id": "m-cxcl12",
-     "type": "model",
-     "name": "CXCL12",
-     "src": "/_blob/8851d2043239157bf1f065f68743248a",
-     "height": 0.32,
-     "position": [
-      -1.35,
-      -1.46,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ],
-     "tint": "#ee1b65"
+     "appear": {
+      "style": "fade"
+     },
+     "exit": "fade"
     },
     {
      "id": "m-nucleus",
-     "type": "box",
-     "name": "nucleus_cutaway (placeholder)",
-     "color": "#55606B",
-     "opacity": 0.5,
+     "type": "model",
+     "name": "nucleus",
+     "src": "/_blob/f118eabb33657fa47e190870011e7a52",
+     "height": 1.2,
      "position": [
-      1.65,
-      0.5,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      1.9,
-      1.5,
-      1.5
-     ]
-    },
-    {
-     "id": "m-nucleus~label",
-     "type": "text",
-     "name": "nucleus_cutaway (missing)",
-     "text": "nucleus_cutaway.glb",
-     "size": 0.2,
-     "fill": "rgba(85,96,107,0.9)",
-     "color": "#FFFFFF",
-     "position": [
-      1.65,
-      1.45,
+      1.55,
+      -0.15,
       0
      ],
      "rotation": [
@@ -496,64 +472,19 @@
       1,
       1,
       1
-     ]
-    },
-    {
-     "id": "m-cebpb",
-     "type": "box",
-     "name": "cebpb_on_dna (placeholder)",
-     "color": "#55606B",
-     "opacity": 0.5,
-     "position": [
-      1.55,
-      0.45,
-      0.35
      ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      0.8,
-      0.45,
-      0.4
-     ]
-    },
-    {
-     "id": "m-cebpb~label",
-     "type": "text",
-     "name": "cebpb_on_dna (missing)",
-     "text": "cebpb_on_dna.glb",
-     "size": 0.14,
-     "fill": "rgba(85,96,107,0.9)",
-     "color": "#FFFFFF",
-     "position": [
-      1.55,
-      0.815,
-      0.35
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
+     "tint": "#6F8FAE"
     },
     {
      "id": "m-apg",
      "type": "model",
      "name": "autophagosome",
-     "src": "/_blob/30a8c81809b76183442f8802ff16e2e8",
-     "height": 0.7,
+     "src": "/_blob/86ca8526b0a53802a982a9851236b9b2",
+     "height": 0.66,
      "position": [
-      1.85,
-      -1.45,
-      0.2
+      1.45,
+      -1.33,
+      0.15
      ],
      "rotation": [
       0,
@@ -572,11 +503,11 @@
      "type": "model",
      "name": "phagophore",
      "src": "/_blob/705db298b83de73d8301aa6d0c359475",
-     "height": 0.5,
+     "height": 0.42,
      "position": [
-      0.9,
-      -1.25,
-      0.45
+      0.75,
+      -1.36,
+      0.35
      ],
      "rotation": [
       0,
@@ -592,38 +523,14 @@
     },
     {
      "id": "m-lyso",
-     "type": "box",
-     "name": "lysosome (placeholder)",
-     "color": "#55606B",
-     "opacity": 0.5,
+     "type": "model",
+     "name": "lysosome",
+     "src": "/_blob/6d759a7461d5db419ef670e9a9a4c4bc",
+     "height": 0.38,
      "position": [
-      2.4,
-      -0.75,
-      0.3
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      0.4,
-      0.4,
-      0.4
-     ]
-    },
-    {
-     "id": "m-lyso~label",
-     "type": "text",
-     "name": "lysosome (missing)",
-     "text": "lysosome.glb",
-     "size": 0.14,
-     "fill": "rgba(85,96,107,0.9)",
-     "color": "#FFFFFF",
-     "position": [
-      2.4,
-      -0.41,
-      0.3
+      2.25,
+      -0.89,
+      0.2
      ],
      "rotation": [
       0,
@@ -643,9 +550,9 @@
      "color": "#55606B",
      "opacity": 0.5,
      "position": [
-      0.55,
-      -0.2,
-      0.7
+      2.15,
+      -1.27,
+      -0.45
      ],
      "rotation": [
       0,
@@ -653,9 +560,9 @@
       0
      ],
      "scale": [
-      0.75,
-      0.3,
-      0.35
+      0.6,
+      0.26,
+      0.3
      ]
     },
     {
@@ -663,13 +570,13 @@
      "type": "text",
      "name": "mitochondrion_healthy (missing)",
      "text": "mitochondrion_healthy.glb",
-     "size": 0.14,
+     "size": 0.12,
      "fill": "rgba(85,96,107,0.9)",
      "color": "#FFFFFF",
      "position": [
-      0.55,
-      0.09,
-      0.7
+      2.15,
+      -1.02,
+      -0.45
      ],
      "rotation": [
       0,
@@ -689,8 +596,8 @@
      "color": "#55606B",
      "opacity": 0.5,
      "position": [
-      2.45,
-      0.25,
+      0.85,
+      1.18,
       -0.7
      ],
      "rotation": [
@@ -699,9 +606,9 @@
       0
      ],
      "scale": [
-      0.75,
-      0.3,
-      0.35
+      0.6,
+      0.26,
+      0.3
      ]
     },
     {
@@ -709,109 +616,13 @@
      "type": "text",
      "name": "mitochondrion_healthy (missing)",
      "text": "mitochondrion_healthy.glb",
-     "size": 0.14,
+     "size": 0.12,
      "fill": "rgba(85,96,107,0.9)",
      "color": "#FFFFFF",
      "position": [
-      2.45,
-      0.54,
+      0.85,
+      1.43,
       -0.7
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
-    },
-    {
-     "id": "m-l-tgfb",
-     "type": "text",
-     "name": "TGF-β",
-     "text": "TGF-β",
-     "size": 0.24,
-     "fill": "rgba(11,15,20,0.78)",
-     "color": "#E8EEF2",
-     "position": [
-      -1.35,
-      1.8,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
-    },
-    {
-     "id": "m-l-tgfbR",
-     "type": "text",
-     "name": "TGF-β R",
-     "text": "TGF-β R",
-     "size": 0.24,
-     "fill": "rgba(11,15,20,0.78)",
-     "color": "#E8EEF2",
-     "position": [
-      -0.52,
-      1.64,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
-    },
-    {
-     "id": "m-l-cxcl12",
-     "type": "text",
-     "name": "CXCL12",
-     "text": "CXCL12",
-     "size": 0.24,
-     "fill": "rgba(11,15,20,0.78)",
-     "color": "#E8EEF2",
-     "position": [
-      -1.35,
-      -1.65,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
-    },
-    {
-     "id": "m-l-cxcr4",
-     "type": "text",
-     "name": "CXCR4",
-     "text": "CXCR4",
-     "size": 0.24,
-     "fill": "rgba(11,15,20,0.78)",
-     "color": "#E8EEF2",
-     "position": [
-      -0.52,
-      -1.64,
-      0
      ],
      "rotation": [
       0,
@@ -829,12 +640,12 @@
      "type": "text",
      "name": "autophagosome",
      "text": "autophagosome",
-     "size": 0.24,
+     "size": 0.16,
      "fill": "rgba(11,15,20,0.78)",
      "color": "#E8EEF2",
      "position": [
-      1.85,
-      -1.65,
+      1.45,
+      -1.55,
       0.5
      ],
      "rotation": [
@@ -847,6 +658,1034 @@
       1,
       1
      ]
+    },
+    {
+     "id": "m-tgfbR-bound",
+     "type": "model",
+     "name": "TGF-β receptor (bound)",
+     "src": "/_blob/fbe1c2edcb64d114db83c915df342345",
+     "height": 1,
+     "position": [
+      -0.2413,
+      0.6255,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      64.9995
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "appear": {
+      "style": "fade"
+     },
+     "exit": "fade"
+    },
+    {
+     "id": "m-cxcr4-bound",
+     "type": "model",
+     "name": "CXCR4 (bound)",
+     "src": "/_blob/eb5c8c4f490939f11da6bb73523c18e7",
+     "height": 1.08,
+     "position": [
+      -0.3279,
+      -0.5769,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      112.0019
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "appear": {
+      "style": "fade"
+     },
+     "exit": "fade"
+    },
+    {
+     "id": "m-cxcr4-x1",
+     "type": "model",
+     "name": "CXCR4 (added)",
+     "src": "/_blob/afbbec3cf32f0d3921caf7a3b1683d47",
+     "height": 0.8,
+     "position": [
+      -0.3693,
+      -0.1804,
+      -0.4245
+     ],
+     "rotation": [
+      -16.7823,
+      -17.3301,
+      91.8672
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-cxcr4-x2",
+     "type": "model",
+     "name": "CXCR4 (added)",
+     "src": "/_blob/afbbec3cf32f0d3921caf7a3b1683d47",
+     "height": 0.8,
+     "position": [
+      -0.0775,
+      -0.92,
+      0.3726
+     ],
+     "rotation": [
+      15.8076,
+      27.3531,
+      120.589
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-cxcr4-x3",
+     "type": "model",
+     "name": "CXCR4 (added)",
+     "src": "/_blob/afbbec3cf32f0d3921caf7a3b1683d47",
+     "height": 0.8,
+     "position": [
+      0.2086,
+      -1.227,
+      -0.2674
+     ],
+     "rotation": [
+      -11.523,
+      -29.6345,
+      138.2446
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-tgfb",
+     "type": "model",
+     "name": "TGF-β",
+     "src": "/_blob/ccc16d5223a31c4e06737423c00de845",
+     "height": 0.3,
+     "position": [
+      -2.0667,
+      0.7311,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      77.0002
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "tint": "#E0913C"
+    },
+    {
+     "id": "m-tgfb-f1",
+     "type": "model",
+     "name": "TGF-β (free)",
+     "src": "/_blob/ccc16d5223a31c4e06737423c00de845",
+     "height": 0.3,
+     "position": [
+      -2.8392,
+      0.6946,
+      0
+     ],
+     "rotation": [
+      20,
+      30,
+      140
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "tint": "#E0913C"
+    },
+    {
+     "id": "m-cxcl12",
+     "type": "model",
+     "name": "CXCL12",
+     "src": "/_blob/8851d2043239157bf1f065f68743248a",
+     "height": 0.42,
+     "position": [
+      -2.018,
+      -0.7198,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      102.9998
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "tint": "#ee1b65"
+    },
+    {
+     "id": "m-cxcl12-f1",
+     "type": "model",
+     "name": "CXCL12 (free)",
+     "src": "/_blob/8851d2043239157bf1f065f68743248a",
+     "height": 0.42,
+     "position": [
+      -2.6009,
+      -1.0612,
+      0
+     ],
+     "rotation": [
+      10,
+      -20,
+      115
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "tint": "#ee1b65"
+    },
+    {
+     "id": "m-cebpb",
+     "type": "model",
+     "name": "C/EBP-β on the autophagy genes",
+     "src": "/_blob/27d482a201287ecb6d502b82a61f59cf",
+     "height": 0.48,
+     "position": [
+      1.55,
+      0.16,
+      0.2
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-a-tgfb",
+     "type": "arrow",
+     "name": "TGF-β → its receptor",
+     "to": [
+      1.1221,
+      0,
+      0
+     ],
+     "bend": 0.22,
+     "width": 0.035,
+     "color": "#D5DEE4",
+     "head": 1,
+     "position": [
+      -3.63,
+      0.3815,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      36.3378
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "appear": {
+      "style": "draw"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-a-cxcl12",
+     "type": "arrow",
+     "name": "CXCL12 → CXCR4",
+     "to": [
+      0.9179,
+      0,
+      0
+     ],
+     "bend": -0.22,
+     "width": 0.035,
+     "color": "#D5DEE4",
+     "head": 1,
+     "position": [
+      -3.5702,
+      -0.7589,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      -13.6048
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "appear": {
+      "style": "draw"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-a-signal",
+     "type": "arrow",
+     "name": "TGF-β receptor → more CXCR4",
+     "to": [
+      1.0365,
+      0,
+      0
+     ],
+     "bend": 0.16,
+     "width": 0.035,
+     "color": "#D5DEE4",
+     "head": 1,
+     "position": [
+      -1.1258,
+      0.65,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      -99.5468
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "appear": {
+      "style": "draw"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-a-inward",
+     "type": "arrow",
+     "name": "CXCR4 → C/EBP-β",
+     "to": [
+      1.2823,
+      0,
+      0
+     ],
+     "bend": -0.22,
+     "width": 0.035,
+     "color": "#D5DEE4",
+     "head": 1,
+     "position": [
+      -1.2474,
+      -0.6356,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      43.6792
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "appear": {
+      "style": "draw"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-a-genes",
+     "type": "arrow",
+     "name": "autophagy genes → autophagosome",
+     "to": [
+      0.8387,
+      0,
+      0
+     ],
+     "bend": -0.22,
+     "width": 0.035,
+     "color": "#D5DEE4",
+     "head": 1,
+     "position": [
+      0.95,
+      0.05,
+      0.2
+     ],
+     "rotation": [
+      0,
+      0,
+      -129.1933
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "appear": {
+      "style": "draw"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-inh-bar",
+     "type": "capsule",
+     "name": "m-inh-bar",
+     "color": "#E5484D",
+     "rough": 0.5,
+     "position": [
+      1.79,
+      0.66,
+      0.42
+     ],
+     "rotation": [
+      0,
+      0,
+      90
+     ],
+     "scale": [
+      0.09,
+      0.22,
+      0.09
+     ],
+     "appear": {
+      "style": "pop"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-inh-cap",
+     "type": "capsule",
+     "name": "m-inh-cap",
+     "color": "#E5484D",
+     "rough": 0.5,
+     "position": [
+      1.9,
+      0.66,
+      0.42
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.09,
+      0.18,
+      0.09
+     ],
+     "appear": {
+      "style": "pop"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-cut1-a",
+     "type": "capsule",
+     "name": "m-cut1-a",
+     "color": "#E5484D",
+     "rough": 0.5,
+     "position": [
+      0.0518,
+      0.1114,
+      0.12
+     ],
+     "rotation": [
+      0,
+      0,
+      45
+     ],
+     "scale": [
+      0.14,
+      0.3,
+      0.14
+     ],
+     "appear": {
+      "style": "pop"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-cut1-b",
+     "type": "capsule",
+     "name": "m-cut1-b",
+     "color": "#E5484D",
+     "rough": 0.5,
+     "position": [
+      0.0518,
+      0.1114,
+      0.12
+     ],
+     "rotation": [
+      0,
+      0,
+      -45
+     ],
+     "scale": [
+      0.14,
+      0.3,
+      0.14
+     ],
+     "appear": {
+      "style": "pop"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-cut2-a",
+     "type": "capsule",
+     "name": "m-cut2-a",
+     "color": "#E5484D",
+     "rough": 0.5,
+     "position": [
+      -2.0716,
+      -1.0631,
+      0.12
+     ],
+     "rotation": [
+      0,
+      0,
+      45
+     ],
+     "scale": [
+      0.14,
+      0.3,
+      0.14
+     ],
+     "appear": {
+      "style": "pop"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-cut2-b",
+     "type": "capsule",
+     "name": "m-cut2-b",
+     "color": "#E5484D",
+     "rough": 0.5,
+     "position": [
+      -2.0716,
+      -1.0631,
+      0.12
+     ],
+     "rotation": [
+      0,
+      0,
+      -45
+     ],
+     "scale": [
+      0.14,
+      0.3,
+      0.14
+     ],
+     "appear": {
+      "style": "pop"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-add-a",
+     "type": "capsule",
+     "name": "m-add-a",
+     "color": "#2BB3A8",
+     "rough": 0.5,
+     "position": [
+      -3.3334,
+      -1.0235,
+      0.1
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.14,
+      0.26,
+      0.14
+     ],
+     "appear": {
+      "style": "pop"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-add-b",
+     "type": "capsule",
+     "name": "m-add-b",
+     "color": "#2BB3A8",
+     "rough": 0.5,
+     "position": [
+      -3.3334,
+      -1.0235,
+      0.1
+     ],
+     "rotation": [
+      0,
+      0,
+      90
+     ],
+     "scale": [
+      0.14,
+      0.26,
+      0.14
+     ],
+     "appear": {
+      "style": "pop"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-apgx-a",
+     "type": "capsule",
+     "name": "m-apgx-a",
+     "color": "#E5484D",
+     "rough": 0.5,
+     "position": [
+      1.45,
+      -1,
+      0.6
+     ],
+     "rotation": [
+      0,
+      0,
+      45
+     ],
+     "scale": [
+      0.14,
+      0.42,
+      0.14
+     ],
+     "appear": {
+      "style": "pop"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-apgx-b",
+     "type": "capsule",
+     "name": "m-apgx-b",
+     "color": "#E5484D",
+     "rough": 0.5,
+     "position": [
+      1.45,
+      -1,
+      0.6
+     ],
+     "rotation": [
+      0,
+      0,
+      -45
+     ],
+     "scale": [
+      0.14,
+      0.42,
+      0.14
+     ],
+     "appear": {
+      "style": "pop"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-l-tgfb",
+     "type": "text",
+     "name": "TGF-β",
+     "text": "TGF-β",
+     "size": 0.16,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#E8EEF2",
+     "position": [
+      -2.9392,
+      1.1946,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-l-tgfbR",
+     "type": "text",
+     "name": "TGF-β R",
+     "text": "TGF-β R",
+     "size": 0.16,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#E8EEF2",
+     "position": [
+      -1.2628,
+      1.5937,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-l-cxcl12",
+     "type": "text",
+     "name": "CXCL12",
+     "text": "CXCL12",
+     "size": 0.16,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#E8EEF2",
+     "position": [
+      -2.7509,
+      -1.3412,
+      0.1
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-l-cxcr4",
+     "type": "text",
+     "name": "CXCR4",
+     "text": "CXCR4",
+     "size": 0.16,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#E8EEF2",
+     "position": [
+      -1.4189,
+      -1.3963,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-l-cebpb",
+     "type": "text",
+     "name": "C/EBP-β",
+     "text": "C/EBP-β",
+     "size": 0.13,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#BFE6C5",
+     "position": [
+      1.5,
+      0.9,
+      0.45
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-l-genes",
+     "type": "text",
+     "name": "Autophagy genes",
+     "text": "Autophagy genes",
+     "size": 0.13,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#E8EEF2",
+     "position": [
+      1.55,
+      0.04,
+      0.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-l-fig6b",
+     "type": "text",
+     "name": "Fig. 6B",
+     "text": "Fig. 6B",
+     "size": 0.12,
+     "fill": "rgba(11,15,20,0.85)",
+     "color": "#B9C6CF",
+     "position": [
+      0.1018,
+      -0.2086,
+      0.22
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-l-fig5ij",
+     "type": "text",
+     "name": "Fig. 5I–J",
+     "text": "Fig. 5I–J",
+     "size": 0.12,
+     "fill": "rgba(11,15,20,0.85)",
+     "color": "#B9C6CF",
+     "position": [
+      -3.3334,
+      -1.3235,
+      0.1
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "m-l-fig5gh",
+     "type": "text",
+     "name": "Fig. 5G–H, 5K–L",
+     "text": "Fig. 5G–H, 5K–L",
+     "size": 0.12,
+     "fill": "rgba(11,15,20,0.85)",
+     "color": "#B9C6CF",
+     "position": [
+      -2.0716,
+      -1.3831,
+      0.12
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
     }
    ]
   },
@@ -1220,7 +2059,7 @@
       1
      ],
      "hideInside": true,
-     "tint": "#6FB5B0"
+     "tint": "#E8EDEF"
     },
     {
      "id": "nk-r",
@@ -1244,7 +2083,7 @@
       1
      ],
      "hideInside": true,
-     "tint": "#6FB5B0"
+     "tint": "#E8EDEF"
     },
     {
      "id": "pc3",
@@ -1293,6 +2132,531 @@
       1
      ],
      "hideInside": true
+    },
+    {
+     "id": "cand-1",
+     "type": "sphere",
+     "name": "secreted factor (candidate)",
+     "color": "#7D8A96",
+     "rough": 0.6,
+     "position": [
+      1.8,
+      0.825,
+      0.3
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "hideInside": true,
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "appear": {
+      "style": "pop"
+     }
+    },
+    {
+     "id": "cand-2",
+     "type": "sphere",
+     "name": "secreted factor (candidate)",
+     "color": "#8A7F96",
+     "rough": 0.6,
+     "position": [
+      0.95,
+      0.875,
+      0.35
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "hideInside": true,
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "appear": {
+      "style": "pop"
+     }
+    },
+    {
+     "id": "cand-3",
+     "type": "sphere",
+     "name": "secreted factor (candidate)",
+     "color": "#7F968A",
+     "rough": 0.6,
+     "position": [
+      1.85,
+      0.375,
+      0.25
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "hideInside": true,
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "appear": {
+      "style": "pop"
+     }
+    },
+    {
+     "id": "cand-4",
+     "type": "sphere",
+     "name": "secreted factor (candidate)",
+     "color": "#96907F",
+     "rough": 0.6,
+     "position": [
+      0.85,
+      0.475,
+      0.3
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "hideInside": true,
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "appear": {
+      "style": "pop"
+     }
+    },
+    {
+     "id": "cand-5",
+     "type": "sphere",
+     "name": "secreted factor (candidate)",
+     "color": "#7D8A96",
+     "rough": 0.6,
+     "position": [
+      1.45,
+      1.075,
+      0.25
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "hideInside": true,
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "appear": {
+      "style": "pop"
+     }
+    },
+    {
+     "id": "cand-6",
+     "type": "sphere",
+     "name": "secreted factor (candidate)",
+     "color": "#8A7F96",
+     "rough": 0.6,
+     "position": [
+      1.7,
+      0.925,
+      -0.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "hideInside": true,
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "appear": {
+      "style": "pop"
+     }
+    },
+    {
+     "id": "cand-7",
+     "type": "sphere",
+     "name": "secreted factor (candidate)",
+     "color": "#7F968A",
+     "rough": 0.6,
+     "position": [
+      1.05,
+      1.025,
+      -0.3
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "hideInside": true,
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "appear": {
+      "style": "pop"
+     }
+    },
+    {
+     "id": "cand-8",
+     "type": "sphere",
+     "name": "secreted factor (candidate)",
+     "color": "#96907F",
+     "rough": 0.6,
+     "position": [
+      1.9,
+      0.625,
+      -0.25
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "hideInside": true,
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "appear": {
+      "style": "pop"
+     }
+    },
+    {
+     "id": "cand-9",
+     "type": "sphere",
+     "name": "secreted factor (candidate)",
+     "color": "#7D8A96",
+     "rough": 0.6,
+     "position": [
+      0.8,
+      0.725,
+      -0.2
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "hideInside": true,
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "appear": {
+      "style": "pop"
+     }
+    },
+    {
+     "id": "cand-10",
+     "type": "sphere",
+     "name": "secreted factor (candidate)",
+     "color": "#8A7F96",
+     "rough": 0.6,
+     "position": [
+      1.35,
+      0.275,
+      0.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "hideInside": true,
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "appear": {
+      "style": "pop"
+     }
+    },
+    {
+     "id": "cand-11",
+     "type": "sphere",
+     "name": "secreted factor (candidate)",
+     "color": "#7F968A",
+     "rough": 0.6,
+     "position": [
+      1.15,
+      0.775,
+      0.55
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "hideInside": true,
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "appear": {
+      "style": "pop"
+     }
+    },
+    {
+     "id": "cand-12",
+     "type": "sphere",
+     "name": "secreted factor (candidate)",
+     "color": "#96907F",
+     "rough": 0.6,
+     "position": [
+      1.65,
+      0.325,
+      -0.45
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "hideInside": true,
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "appear": {
+      "style": "pop"
+     }
+    },
+    {
+     "id": "cxcl12-1",
+     "type": "sphere",
+     "name": "CXCL12",
+     "color": "#ee1b65",
+     "rough": 0.6,
+     "position": [
+      1.8,
+      0.825,
+      0.3
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "hideInside": true,
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "appear": {
+      "style": "pop"
+     }
+    },
+    {
+     "id": "cxcl12-4",
+     "type": "sphere",
+     "name": "CXCL12",
+     "color": "#ee1b65",
+     "rough": 0.6,
+     "position": [
+      0.85,
+      0.475,
+      0.3
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "hideInside": true,
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "appear": {
+      "style": "pop"
+     }
+    },
+    {
+     "id": "cxcl12-11",
+     "type": "sphere",
+     "name": "CXCL12",
+     "color": "#ee1b65",
+     "rough": 0.6,
+     "position": [
+      1.15,
+      0.775,
+      0.55
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "hideInside": true,
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "appear": {
+      "style": "pop"
+     }
+    },
+    {
+     "id": "l-cxcl12",
+     "type": "text",
+     "name": "CXCL12",
+     "text": "CXCL12",
+     "size": 0.08,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#E8EEF2",
+     "position": [
+      1.15,
+      0.935,
+      0.55
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "hideInside": true,
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "l-cxcr4",
+     "type": "text",
+     "name": "CXCR4",
+     "text": "CXCR4",
+     "size": 0.08,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#E8EEF2",
+     "position": [
+      0.97,
+      0.795,
+      0.1
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "hideInside": true,
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
     }
    ]
   },
@@ -1319,8 +2683,8 @@
      "id": "c-body",
      "type": "sphere",
      "name": "NK cell membrane",
-     "color": "#6FB5B0",
-     "opacity": 0.16,
+     "color": "#E8EDEF",
+     "opacity": 0.14,
      "position": [
       0,
       0,
@@ -1342,23 +2706,26 @@
      "type": "model",
      "name": "TGF-β receptor",
      "src": "/_blob/04389e44b1ab8e372bdb26ad48ff45b0",
-     "height": 0.95,
+     "height": 1,
      "position": [
-      -1.27,
-      0.89,
+      -1.3413,
+      0.6255,
       0
      ],
      "rotation": [
       0,
       0,
-      55
+      64.9995
      ],
      "scale": [
       1,
       1,
       1
      ],
-     "tint": "#E0913C"
+     "appear": {
+      "style": "fade"
+     },
+     "exit": "fade"
     },
     {
      "id": "c-cxcr4",
@@ -1367,101 +2734,34 @@
      "src": "/_blob/afbbec3cf32f0d3921caf7a3b1683d47",
      "height": 0.8,
      "position": [
-      -1.27,
-      -0.89,
+      -1.4279,
+      -0.5769,
       0
      ],
      "rotation": [
       0,
       0,
-      125
+      112.0019
      ],
      "scale": [
       1,
       1,
       1
      ],
-     "tint": "#ee1b65"
-    },
-    {
-     "id": "c-tgfb",
-     "type": "model",
-     "name": "TGF-β",
-     "src": "/_blob/ccc16d5223a31c4e06737423c00de845",
-     "height": 0.32,
-     "position": [
-      -2.45,
-      1.29,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ],
-     "tint": "#E0913C"
-    },
-    {
-     "id": "c-cxcl12",
-     "type": "model",
-     "name": "CXCL12",
-     "src": "/_blob/8851d2043239157bf1f065f68743248a",
-     "height": 0.32,
-     "position": [
-      -2.45,
-      -1.46,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ],
-     "tint": "#ee1b65"
+     "appear": {
+      "style": "fade"
+     },
+     "exit": "fade"
     },
     {
      "id": "c-nucleus",
-     "type": "box",
-     "name": "nucleus_cutaway (placeholder)",
-     "color": "#55606B",
-     "opacity": 0.5,
+     "type": "model",
+     "name": "nucleus",
+     "src": "/_blob/f118eabb33657fa47e190870011e7a52",
+     "height": 1.2,
      "position": [
-      0.55,
-      0.5,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      1.9,
-      1.5,
-      1.5
-     ]
-    },
-    {
-     "id": "c-nucleus~label",
-     "type": "text",
-     "name": "nucleus_cutaway (missing)",
-     "text": "nucleus_cutaway.glb",
-     "size": 0.2,
-     "fill": "rgba(85,96,107,0.9)",
-     "color": "#FFFFFF",
-     "position": [
-      0.55,
-      1.45,
+      0.45,
+      -0.15,
       0
      ],
      "rotation": [
@@ -1473,64 +2773,19 @@
       1,
       1,
       1
-     ]
-    },
-    {
-     "id": "c-cebpb",
-     "type": "box",
-     "name": "cebpb_on_dna (placeholder)",
-     "color": "#55606B",
-     "opacity": 0.5,
-     "position": [
-      0.45,
-      0.45,
-      0.35
      ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      0.8,
-      0.45,
-      0.4
-     ]
-    },
-    {
-     "id": "c-cebpb~label",
-     "type": "text",
-     "name": "cebpb_on_dna (missing)",
-     "text": "cebpb_on_dna.glb",
-     "size": 0.14,
-     "fill": "rgba(85,96,107,0.9)",
-     "color": "#FFFFFF",
-     "position": [
-      0.45,
-      0.815,
-      0.35
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
+     "tint": "#6F8FAE"
     },
     {
      "id": "c-apg",
      "type": "model",
      "name": "autophagosome",
-     "src": "/_blob/30a8c81809b76183442f8802ff16e2e8",
-     "height": 0.7,
+     "src": "/_blob/86ca8526b0a53802a982a9851236b9b2",
+     "height": 0.66,
      "position": [
-      0.75,
-      -1.45,
-      0.2
+      0.35,
+      -1.33,
+      0.15
      ],
      "rotation": [
       0,
@@ -1549,11 +2804,11 @@
      "type": "model",
      "name": "phagophore",
      "src": "/_blob/705db298b83de73d8301aa6d0c359475",
-     "height": 0.5,
+     "height": 0.42,
      "position": [
-      -0.2,
-      -1.25,
-      0.45
+      -0.35,
+      -1.36,
+      0.35
      ],
      "rotation": [
       0,
@@ -1569,38 +2824,14 @@
     },
     {
      "id": "c-lyso",
-     "type": "box",
-     "name": "lysosome (placeholder)",
-     "color": "#55606B",
-     "opacity": 0.5,
+     "type": "model",
+     "name": "lysosome",
+     "src": "/_blob/6d759a7461d5db419ef670e9a9a4c4bc",
+     "height": 0.38,
      "position": [
-      1.3,
-      -0.75,
-      0.3
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      0.4,
-      0.4,
-      0.4
-     ]
-    },
-    {
-     "id": "c-lyso~label",
-     "type": "text",
-     "name": "lysosome (missing)",
-     "text": "lysosome.glb",
-     "size": 0.14,
-     "fill": "rgba(85,96,107,0.9)",
-     "color": "#FFFFFF",
-     "position": [
-      1.3,
-      -0.41,
-      0.3
+      1.15,
+      -0.89,
+      0.2
      ],
      "rotation": [
       0,
@@ -1620,9 +2851,9 @@
      "color": "#55606B",
      "opacity": 0.5,
      "position": [
-      -0.55,
-      -0.2,
-      0.7
+      1.05,
+      -1.27,
+      -0.45
      ],
      "rotation": [
       0,
@@ -1630,9 +2861,9 @@
       0
      ],
      "scale": [
-      0.75,
-      0.3,
-      0.35
+      0.6,
+      0.26,
+      0.3
      ]
     },
     {
@@ -1640,13 +2871,13 @@
      "type": "text",
      "name": "mitochondrion_healthy (missing)",
      "text": "mitochondrion_healthy.glb",
-     "size": 0.14,
+     "size": 0.12,
      "fill": "rgba(85,96,107,0.9)",
      "color": "#FFFFFF",
      "position": [
-      -0.55,
-      0.09,
-      0.7
+      1.05,
+      -1.02,
+      -0.45
      ],
      "rotation": [
       0,
@@ -1666,8 +2897,8 @@
      "color": "#55606B",
      "opacity": 0.5,
      "position": [
-      1.35,
-      0.25,
+      -0.25,
+      1.18,
       -0.7
      ],
      "rotation": [
@@ -1676,9 +2907,9 @@
       0
      ],
      "scale": [
-      0.75,
-      0.3,
-      0.35
+      0.6,
+      0.26,
+      0.3
      ]
     },
     {
@@ -1686,109 +2917,13 @@
      "type": "text",
      "name": "mitochondrion_healthy (missing)",
      "text": "mitochondrion_healthy.glb",
-     "size": 0.14,
+     "size": 0.12,
      "fill": "rgba(85,96,107,0.9)",
      "color": "#FFFFFF",
      "position": [
-      1.35,
-      0.54,
+      -0.25,
+      1.43,
       -0.7
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
-    },
-    {
-     "id": "c-l-tgfb",
-     "type": "text",
-     "name": "TGF-β",
-     "text": "TGF-β",
-     "size": 0.24,
-     "fill": "rgba(11,15,20,0.78)",
-     "color": "#E8EEF2",
-     "position": [
-      -2.45,
-      1.8,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
-    },
-    {
-     "id": "c-l-tgfbR",
-     "type": "text",
-     "name": "TGF-β R",
-     "text": "TGF-β R",
-     "size": 0.24,
-     "fill": "rgba(11,15,20,0.78)",
-     "color": "#E8EEF2",
-     "position": [
-      -1.62,
-      1.64,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
-    },
-    {
-     "id": "c-l-cxcl12",
-     "type": "text",
-     "name": "CXCL12",
-     "text": "CXCL12",
-     "size": 0.24,
-     "fill": "rgba(11,15,20,0.78)",
-     "color": "#E8EEF2",
-     "position": [
-      -2.45,
-      -1.65,
-      0
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      1,
-      1,
-      1
-     ]
-    },
-    {
-     "id": "c-l-cxcr4",
-     "type": "text",
-     "name": "CXCR4",
-     "text": "CXCR4",
-     "size": 0.24,
-     "fill": "rgba(11,15,20,0.78)",
-     "color": "#E8EEF2",
-     "position": [
-      -1.62,
-      -1.64,
-      0
      ],
      "rotation": [
       0,
@@ -1806,12 +2941,12 @@
      "type": "text",
      "name": "autophagosome",
      "text": "autophagosome",
-     "size": 0.24,
+     "size": 0.16,
      "fill": "rgba(11,15,20,0.78)",
      "color": "#E8EEF2",
      "position": [
-      0.75,
-      -1.65,
+      0.35,
+      -1.55,
       0.5
      ],
      "rotation": [
@@ -1826,39 +2961,270 @@
      ]
     },
     {
-     "id": "ly",
-     "type": "box",
-     "name": "ly2109761 (placeholder)",
-     "color": "#55606B",
-     "opacity": 0.5,
+     "id": "c-tgfbR-bound",
+     "type": "model",
+     "name": "TGF-β receptor (bound)",
+     "src": "/_blob/fbe1c2edcb64d114db83c915df342345",
+     "height": 1,
      "position": [
-      -2.25,
-      0.73,
-      0.35
+      -1.3413,
+      0.6255,
+      0
      ],
      "rotation": [
       0,
       0,
-      0
+      64.9995
      ],
      "scale": [
-      0.3,
-      0.22,
-      0.2
-     ]
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "appear": {
+      "style": "fade"
+     },
+     "exit": "fade"
     },
     {
-     "id": "ly~label",
-     "type": "text",
-     "name": "ly2109761 (missing)",
-     "text": "ly2109761.glb",
-     "size": 0.14,
-     "fill": "rgba(85,96,107,0.9)",
-     "color": "#FFFFFF",
+     "id": "c-cxcr4-bound",
+     "type": "model",
+     "name": "CXCR4 (bound)",
+     "src": "/_blob/eb5c8c4f490939f11da6bb73523c18e7",
+     "height": 1.08,
      "position": [
-      -2.25,
-      0.98,
-      0.35
+      -1.4279,
+      -0.5769,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      112.0019
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "appear": {
+      "style": "fade"
+     },
+     "exit": "fade"
+    },
+    {
+     "id": "c-cxcr4-x1",
+     "type": "model",
+     "name": "CXCR4 (added)",
+     "src": "/_blob/afbbec3cf32f0d3921caf7a3b1683d47",
+     "height": 0.8,
+     "position": [
+      -1.4693,
+      -0.1804,
+      -0.4245
+     ],
+     "rotation": [
+      -16.7823,
+      -17.3301,
+      91.8672
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-cxcr4-x2",
+     "type": "model",
+     "name": "CXCR4 (added)",
+     "src": "/_blob/afbbec3cf32f0d3921caf7a3b1683d47",
+     "height": 0.8,
+     "position": [
+      -1.1775,
+      -0.92,
+      0.3726
+     ],
+     "rotation": [
+      15.8076,
+      27.3531,
+      120.589
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-cxcr4-x3",
+     "type": "model",
+     "name": "CXCR4 (added)",
+     "src": "/_blob/afbbec3cf32f0d3921caf7a3b1683d47",
+     "height": 0.8,
+     "position": [
+      -0.8914,
+      -1.227,
+      -0.2674
+     ],
+     "rotation": [
+      -11.523,
+      -29.6345,
+      138.2446
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-tgfb",
+     "type": "model",
+     "name": "TGF-β",
+     "src": "/_blob/ccc16d5223a31c4e06737423c00de845",
+     "height": 0.3,
+     "position": [
+      -3.1667,
+      0.7311,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      77.0002
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "tint": "#E0913C"
+    },
+    {
+     "id": "c-tgfb-f1",
+     "type": "model",
+     "name": "TGF-β (free)",
+     "src": "/_blob/ccc16d5223a31c4e06737423c00de845",
+     "height": 0.3,
+     "position": [
+      -3.9392,
+      0.6946,
+      0
+     ],
+     "rotation": [
+      20,
+      30,
+      140
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "tint": "#E0913C"
+    },
+    {
+     "id": "c-cxcl12",
+     "type": "model",
+     "name": "CXCL12",
+     "src": "/_blob/8851d2043239157bf1f065f68743248a",
+     "height": 0.42,
+     "position": [
+      -3.118,
+      -0.7198,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      102.9998
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "tint": "#ee1b65"
+    },
+    {
+     "id": "c-cxcl12-f1",
+     "type": "model",
+     "name": "CXCL12 (free)",
+     "src": "/_blob/8851d2043239157bf1f065f68743248a",
+     "height": 0.42,
+     "position": [
+      -3.7009,
+      -1.0612,
+      0
+     ],
+     "rotation": [
+      10,
+      -20,
+      115
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     },
+     "tint": "#ee1b65"
+    },
+    {
+     "id": "c-cebpb",
+     "type": "model",
+     "name": "C/EBP-β on the autophagy genes",
+     "src": "/_blob/27d482a201287ecb6d502b82a61f59cf",
+     "height": 0.48,
+     "position": [
+      0.45,
+      0.16,
+      0.2
      ],
      "rotation": [
       0,
@@ -1869,42 +3235,854 @@
       1,
       1,
       1
-     ]
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-a-tgfb",
+     "type": "arrow",
+     "name": "TGF-β → its receptor",
+     "to": [
+      1.1221,
+      0,
+      0
+     ],
+     "bend": 0.22,
+     "width": 0.035,
+     "color": "#D5DEE4",
+     "head": 1,
+     "position": [
+      -3.63,
+      0.3815,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      36.3378
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "appear": {
+      "style": "draw"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-a-cxcl12",
+     "type": "arrow",
+     "name": "CXCL12 → CXCR4",
+     "to": [
+      0.9179,
+      0,
+      0
+     ],
+     "bend": -0.22,
+     "width": 0.035,
+     "color": "#D5DEE4",
+     "head": 1,
+     "position": [
+      -3.5702,
+      -0.7589,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      -13.6048
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "appear": {
+      "style": "draw"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-a-signal",
+     "type": "arrow",
+     "name": "TGF-β receptor → more CXCR4",
+     "to": [
+      1.0365,
+      0,
+      0
+     ],
+     "bend": 0.16,
+     "width": 0.035,
+     "color": "#D5DEE4",
+     "head": 1,
+     "position": [
+      -1.1258,
+      0.65,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      -99.5468
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "appear": {
+      "style": "draw"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-a-inward",
+     "type": "arrow",
+     "name": "CXCR4 → C/EBP-β",
+     "to": [
+      1.2823,
+      0,
+      0
+     ],
+     "bend": -0.22,
+     "width": 0.035,
+     "color": "#D5DEE4",
+     "head": 1,
+     "position": [
+      -1.2474,
+      -0.6356,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      43.6792
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "appear": {
+      "style": "draw"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-a-genes",
+     "type": "arrow",
+     "name": "autophagy genes → autophagosome",
+     "to": [
+      0.8387,
+      0,
+      0
+     ],
+     "bend": -0.22,
+     "width": 0.035,
+     "color": "#D5DEE4",
+     "head": 1,
+     "position": [
+      0.95,
+      0.05,
+      0.2
+     ],
+     "rotation": [
+      0,
+      0,
+      -129.1933
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "appear": {
+      "style": "draw"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-inh-bar",
+     "type": "capsule",
+     "name": "c-inh-bar",
+     "color": "#E5484D",
+     "rough": 0.5,
+     "position": [
+      0.69,
+      0.66,
+      0.42
+     ],
+     "rotation": [
+      0,
+      0,
+      90
+     ],
+     "scale": [
+      0.09,
+      0.22,
+      0.09
+     ],
+     "appear": {
+      "style": "pop"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-inh-cap",
+     "type": "capsule",
+     "name": "c-inh-cap",
+     "color": "#E5484D",
+     "rough": 0.5,
+     "position": [
+      0.8,
+      0.66,
+      0.42
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.09,
+      0.18,
+      0.09
+     ],
+     "appear": {
+      "style": "pop"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-cut1-a",
+     "type": "capsule",
+     "name": "c-cut1-a",
+     "color": "#E5484D",
+     "rough": 0.5,
+     "position": [
+      -1.0482,
+      0.1114,
+      0.12
+     ],
+     "rotation": [
+      0,
+      0,
+      45
+     ],
+     "scale": [
+      0.14,
+      0.3,
+      0.14
+     ],
+     "appear": {
+      "style": "pop"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-cut1-b",
+     "type": "capsule",
+     "name": "c-cut1-b",
+     "color": "#E5484D",
+     "rough": 0.5,
+     "position": [
+      -1.0482,
+      0.1114,
+      0.12
+     ],
+     "rotation": [
+      0,
+      0,
+      -45
+     ],
+     "scale": [
+      0.14,
+      0.3,
+      0.14
+     ],
+     "appear": {
+      "style": "pop"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-cut2-a",
+     "type": "capsule",
+     "name": "c-cut2-a",
+     "color": "#E5484D",
+     "rough": 0.5,
+     "position": [
+      -3.1716,
+      -1.0631,
+      0.12
+     ],
+     "rotation": [
+      0,
+      0,
+      45
+     ],
+     "scale": [
+      0.14,
+      0.3,
+      0.14
+     ],
+     "appear": {
+      "style": "pop"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-cut2-b",
+     "type": "capsule",
+     "name": "c-cut2-b",
+     "color": "#E5484D",
+     "rough": 0.5,
+     "position": [
+      -3.1716,
+      -1.0631,
+      0.12
+     ],
+     "rotation": [
+      0,
+      0,
+      -45
+     ],
+     "scale": [
+      0.14,
+      0.3,
+      0.14
+     ],
+     "appear": {
+      "style": "pop"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-add-a",
+     "type": "capsule",
+     "name": "c-add-a",
+     "color": "#2BB3A8",
+     "rough": 0.5,
+     "position": [
+      -4.4334,
+      -1.0235,
+      0.1
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.14,
+      0.26,
+      0.14
+     ],
+     "appear": {
+      "style": "pop"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-add-b",
+     "type": "capsule",
+     "name": "c-add-b",
+     "color": "#2BB3A8",
+     "rough": 0.5,
+     "position": [
+      -4.4334,
+      -1.0235,
+      0.1
+     ],
+     "rotation": [
+      0,
+      0,
+      90
+     ],
+     "scale": [
+      0.14,
+      0.26,
+      0.14
+     ],
+     "appear": {
+      "style": "pop"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-apgx-a",
+     "type": "capsule",
+     "name": "c-apgx-a",
+     "color": "#E5484D",
+     "rough": 0.5,
+     "position": [
+      0.35,
+      -1,
+      0.6
+     ],
+     "rotation": [
+      0,
+      0,
+      45
+     ],
+     "scale": [
+      0.14,
+      0.42,
+      0.14
+     ],
+     "appear": {
+      "style": "pop"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-apgx-b",
+     "type": "capsule",
+     "name": "c-apgx-b",
+     "color": "#E5484D",
+     "rough": 0.5,
+     "position": [
+      0.35,
+      -1,
+      0.6
+     ],
+     "rotation": [
+      0,
+      0,
+      -45
+     ],
+     "scale": [
+      0.14,
+      0.42,
+      0.14
+     ],
+     "appear": {
+      "style": "pop"
+     },
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-l-tgfb",
+     "type": "text",
+     "name": "TGF-β",
+     "text": "TGF-β",
+     "size": 0.16,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#E8EEF2",
+     "position": [
+      -4.0392,
+      1.1946,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-l-tgfbR",
+     "type": "text",
+     "name": "TGF-β R",
+     "text": "TGF-β R",
+     "size": 0.16,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#E8EEF2",
+     "position": [
+      -2.3628,
+      1.5937,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-l-cxcl12",
+     "type": "text",
+     "name": "CXCL12",
+     "text": "CXCL12",
+     "size": 0.16,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#E8EEF2",
+     "position": [
+      -3.8509,
+      -1.3412,
+      0.1
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-l-cxcr4",
+     "type": "text",
+     "name": "CXCR4",
+     "text": "CXCR4",
+     "size": 0.16,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#E8EEF2",
+     "position": [
+      -2.5189,
+      -1.3963,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-l-cebpb",
+     "type": "text",
+     "name": "C/EBP-β",
+     "text": "C/EBP-β",
+     "size": 0.13,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#BFE6C5",
+     "position": [
+      0.4,
+      0.9,
+      0.45
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-l-genes",
+     "type": "text",
+     "name": "Autophagy genes",
+     "text": "Autophagy genes",
+     "size": 0.13,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#E8EEF2",
+     "position": [
+      0.45,
+      0.04,
+      0.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-l-fig6b",
+     "type": "text",
+     "name": "Fig. 6B",
+     "text": "Fig. 6B",
+     "size": 0.12,
+     "fill": "rgba(11,15,20,0.85)",
+     "color": "#B9C6CF",
+     "position": [
+      -0.9982,
+      -0.2086,
+      0.22
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-l-fig5ij",
+     "type": "text",
+     "name": "Fig. 5I–J",
+     "text": "Fig. 5I–J",
+     "size": 0.12,
+     "fill": "rgba(11,15,20,0.85)",
+     "color": "#B9C6CF",
+     "position": [
+      -4.4334,
+      -1.3235,
+      0.1
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "c-l-fig5gh",
+     "type": "text",
+     "name": "Fig. 5G–H, 5K–L",
+     "text": "Fig. 5G–H, 5K–L",
+     "size": 0.12,
+     "fill": "rgba(11,15,20,0.85)",
+     "color": "#B9C6CF",
+     "position": [
+      -3.1716,
+      -1.3831,
+      0.12
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "ly",
+     "type": "model",
+     "name": "ly2109761",
+     "src": "/_blob/d64d8ebeb37eb4ab58474b8c6062c3cb",
+     "height": 0.4,
+     "position": [
+      -1.2141,
+      0.4128,
+      0.45
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "id": "l-ly",
+     "type": "text",
+     "name": "LY2109761",
+     "text": "LY2109761",
+     "size": 0.12,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#FFD9DA",
+     "position": [
+      -0.5641,
+      0.6628,
+      0.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
     },
     {
      "id": "plerix",
-     "type": "box",
-     "name": "plerixafor (placeholder)",
-     "color": "#55606B",
-     "opacity": 0.5,
+     "type": "model",
+     "name": "plerixafor",
+     "src": "/_blob/d4254152bd851d628cce36082a635449",
+     "height": 0.3,
      "position": [
-      -2.25,
-      -0.64,
-      0.35
+      -2.1511,
+      -0.8691,
+      0.15
      ],
      "rotation": [
       0,
       0,
-      0
+      112.0019
      ],
      "scale": [
-      0.3,
-      0.22,
-      0.2
-     ]
+      1,
+      1,
+      1
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
     },
     {
-     "id": "plerix~label",
+     "id": "l-plerix",
      "type": "text",
-     "name": "plerixafor (missing)",
-     "text": "plerixafor.glb",
-     "size": 0.14,
-     "fill": "rgba(85,96,107,0.9)",
-     "color": "#FFFFFF",
+     "name": "Plerixafor",
+     "text": "Plerixafor",
+     "size": 0.12,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#FFD9DA",
      "position": [
-      -2.25,
-      -0.39,
-      0.35
+      -2.4011,
+      -0.4491,
+      0.3
      ],
      "rotation": [
       0,
@@ -1915,41 +4093,22 @@
       1,
       1,
       1
-     ]
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
     },
     {
      "id": "metformin",
-     "type": "box",
-     "name": "metformin (placeholder)",
-     "color": "#55606B",
-     "opacity": 0.5,
+     "type": "model",
+     "name": "metformin",
+     "src": "/_blob/628cff3eb8b355e850674065936a232a",
+     "height": 0.16,
      "position": [
       -0.95,
-      0.44,
-      0.9
-     ],
-     "rotation": [
-      0,
-      0,
-      0
-     ],
-     "scale": [
-      0.25,
-      0.18,
-      0.18
-     ]
-    },
-    {
-     "id": "metformin~label",
-     "type": "text",
-     "name": "metformin (missing)",
-     "text": "metformin.glb",
-     "size": 0.14,
-     "fill": "rgba(85,96,107,0.9)",
-     "color": "#FFFFFF",
-     "position": [
-      -0.95,
-      0.67,
+      0.35,
       0.9
      ],
      "rotation": [
@@ -1961,7 +4120,12 @@
       1,
       1,
       1
-     ]
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
     },
     {
      "id": "ampk",
@@ -1983,7 +4147,12 @@
       0.4,
       0.35,
       0.3
-     ]
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
     },
     {
      "id": "ampk~label",
@@ -2007,7 +4176,12 @@
       1,
       1,
       1
-     ]
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
     },
     {
      "id": "beclin1",
@@ -2029,7 +4203,12 @@
       0.3,
       0.28,
       0.2
-     ]
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
     },
     {
      "id": "beclin1~label",
@@ -2053,7 +4232,12 @@
       1,
       1,
       1
-     ]
+     ],
+     "states": {
+      "0": {
+       "hidden": true
+      }
+     }
     }
    ]
   }
@@ -2471,9 +4655,9 @@
    "name": "Mouse flux",
    "camera": {
     "focus": [
-     0.75,
-     -1.1,
-     0.2
+     0.35,
+     -1,
+     0.15
     ],
     "azimuth": 10,
     "elevation": 8,
@@ -2786,9 +4970,9 @@
    "name": "Beclin-1 at the phagophore",
    "camera": {
     "focus": [
-     -0.2,
-     -1,
-     0.45
+     -0.35,
+     -1.15,
+     0.35
     ],
     "azimuth": 10,
     "elevation": 10,
@@ -2878,9 +5062,9 @@
    "name": "Row 2: CRISPRa",
    "camera": {
     "focus": [
-     -0.2,
-     -1,
-     0.45
+     -0.35,
+     -1.15,
+     0.35
     ],
     "azimuth": 20,
     "elevation": 12,
@@ -3040,13 +5224,13 @@
    "name": "Experiment 3",
    "camera": {
     "focus": [
-     0,
-     0.4,
+     1.35,
+     0.7,
      0
     ],
     "azimuth": -12,
-    "elevation": 22,
-    "zoom": 0.75
+    "elevation": 18,
+    "zoom": 0.3
    },
    "transition": {
     "type": "auto"
@@ -3074,7 +5258,45 @@
      "text": "So what is the tumor actually secreting — and how does it reach the autophagy genes?",
      "glow": true
     }
-   ]
+   ],
+   "tweaks": {
+    "cand-1": {
+     "hidden": false
+    },
+    "cand-2": {
+     "hidden": false
+    },
+    "cand-3": {
+     "hidden": false
+    },
+    "cand-4": {
+     "hidden": false
+    },
+    "cand-5": {
+     "hidden": false
+    },
+    "cand-6": {
+     "hidden": false
+    },
+    "cand-7": {
+     "hidden": false
+    },
+    "cand-8": {
+     "hidden": false
+    },
+    "cand-9": {
+     "hidden": false
+    },
+    "cand-10": {
+     "hidden": false
+    },
+    "cand-11": {
+     "hidden": false
+    },
+    "cand-12": {
+     "hidden": false
+    }
+   }
   },
   {
    "scene": "dish",
@@ -3082,12 +5304,12 @@
    "camera": {
     "focus": [
      1.35,
-     0.55,
+     0.62,
      0
     ],
     "azimuth": -20,
-    "elevation": 28,
-    "zoom": 0.45
+    "elevation": 16,
+    "zoom": 0.25
    },
    "transition": {
     "type": "auto"
@@ -3104,20 +5326,37 @@
      "text": "EXPERIMENT 3",
      "glow": true
     }
-   ]
+   ],
+   "tweaks": {
+    "cxcl12-1": {
+     "hidden": false
+    },
+    "cxcl12-4": {
+     "hidden": false
+    },
+    "cxcl12-11": {
+     "hidden": false
+    },
+    "l-cxcl12": {
+     "hidden": false
+    },
+    "l-cxcr4": {
+     "hidden": false
+    }
+   }
   },
   {
    "scene": "cell",
-   "name": "TGF-β binds",
+   "name": "TGF-β arrives",
    "camera": {
     "focus": [
-     -1.27,
-     0.89,
+     -2.2,
+     0.9,
      0
     ],
-    "azimuth": -35,
-    "elevation": 8,
-    "zoom": 0.38
+    "azimuth": -12,
+    "elevation": 6,
+    "zoom": 0.6
    },
    "transition": {
     "type": "auto"
@@ -3150,25 +5389,251 @@
      "type": "text",
      "style": "label",
      "x": 4,
-     "y": 84,
+     "y": 87,
      "w": 50,
      "h": 3,
-     "text": "1 · THE TUMOR RELEASES TGF-Β",
-     "glow": true
+     "text": "1 · THE TUMOR RELEASES TGF-β",
+     "glow": true,
+     "upper": false
     }
-   ]
+   ],
+   "tweaks": {
+    "c-tgfb": {
+     "hidden": false
+    },
+    "c-tgfb-f1": {
+     "hidden": false
+    },
+    "c-l-tgfb": {
+     "hidden": false
+    },
+    "c-l-tgfbR": {
+     "hidden": false
+    },
+    "c-mito1": {
+     "hidden": true
+    },
+    "c-mito1~label": {
+     "hidden": true
+    },
+    "c-mito2": {
+     "hidden": true
+    },
+    "c-mito2~label": {
+     "hidden": true
+    }
+   }
+  },
+  {
+   "scene": "cell",
+   "name": "TGF-β binds",
+   "camera": {
+    "focus": [
+     -2.2,
+     0.8,
+     0
+    ],
+    "azimuth": -8,
+    "elevation": 6,
+    "zoom": 0.55
+   },
+   "transition": {
+    "type": "auto",
+    "duration": 2
+   },
+   "overlay": [
+    {
+     "id": "label-e3b",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "EXPERIMENT 3 · HOW THEY TESTED IT",
+     "glow": true
+    },
+    {
+     "id": "e3-link",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 87,
+     "w": 50,
+     "h": 3,
+     "text": "1 · THE TUMOR RELEASES TGF-β",
+     "glow": true,
+     "upper": false
+    }
+   ],
+   "tweaks": {
+    "c-tgfb": {
+     "hidden": false,
+     "position": [
+      -2.1751,
+      1.0143,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      64.9995
+     ]
+    },
+    "c-tgfb-f1": {
+     "hidden": false
+    },
+    "c-l-tgfb": {
+     "hidden": false
+    },
+    "c-l-tgfbR": {
+     "hidden": false
+    },
+    "c-tgfbR-bound": {
+     "hidden": false
+    },
+    "c-a-tgfb": {
+     "hidden": false
+    },
+    "c-tgfbR": {
+     "hidden": true
+    },
+    "c-mito1": {
+     "hidden": true
+    },
+    "c-mito1~label": {
+     "hidden": true
+    },
+    "c-mito2": {
+     "hidden": true
+    },
+    "c-mito2~label": {
+     "hidden": true
+    }
+   }
   },
   {
    "scene": "cell",
    "name": "CXCR4 multiplies",
    "camera": {
     "focus": [
-     -1.35,
-     -0.1,
+     -2.2,
+     0,
      0
     ],
-    "azimuth": -45,
-    "elevation": 5,
+    "azimuth": -15,
+    "elevation": 6,
+    "zoom": 0.62
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "label-e3b",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "EXPERIMENT 3 · HOW THEY TESTED IT",
+     "glow": true
+    },
+    {
+     "id": "e3-link",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 87,
+     "w": 50,
+     "h": 3,
+     "text": "1 · THE TUMOR RELEASES TGF-β",
+     "glow": true,
+     "upper": false
+    }
+   ],
+   "tweaks": {
+    "c-tgfb": {
+     "hidden": false,
+     "position": [
+      -2.1751,
+      1.0143,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      64.9995
+     ]
+    },
+    "c-tgfb-f1": {
+     "hidden": false
+    },
+    "c-l-tgfb": {
+     "hidden": false
+    },
+    "c-l-tgfbR": {
+     "hidden": false
+    },
+    "c-tgfbR-bound": {
+     "hidden": false
+    },
+    "c-a-tgfb": {
+     "hidden": false
+    },
+    "c-cxcr4-x1": {
+     "hidden": false
+    },
+    "c-cxcr4-x2": {
+     "hidden": false
+    },
+    "c-cxcr4-x3": {
+     "hidden": false
+    },
+    "c-a-signal": {
+     "hidden": false
+    },
+    "c-l-cxcr4": {
+     "hidden": false
+    },
+    "c-cxcl12": {
+     "hidden": false
+    },
+    "c-cxcl12-f1": {
+     "hidden": false
+    },
+    "c-l-cxcl12": {
+     "hidden": false
+    },
+    "c-tgfbR": {
+     "hidden": true
+    },
+    "c-mito1": {
+     "hidden": true
+    },
+    "c-mito1~label": {
+     "hidden": true
+    },
+    "c-mito2": {
+     "hidden": true
+    },
+    "c-mito2~label": {
+     "hidden": true
+    }
+   }
+  },
+  {
+   "scene": "cell",
+   "name": "Cut 1: LY2109761",
+   "camera": {
+    "focus": [
+     -2.1,
+     0.1,
+     0
+    ],
+    "azimuth": -10,
+    "elevation": 6,
     "zoom": 0.6
    },
    "transition": {
@@ -3191,81 +5656,106 @@
      "type": "text",
      "style": "label",
      "x": 4,
-     "y": 84,
+     "y": 87,
      "w": 50,
      "h": 3,
-     "text": "1 · THE TUMOR RELEASES TGF-Β",
-     "glow": true
+     "text": "1 · THE TUMOR RELEASES TGF-β",
+     "glow": true,
+     "upper": false
     }
-   ]
-  },
-  {
-   "scene": "cell",
-   "name": "Cut 1: LY2109761",
-   "camera": {
-    "focus": [
-     -1.27,
-     0.89,
-     0
-    ],
-    "azimuth": -20,
-    "elevation": 10,
-    "zoom": 0.4
-   },
-   "transition": {
-    "type": "auto"
-   },
-   "overlay": [
-    {
-     "id": "label-e3b",
-     "type": "text",
-     "style": "label",
-     "x": 4,
-     "y": 5,
-     "w": 62,
-     "h": 3.4,
-     "text": "EXPERIMENT 3 · HOW THEY TESTED IT",
-     "glow": true
+   ],
+   "tweaks": {
+    "c-tgfb": {
+     "hidden": false,
+     "position": [
+      -2.1751,
+      1.0143,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      64.9995
+     ]
     },
-    {
-     "id": "e3-link",
-     "type": "text",
-     "style": "label",
-     "x": 4,
-     "y": 84,
-     "w": 50,
-     "h": 3,
-     "text": "1 · THE TUMOR RELEASES TGF-Β",
-     "glow": true
+    "c-tgfb-f1": {
+     "hidden": false
     },
-    {
-     "id": "e3-fig",
-     "type": "text",
-     "style": "caption",
-     "x": 4,
-     "y": 87.5,
-     "w": 50,
-     "h": 3,
-     "text": "Fig. 6B",
-     "glow": true
+    "c-l-tgfb": {
+     "hidden": false
+    },
+    "c-l-tgfbR": {
+     "hidden": false
+    },
+    "c-tgfbR-bound": {
+     "hidden": false
+    },
+    "c-a-tgfb": {
+     "hidden": false
+    },
+    "ly": {
+     "hidden": false
+    },
+    "l-ly": {
+     "hidden": false
+    },
+    "c-a-signal": {
+     "hidden": false
+    },
+    "c-cut1-a": {
+     "hidden": false
+    },
+    "c-cut1-b": {
+     "hidden": false
+    },
+    "c-l-fig6b": {
+     "hidden": false
+    },
+    "c-l-cxcr4": {
+     "hidden": false
+    },
+    "c-cxcl12": {
+     "hidden": false
+    },
+    "c-cxcl12-f1": {
+     "hidden": false
+    },
+    "c-l-cxcl12": {
+     "hidden": false
+    },
+    "c-tgfbR": {
+     "hidden": true
+    },
+    "c-mito1": {
+     "hidden": true
+    },
+    "c-mito1~label": {
+     "hidden": true
+    },
+    "c-mito2": {
+     "hidden": true
+    },
+    "c-mito2~label": {
+     "hidden": true
     }
-   ]
+   }
   },
   {
    "scene": "cell",
    "name": "CXCL12 docks",
    "camera": {
     "focus": [
-     -1.27,
-     -0.89,
+     -2.8,
+     -0.35,
      0
     ],
-    "azimuth": -30,
-    "elevation": -2,
-    "zoom": 0.4
+    "azimuth": -10,
+    "elevation": 4,
+    "zoom": 0.52
    },
    "transition": {
-    "type": "auto"
+    "type": "auto",
+    "duration": 2
    },
    "overlay": [
     {
@@ -3284,37 +5774,118 @@
      "type": "text",
      "style": "label",
      "x": 4,
-     "y": 84,
+     "y": 87,
      "w": 50,
      "h": 3,
      "text": "2 · CXCL12 DOCKS INTO CXCR4",
-     "glow": true
-    },
-    {
-     "id": "e3-fig",
-     "type": "text",
-     "style": "caption",
-     "x": 4,
-     "y": 87.5,
-     "w": 50,
-     "h": 3,
-     "text": "Fig. 5I–J",
-     "glow": true
+     "glow": true,
+     "upper": false
     }
-   ]
+   ],
+   "tweaks": {
+    "c-tgfb": {
+     "hidden": false,
+     "position": [
+      -2.1751,
+      1.0143,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      64.9995
+     ]
+    },
+    "c-tgfb-f1": {
+     "hidden": false
+    },
+    "c-tgfbR-bound": {
+     "hidden": false
+    },
+    "c-a-tgfb": {
+     "hidden": false
+    },
+    "c-cxcr4-x1": {
+     "hidden": false
+    },
+    "c-cxcr4-x2": {
+     "hidden": false
+    },
+    "c-cxcr4-x3": {
+     "hidden": false
+    },
+    "c-a-signal": {
+     "hidden": false
+    },
+    "c-l-cxcr4": {
+     "hidden": false
+    },
+    "c-cxcl12": {
+     "hidden": false,
+     "position": [
+      -2.0398,
+      -0.8241,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      112.0019
+     ]
+    },
+    "c-cxcl12-f1": {
+     "hidden": false
+    },
+    "c-l-cxcl12": {
+     "hidden": false
+    },
+    "c-cxcr4-bound": {
+     "hidden": false
+    },
+    "c-a-cxcl12": {
+     "hidden": false
+    },
+    "c-add-a": {
+     "hidden": false
+    },
+    "c-add-b": {
+     "hidden": false
+    },
+    "c-l-fig5ij": {
+     "hidden": false
+    },
+    "c-tgfbR": {
+     "hidden": true
+    },
+    "c-cxcr4": {
+     "hidden": true
+    },
+    "c-mito1": {
+     "hidden": true
+    },
+    "c-mito1~label": {
+     "hidden": true
+    },
+    "c-mito2": {
+     "hidden": true
+    },
+    "c-mito2~label": {
+     "hidden": true
+    }
+   }
   },
   {
    "scene": "cell",
    "name": "Cut 2: Plerixafor",
    "camera": {
     "focus": [
-     -1.27,
-     -0.89,
+     -2.8,
+     -0.35,
      0
     ],
-    "azimuth": -12,
+    "azimuth": -4,
     "elevation": 4,
-    "zoom": 0.4
+    "zoom": 0.52
    },
    "transition": {
     "type": "auto"
@@ -3336,40 +5907,112 @@
      "type": "text",
      "style": "label",
      "x": 4,
-     "y": 84,
+     "y": 87,
      "w": 50,
      "h": 3,
      "text": "2 · CXCL12 DOCKS INTO CXCR4",
-     "glow": true
-    },
-    {
-     "id": "e3-fig",
-     "type": "text",
-     "style": "caption",
-     "x": 4,
-     "y": 87.5,
-     "w": 50,
-     "h": 3,
-     "text": "Fig. 5G–H, 5K–L",
-     "glow": true
+     "glow": true,
+     "upper": false
     }
-   ]
+   ],
+   "tweaks": {
+    "c-tgfb": {
+     "hidden": false,
+     "position": [
+      -2.1751,
+      1.0143,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      64.9995
+     ]
+    },
+    "c-tgfb-f1": {
+     "hidden": false
+    },
+    "c-tgfbR-bound": {
+     "hidden": false
+    },
+    "c-a-tgfb": {
+     "hidden": false
+    },
+    "c-cxcr4-x1": {
+     "hidden": false
+    },
+    "c-cxcr4-x2": {
+     "hidden": false
+    },
+    "c-cxcr4-x3": {
+     "hidden": false
+    },
+    "c-a-signal": {
+     "hidden": false
+    },
+    "c-l-cxcr4": {
+     "hidden": false
+    },
+    "c-cxcl12": {
+     "hidden": false
+    },
+    "c-cxcl12-f1": {
+     "hidden": false
+    },
+    "c-l-cxcl12": {
+     "hidden": false
+    },
+    "plerix": {
+     "hidden": false
+    },
+    "l-plerix": {
+     "hidden": false
+    },
+    "c-a-cxcl12": {
+     "hidden": false
+    },
+    "c-cut2-a": {
+     "hidden": false
+    },
+    "c-cut2-b": {
+     "hidden": false
+    },
+    "c-l-fig5gh": {
+     "hidden": false
+    },
+    "c-tgfbR": {
+     "hidden": true
+    },
+    "c-mito1": {
+     "hidden": true
+    },
+    "c-mito1~label": {
+     "hidden": true
+    },
+    "c-mito2": {
+     "hidden": true
+    },
+    "c-mito2~label": {
+     "hidden": true
+    }
+   }
   },
   {
    "scene": "cell",
    "name": "The signal goes inward",
    "camera": {
     "focus": [
-     -0.4,
-     0.1,
+     -1.4,
+     -0.1,
      0
     ],
-    "azimuth": 0,
-    "elevation": 5,
-    "zoom": 0.8
+    "azimuth": -8,
+    "elevation": 6,
+    "zoom": 0.6
    },
    "transition": {
-    "type": "auto"
+    "type": "auto",
+    "duration": 2.2
    },
    "overlay": [
     {
@@ -3388,26 +6031,118 @@
      "type": "text",
      "style": "label",
      "x": 4,
-     "y": 84,
+     "y": 87,
      "w": 50,
      "h": 3,
      "text": "3 · AND SO, INSIDE THE CELL",
-     "glow": true
+     "glow": true,
+     "upper": false
     }
-   ]
+   ],
+   "tweaks": {
+    "c-tgfb": {
+     "hidden": false,
+     "position": [
+      -2.1751,
+      1.0143,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      64.9995
+     ]
+    },
+    "c-tgfb-f1": {
+     "hidden": false
+    },
+    "c-l-tgfb": {
+     "hidden": false
+    },
+    "c-l-tgfbR": {
+     "hidden": false
+    },
+    "c-tgfbR-bound": {
+     "hidden": false
+    },
+    "c-a-tgfb": {
+     "hidden": false
+    },
+    "c-cxcr4-x1": {
+     "hidden": false
+    },
+    "c-cxcr4-x2": {
+     "hidden": false
+    },
+    "c-cxcr4-x3": {
+     "hidden": false
+    },
+    "c-a-signal": {
+     "hidden": false
+    },
+    "c-l-cxcr4": {
+     "hidden": false
+    },
+    "c-cxcl12": {
+     "hidden": false,
+     "position": [
+      -2.0398,
+      -0.8241,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      112.0019
+     ]
+    },
+    "c-cxcl12-f1": {
+     "hidden": false
+    },
+    "c-l-cxcl12": {
+     "hidden": false
+    },
+    "c-cxcr4-bound": {
+     "hidden": false
+    },
+    "c-a-cxcl12": {
+     "hidden": false
+    },
+    "c-a-inward": {
+     "hidden": false
+    },
+    "c-tgfbR": {
+     "hidden": true
+    },
+    "c-cxcr4": {
+     "hidden": true
+    },
+    "c-mito1": {
+     "hidden": true
+    },
+    "c-mito1~label": {
+     "hidden": true
+    },
+    "c-mito2": {
+     "hidden": true
+    },
+    "c-mito2~label": {
+     "hidden": true
+    }
+   }
   },
   {
    "scene": "cell",
    "name": "C/EBP-β on the genes",
    "camera": {
     "focus": [
-     0.55,
-     0.5,
-     0
+     0.4,
+     0.4,
+     0.2
     ],
-    "azimuth": 15,
-    "elevation": 10,
-    "zoom": 0.42
+    "azimuth": 6,
+    "elevation": 6,
+    "zoom": 0.34
    },
    "transition": {
     "type": "auto"
@@ -3429,26 +6164,121 @@
      "type": "text",
      "style": "label",
      "x": 4,
-     "y": 84,
+     "y": 87,
      "w": 50,
      "h": 3,
      "text": "3 · AND SO, INSIDE THE CELL",
-     "glow": true
+     "glow": true,
+     "upper": false
     }
-   ]
+   ],
+   "tweaks": {
+    "c-tgfb": {
+     "hidden": false,
+     "position": [
+      -2.1751,
+      1.0143,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      64.9995
+     ]
+    },
+    "c-tgfb-f1": {
+     "hidden": false
+    },
+    "c-tgfbR-bound": {
+     "hidden": false
+    },
+    "c-a-tgfb": {
+     "hidden": false
+    },
+    "c-cxcr4-x1": {
+     "hidden": false
+    },
+    "c-cxcr4-x2": {
+     "hidden": false
+    },
+    "c-cxcr4-x3": {
+     "hidden": false
+    },
+    "c-a-signal": {
+     "hidden": false
+    },
+    "c-cxcl12": {
+     "hidden": false,
+     "position": [
+      -2.0398,
+      -0.8241,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      112.0019
+     ]
+    },
+    "c-cxcl12-f1": {
+     "hidden": false
+    },
+    "c-cxcr4-bound": {
+     "hidden": false
+    },
+    "c-a-cxcl12": {
+     "hidden": false
+    },
+    "c-a-inward": {
+     "hidden": false
+    },
+    "c-cebpb": {
+     "hidden": false
+    },
+    "c-inh-bar": {
+     "hidden": false
+    },
+    "c-inh-cap": {
+     "hidden": false
+    },
+    "c-l-cebpb": {
+     "hidden": false
+    },
+    "c-l-genes": {
+     "hidden": false
+    },
+    "c-tgfbR": {
+     "hidden": true
+    },
+    "c-cxcr4": {
+     "hidden": true
+    },
+    "c-mito1": {
+     "hidden": true
+    },
+    "c-mito1~label": {
+     "hidden": true
+    },
+    "c-mito2": {
+     "hidden": true
+    },
+    "c-mito2~label": {
+     "hidden": true
+    }
+   }
   },
   {
    "scene": "cell",
    "name": "The autophagosome dies",
    "camera": {
     "focus": [
-     0.75,
-     -1.1,
-     0.2
+     0.7,
+     -0.35,
+     0
     ],
-    "azimuth": 15,
-    "elevation": 10,
-    "zoom": 0.4
+    "azimuth": 10,
+    "elevation": 6,
+    "zoom": 0.5
    },
    "transition": {
     "type": "auto"
@@ -3470,24 +6300,128 @@
      "type": "text",
      "style": "label",
      "x": 4,
-     "y": 84,
+     "y": 87,
      "w": 50,
      "h": 3,
      "text": "3 · AND SO, INSIDE THE CELL",
-     "glow": true
+     "glow": true,
+     "upper": false
     }
-   ]
+   ],
+   "tweaks": {
+    "c-tgfb": {
+     "hidden": false,
+     "position": [
+      -2.1751,
+      1.0143,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      64.9995
+     ]
+    },
+    "c-tgfb-f1": {
+     "hidden": false
+    },
+    "c-tgfbR-bound": {
+     "hidden": false
+    },
+    "c-a-tgfb": {
+     "hidden": false
+    },
+    "c-cxcr4-x1": {
+     "hidden": false
+    },
+    "c-cxcr4-x2": {
+     "hidden": false
+    },
+    "c-cxcr4-x3": {
+     "hidden": false
+    },
+    "c-a-signal": {
+     "hidden": false
+    },
+    "c-cxcl12": {
+     "hidden": false,
+     "position": [
+      -2.0398,
+      -0.8241,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      112.0019
+     ]
+    },
+    "c-cxcl12-f1": {
+     "hidden": false
+    },
+    "c-cxcr4-bound": {
+     "hidden": false
+    },
+    "c-a-cxcl12": {
+     "hidden": false
+    },
+    "c-a-inward": {
+     "hidden": false
+    },
+    "c-cebpb": {
+     "hidden": false
+    },
+    "c-inh-bar": {
+     "hidden": false
+    },
+    "c-inh-cap": {
+     "hidden": false
+    },
+    "c-l-cebpb": {
+     "hidden": false
+    },
+    "c-l-genes": {
+     "hidden": false
+    },
+    "c-a-genes": {
+     "hidden": false
+    },
+    "c-apgx-a": {
+     "hidden": false
+    },
+    "c-apgx-b": {
+     "hidden": false
+    },
+    "c-tgfbR": {
+     "hidden": true
+    },
+    "c-cxcr4": {
+     "hidden": true
+    },
+    "c-mito1": {
+     "hidden": true
+    },
+    "c-mito1~label": {
+     "hidden": true
+    },
+    "c-mito2": {
+     "hidden": true
+    },
+    "c-mito2~label": {
+     "hidden": true
+    }
+   }
   },
   {
    "scene": "cell",
    "name": "Beat 1: TGF-β raises CXCR4",
    "camera": {
     "focus": [
-     0,
-     -0.2,
+     -1,
+     -0.1,
      0
     ],
-    "azimuth": -25,
+    "azimuth": -4,
     "elevation": 6,
     "zoom": 1.15
    },
@@ -3555,6 +6489,121 @@
      "align": "right"
     }
    ],
+   "tweaks": {
+    "c-tgfb": {
+     "hidden": false,
+     "position": [
+      -2.1751,
+      1.0143,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      64.9995
+     ]
+    },
+    "c-tgfb-f1": {
+     "hidden": false
+    },
+    "c-l-tgfb": {
+     "hidden": false
+    },
+    "c-l-tgfbR": {
+     "hidden": false
+    },
+    "c-tgfbR-bound": {
+     "hidden": false
+    },
+    "c-a-tgfb": {
+     "hidden": false
+    },
+    "c-cxcr4-x1": {
+     "hidden": false
+    },
+    "c-cxcr4-x2": {
+     "hidden": false
+    },
+    "c-cxcr4-x3": {
+     "hidden": false
+    },
+    "c-a-signal": {
+     "hidden": false
+    },
+    "c-l-cxcr4": {
+     "hidden": false
+    },
+    "c-cxcl12": {
+     "hidden": false,
+     "position": [
+      -2.0398,
+      -0.8241,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      112.0019
+     ]
+    },
+    "c-cxcl12-f1": {
+     "hidden": false
+    },
+    "c-l-cxcl12": {
+     "hidden": false
+    },
+    "c-cxcr4-bound": {
+     "hidden": false
+    },
+    "c-a-cxcl12": {
+     "hidden": false
+    },
+    "c-a-inward": {
+     "hidden": false
+    },
+    "c-cebpb": {
+     "hidden": false
+    },
+    "c-inh-bar": {
+     "hidden": false
+    },
+    "c-inh-cap": {
+     "hidden": false
+    },
+    "c-l-cebpb": {
+     "hidden": false
+    },
+    "c-l-genes": {
+     "hidden": false
+    },
+    "c-a-genes": {
+     "hidden": false
+    },
+    "c-apgx-a": {
+     "hidden": false
+    },
+    "c-apgx-b": {
+     "hidden": false
+    },
+    "c-tgfbR": {
+     "hidden": true
+    },
+    "c-cxcr4": {
+     "hidden": true
+    },
+    "c-mito1": {
+     "hidden": true
+    },
+    "c-mito1~label": {
+     "hidden": true
+    },
+    "c-mito2": {
+     "hidden": true
+    },
+    "c-mito2~label": {
+     "hidden": true
+    }
+   },
    "offset": [
     -0.22,
     0
@@ -3565,12 +6614,12 @@
    "name": "Beat 2: CXCL12 alone is enough",
    "camera": {
     "focus": [
-     0,
-     -0.2,
+     -1,
+     -0.1,
      0
     ],
-    "azimuth": -20,
-    "elevation": 4,
+    "azimuth": -2,
+    "elevation": 6,
     "zoom": 1.15
    },
    "transition": {
@@ -3637,6 +6686,127 @@
      "align": "right"
     }
    ],
+   "tweaks": {
+    "c-tgfb": {
+     "hidden": false,
+     "position": [
+      -2.1751,
+      1.0143,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      64.9995
+     ]
+    },
+    "c-tgfb-f1": {
+     "hidden": false
+    },
+    "c-l-tgfb": {
+     "hidden": false
+    },
+    "c-l-tgfbR": {
+     "hidden": false
+    },
+    "c-tgfbR-bound": {
+     "hidden": false
+    },
+    "c-a-tgfb": {
+     "hidden": false
+    },
+    "c-cxcr4-x1": {
+     "hidden": false
+    },
+    "c-cxcr4-x2": {
+     "hidden": false
+    },
+    "c-cxcr4-x3": {
+     "hidden": false
+    },
+    "c-a-signal": {
+     "hidden": false
+    },
+    "c-l-cxcr4": {
+     "hidden": false
+    },
+    "c-cxcl12": {
+     "hidden": false,
+     "position": [
+      -2.0398,
+      -0.8241,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      112.0019
+     ]
+    },
+    "c-cxcl12-f1": {
+     "hidden": false
+    },
+    "c-l-cxcl12": {
+     "hidden": false
+    },
+    "c-cxcr4-bound": {
+     "hidden": false
+    },
+    "c-a-cxcl12": {
+     "hidden": false
+    },
+    "c-a-inward": {
+     "hidden": false
+    },
+    "c-cebpb": {
+     "hidden": false
+    },
+    "c-inh-bar": {
+     "hidden": false
+    },
+    "c-inh-cap": {
+     "hidden": false
+    },
+    "c-l-cebpb": {
+     "hidden": false
+    },
+    "c-l-genes": {
+     "hidden": false
+    },
+    "c-a-genes": {
+     "hidden": false
+    },
+    "c-apgx-a": {
+     "hidden": false
+    },
+    "c-apgx-b": {
+     "hidden": false
+    },
+    "c-add-a": {
+     "hidden": false
+    },
+    "c-add-b": {
+     "hidden": false
+    },
+    "c-tgfbR": {
+     "hidden": true
+    },
+    "c-cxcr4": {
+     "hidden": true
+    },
+    "c-mito1": {
+     "hidden": true
+    },
+    "c-mito1~label": {
+     "hidden": true
+    },
+    "c-mito2": {
+     "hidden": true
+    },
+    "c-mito2~label": {
+     "hidden": true
+    }
+   },
    "offset": [
     -0.22,
     0
@@ -3647,11 +6817,11 @@
    "name": "Beat 3: blocking CXCR4 restores both",
    "camera": {
     "focus": [
-     0,
-     -0.2,
+     -1,
+     -0.1,
      0
     ],
-    "azimuth": -10,
+    "azimuth": 0,
     "elevation": 6,
     "zoom": 1.15
    },
@@ -3719,6 +6889,96 @@
      "align": "right"
     }
    ],
+   "tweaks": {
+    "c-tgfb": {
+     "hidden": false,
+     "position": [
+      -2.1751,
+      1.0143,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      64.9995
+     ]
+    },
+    "c-tgfb-f1": {
+     "hidden": false
+    },
+    "c-l-tgfb": {
+     "hidden": false
+    },
+    "c-l-tgfbR": {
+     "hidden": false
+    },
+    "c-tgfbR-bound": {
+     "hidden": false
+    },
+    "c-a-tgfb": {
+     "hidden": false
+    },
+    "c-cxcr4-x1": {
+     "hidden": false
+    },
+    "c-cxcr4-x2": {
+     "hidden": false
+    },
+    "c-cxcr4-x3": {
+     "hidden": false
+    },
+    "c-a-signal": {
+     "hidden": false
+    },
+    "c-l-cxcr4": {
+     "hidden": false
+    },
+    "c-cxcl12": {
+     "hidden": false
+    },
+    "c-cxcl12-f1": {
+     "hidden": false
+    },
+    "c-l-cxcl12": {
+     "hidden": false
+    },
+    "plerix": {
+     "hidden": false
+    },
+    "l-plerix": {
+     "hidden": false
+    },
+    "c-a-cxcl12": {
+     "hidden": false
+    },
+    "c-cut2-a": {
+     "hidden": false
+    },
+    "c-cut2-b": {
+     "hidden": false
+    },
+    "c-a-genes": {
+     "hidden": false
+    },
+    "c-l-genes": {
+     "hidden": false
+    },
+    "c-tgfbR": {
+     "hidden": true
+    },
+    "c-mito1": {
+     "hidden": true
+    },
+    "c-mito1~label": {
+     "hidden": true
+    },
+    "c-mito2": {
+     "hidden": true
+    },
+    "c-mito2~label": {
+     "hidden": true
+    }
+   },
    "offset": [
     -0.22,
     0
