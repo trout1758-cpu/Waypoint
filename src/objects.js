@@ -9,6 +9,7 @@
                       "drop" (from above), "rise" (from below), "slide-left", "slide-right", "spin".
                       Leaving plays the same style in reverse ("drop" flies back up, "fade" fades out).
    Optional:          hideInside: true — shrinks away while the camera is inside a scene nested in this one
+   Basic shapes:      glow: strength — the shape gives off its own colour (a dye, a lit marker); 1 is about its full colour
    ========================================================================== */
 const Objects = (() => {
   const T = THREE, DEG = Math.PI / 180;
@@ -49,7 +50,7 @@ const Objects = (() => {
 
   function shape(k, d) {
     const make = SHAPES[d.type];
-    const m = new T.Mesh(make(!!d.lowPoly), k.mat(d.color || '#C5CDD8', { flat: !!d.lowPoly || d.type === 'gem' || d.type === 'pyramid', opacity: d.opacity ?? 1, rough: d.rough ?? 0.8, metal: d.metal ?? 0 }));
+    const m = new T.Mesh(make(!!d.lowPoly), k.mat(d.color || '#C5CDD8', { flat: !!d.lowPoly || d.type === 'gem' || d.type === 'pyramid', opacity: d.opacity ?? 1, rough: d.rough ?? 0.8, metal: d.metal ?? 0, glow: d.glow || 0 }));
     return m;
   }
 
