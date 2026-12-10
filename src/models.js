@@ -223,6 +223,12 @@ const Models = (() => {
         const tinted = (mat) => { const c = mat.clone(); if (c.color) c.color.set(o.tint); return c; };
         obj.traverse((m) => { if (m.isMesh && m.material) m.material = Array.isArray(m.material) ? m.material.map(tinted) : tinted(m.material); });
       }
+      // `opacity` below 1 makes this instance see-through, the same way: copies of its materials blend at their own opacity
+      // times it and stop hiding what is behind them. Transmission (glass, from Blender) is dropped so plain blending shows it.
+      if (o.opacity != null && o.opacity < 1) {
+        const faint = (mat) => { const c = mat.clone(); c.opacity = (mat.opacity ?? 1) * o.opacity; c.transparent = true; c.depthWrite = false; if (c.transmission) c.transmission = 0; return c; };
+        obj.traverse((m) => { if (m.isMesh && m.material) m.material = Array.isArray(m.material) ? m.material.map(faint) : faint(m.material); });
+      }
       const size = model.box.getSize(new T.Vector3()), mid = model.box.getCenter(new T.Vector3());
       let s = o.scale ?? 1;
       if (o.height) s *= o.height / (size.y || 1);

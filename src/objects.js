@@ -347,7 +347,7 @@ const Objects = (() => {
       case 'molecule': return molecule(k, d);
       case 'model': {
         if (!d.src) return k.label(null, { text: 'choose a model file', size: 0.25, fill: '#FFE7DE', color: '#9A2F0A', at: [0, 0.3, 0] });
-        return k.model(null, d.src, { height: d.height || undefined, play: d.clip ?? 0, format: d.format, tint: d.tint || undefined });
+        return k.model(null, d.src, { height: d.height || undefined, play: d.clip ?? 0, format: d.format, tint: d.tint || undefined, opacity: d.opacity ?? undefined });
       }
       default: return SHAPES[d.type] ? shape(k, d) : k.label(null, { text: 'unknown: ' + d.type, size: 0.25 });
     }
