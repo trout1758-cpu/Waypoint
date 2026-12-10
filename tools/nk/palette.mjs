@@ -18,7 +18,16 @@ export const TEXT_STYLES = [
   { id: 'heading', name: 'Heading', font: 'display', size: 3.2, bold: true, spacing: -0.02, line: 1.1, color: '#F2F5F7' },
   { id: 'body', name: 'Body', font: 'body', size: 2.1, color: '#B9C6CF', line: 1.5 },
   { id: 'label', name: 'Label', font: 'mono', size: 1.45, upper: true, spacing: 0.14, color: COLORS.cxcl12 },
+  // Figure labels and citations, as the slides wrote them (no forced capitals).
+  { id: 'caption', name: 'Caption', font: 'mono', size: 1.3, spacing: 0.04, color: '#B9C6CF', line: 1.35 },
 ];
+
+// A line of small text: figure labels, citations. o: style (default caption), align, h.
+export function caption(id, text, x, y, w, o = {}) {
+  const it = { id, type: 'text', style: o.style ?? 'caption', x, y, w, h: o.h ?? 3, text, glow: true };
+  if (o.align) it.align = o.align;
+  return it;
+}
 
 // A slide title, top left. `n` makes the id, so the same role on the next stop glides rather than fades.
 export function title(n, text, o = {}) {
@@ -41,4 +50,15 @@ export function sceneLabel(id, text, position, o = {}) {
     fill: o.fill ?? 'rgba(11,15,20,0.78)', color: o.color ?? '#E8EEF2',
     position, rotation: [0, 0, 0], scale: [1, 1, 1],
   };
+}
+
+// Just the small label of a header, kept in the corner through a section ("EXPERIMENT 1"). Same id as header()'s
+// label, so it stays put when the big title leaves.
+export function kicker(n, label, o = {}) {
+  return { id: 'label-' + n, type: 'text', style: 'label', x: o.x ?? 4, y: o.y ?? 5, w: o.w ?? 62, h: 3.4, text: label, glow: true };
+}
+
+// A heading over a group of figure panels ("1 · Metformin").
+export function rowHead(id, text, x, y, w) {
+  return { id, type: 'text', style: 'heading', size: 2.3, x, y, w, h: 3.4, text, glow: true };
 }

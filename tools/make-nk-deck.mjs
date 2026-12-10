@@ -9,9 +9,21 @@ import model from './nk/scenes/model.mjs';
 import clinic from './nk/scenes/clinic.mjs';
 import dish from './nk/scenes/dish.mjs';
 import cell from './nk/scenes/cell.mjs';
+import title from './nk/sections/title.mjs';
+import clinicStops from './nk/sections/clinic.mjs';
+import question from './nk/sections/question.mjs';
+import exp1 from './nk/sections/exp1.mjs';
+import exp2 from './nk/sections/exp2.mjs';
+import exp3 from './nk/sections/exp3.mjs';
+import limits from './nk/sections/limits.mjs';
+import finale from './nk/sections/finale.mjs';
 
 const scenes = [tissue(), model(), clinic(), dish(), cell()];
-const stops = [];
+const stops = [title(), clinicStops(), question(), exp1(), exp2(), exp3(), limits(), finale()].flat();
+
+// Changing space (tissue, clinic, dish) is a teleport: the view fades out and back in, never a flight across.
+const root = (id) => { let s = scenes.find((x) => x.id === id); while (s && s.parent) s = scenes.find((x) => x.id === s.parent); return s && s.id; };
+stops.forEach((st, i) => { if (i > 0 && root(st.scene) !== root(stops[i - 1].scene)) st.transition = { type: 'fade' }; });
 
 const deck = {
   version: 2,
@@ -24,4 +36,4 @@ const deck = {
   stops,
 };
 writeFileSync(fileURLToPath(new URL('../decks/nk.json', import.meta.url)), JSON.stringify(deck, null, 1) + '\n');
-console.log('wrote decks/nk.json:', scenes.length, 'scenes,', stops.length, 'stops,', deck.assets.length, 'assets');
+console.log('wrote decks/nk.json:', scenes.length, 'scenes,', stops.length, 'stops,', deck.assets.length, 'assets,', Buffer.byteLength(JSON.stringify(deck)), 'bytes');

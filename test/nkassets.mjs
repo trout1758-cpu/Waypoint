@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { check } from './lib.mjs';
-import { model, picture, expand, isPlaceholder, assetList } from '../tools/nk/assets.mjs';
+import { model, picture, panel, expand, isPlaceholder, assetList } from '../tools/nk/assets.mjs';
 
 const manifest = JSON.parse(readFileSync(fileURLToPath(new URL('../tools/nk/manifest.json', import.meta.url)), 'utf8'));
 
@@ -25,6 +25,21 @@ check(tag.id === 'lyso~label' && tag.type === 'text' && tag.text === 'lysosome_n
 check(tag.position[1] > box.position[1] + 1, 'the label should float above the box');
 check(isPlaceholder('lyso'), 'lyso should be marked as a placeholder');
 
+// A tilted placeholder turns about its base like a model does: on its side (z 90°), a 2-tall box's centre is 1 to the left.
+const [tilt, tiltTag] = model('tilt', 'tilted_never_rendered', { position: [0, 0, 0], rotation: [0, 0, 90], height: 2, size: [1, 2, 1] });
+check(Math.abs(tilt.position[0] + 1) < 1e-3 && Math.abs(tilt.position[1]) < 1e-3, 'a placeholder turned 90° about z should centre at [-1, 0, 0], got ' + JSON.stringify(tilt.position));
+check(tiltTag.position[0] < -1.5, 'its label should sit past the turned top, got ' + JSON.stringify(tiltTag.position));
+
+// props reach the object, and hideInside reaches a placeholder's label too.
+const [withProps] = model('wp', 'CXCR4_bound_surface', { props: { hideInside: true } });
+check(withProps.hideInside === true, 'props should be copied onto a real model');
+const [phBox, phTag] = model('wp2', 'never_rendered_either', { props: { hideInside: true } });
+check(phBox.hideInside === true && phTag.hideInside === true, 'hideInside should reach a placeholder box and its label');
+
+// A figure panel shows the whole picture.
+const pn = panel('p1', 'fig_human_flux', 52, 20, 22, 40);
+check(pn.type === 'image' && pn.fit === 'contain' && pn.src === '/_blob/' + manifest.fig_human_flux.id && pn.w === 22, 'panel item: ' + JSON.stringify(pn));
+
 // Hiding a placeholder hides its label too.
 check(JSON.stringify(expand(['rx', 'lyso'])) === JSON.stringify(['rx', 'lyso', 'lyso~label']), 'expand gave ' + JSON.stringify(expand(['rx', 'lyso'])));
 
@@ -36,7 +51,7 @@ check(picture('fig_cxcr4_mfi') === '/_blob/' + manifest.fig_cxcr4_mfi.id, 'figur
 
 // assets[] lists exactly what was used: the model and the figure, not the placeholder; images carry kind.
 const list = assetList();
-check(list.length === 2, 'assetList should hold the 2 used assets, got ' + list.length);
+check(list.length === 3, 'assetList should hold the 3 used assets (one model, two figures), got ' + list.length);
 check(list.some((a) => a.id === manifest.CXCR4_bound_surface.id && !a.kind), 'the model should be listed without a kind');
 check(list.some((a) => a.id === manifest.fig_cxcr4_mfi.id && a.kind === 'image'), 'the figure should be listed as kind image');
 console.log('assets helper: model, placeholder, expand, picture and assetList behave');

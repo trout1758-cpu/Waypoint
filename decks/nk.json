@@ -46,9 +46,125 @@
    "upper": true,
    "spacing": 0.14,
    "color": "#ee1b65"
+  },
+  {
+   "id": "caption",
+   "name": "Caption",
+   "font": "mono",
+   "size": 1.3,
+   "spacing": 0.04,
+   "color": "#B9C6CF",
+   "line": 1.35
   }
  ],
- "assets": [],
+ "assets": [
+  {
+   "id": "ec22418d5734f5e020107fee763ae8b6",
+   "name": "tumor_v3_lite.glb",
+   "size": 2675592
+  },
+  {
+   "id": "2bb9a52b37b514d0afe20ef936893dc1",
+   "name": "nk_cell_stylized.glb",
+   "size": 492945
+  },
+  {
+   "id": "04389e44b1ab8e372bdb26ad48ff45b0",
+   "name": "TGFb_receptor_unbound_surface.glb",
+   "size": 5021076
+  },
+  {
+   "id": "afbbec3cf32f0d3921caf7a3b1683d47",
+   "name": "CXCR4_unbound_surface.glb",
+   "size": 1430374
+  },
+  {
+   "id": "ccc16d5223a31c4e06737423c00de845",
+   "name": "TGF-beta_dimer_surface.glb",
+   "size": 770825
+  },
+  {
+   "id": "8851d2043239157bf1f065f68743248a",
+   "name": "CXCL12_surface.glb",
+   "size": 312892
+  },
+  {
+   "id": "30a8c81809b76183442f8802ff16e2e8",
+   "name": "autophagosome_cutaway.glb",
+   "size": 199516
+  },
+  {
+   "id": "705db298b83de73d8301aa6d0c359475",
+   "name": "phagophore.glb",
+   "size": 181064
+  },
+  {
+   "id": "e47baa69de1bf1c2345497ce149f1554",
+   "name": "image10.png",
+   "size": 121630,
+   "kind": "image"
+  },
+  {
+   "id": "9544400a1f442583258c1455de71384f",
+   "name": "image2.png",
+   "size": 102792,
+   "kind": "image"
+  },
+  {
+   "id": "f86605d37b0c80e8ef120b06328742b0",
+   "name": "image6.png",
+   "size": 152992,
+   "kind": "image"
+  },
+  {
+   "id": "44c1e3592edf4ba3aa7d883e24a0aef7",
+   "name": "image1.png",
+   "size": 174638,
+   "kind": "image"
+  },
+  {
+   "id": "caee3e2ace2ce0a5ca4eec14d8e23ff8",
+   "name": "image13.png",
+   "size": 87098,
+   "kind": "image"
+  },
+  {
+   "id": "0c2aa22e8b5fe1819b47d3405c433a06",
+   "name": "image3.png",
+   "size": 187060,
+   "kind": "image"
+  },
+  {
+   "id": "1c5ea552b6f5cbf74530c006714e69bc",
+   "name": "image9.png",
+   "size": 177011,
+   "kind": "image"
+  },
+  {
+   "id": "bc5859ab68ec0f5656ade40e17247b18",
+   "name": "image7.png",
+   "size": 101431,
+   "kind": "image"
+  },
+  {
+   "id": "04d79658418b83ecb2e93d439e37887b",
+   "name": "image11.png",
+   "size": 63745,
+   "kind": "image"
+  },
+  {
+   "id": "2102b20783251ba8914168305529c99e",
+   "name": "image4.png",
+   "size": 107093,
+   "kind": "image"
+  },
+  {
+   "id": "a662916cad9ade65a2283f92a9c7eec1",
+   "name": "image5.png",
+   "size": 88600,
+   "kind": "image"
+  }
+ ],
  "scenes": [
   {
    "id": "tissue",
@@ -59,7 +175,102 @@
     "z": 0,
     "yaw": 0
    },
-   "objects": []
+   "objects": [
+    {
+     "id": "tumour",
+     "type": "model",
+     "name": "Prostate tumour",
+     "src": "/_blob/ec22418d5734f5e020107fee763ae8b6",
+     "height": 2.4,
+     "position": [
+      -0.8,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "hideInside": true,
+     "tint": "#9B7FB5"
+    },
+    {
+     "id": "nk-edge",
+     "type": "model",
+     "name": "NK cell at the edge",
+     "src": "/_blob/2bb9a52b37b514d0afe20ef936893dc1",
+     "height": 0.55,
+     "position": [
+      0.62,
+      0.95,
+      0.35
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "hideInside": true,
+     "tint": "#6FB5B0"
+    },
+    {
+     "id": "nk-2",
+     "type": "model",
+     "name": "NK cell",
+     "src": "/_blob/2bb9a52b37b514d0afe20ef936893dc1",
+     "height": 0.45,
+     "position": [
+      -0.1,
+      0.05,
+      1.35
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "tint": "#6FB5B0"
+    },
+    {
+     "id": "nk-3",
+     "type": "model",
+     "name": "NK cell",
+     "src": "/_blob/2bb9a52b37b514d0afe20ef936893dc1",
+     "height": 0.4,
+     "position": [
+      -2.3,
+      1.6,
+      0.6
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "tint": "#6FB5B0"
+    }
+   ]
   },
   {
    "id": "model",
@@ -68,18 +279,576 @@
    "radius": 3,
    "place": {
     "position": [
-     0,
-     1,
-     0
+     0.46,
+     1.225,
+     0.35
     ],
     "rotation": [
      0,
      0,
      0
     ],
-    "scale": 0.2
+    "scale": 0.145
    },
-   "objects": []
+   "objects": [
+    {
+     "id": "m-wall",
+     "type": "model",
+     "name": "Tumour wall",
+     "src": "/_blob/ec22418d5734f5e020107fee763ae8b6",
+     "height": 3.2,
+     "position": [
+      -3,
+      -1.6,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "tint": "#9B7FB5"
+    },
+    {
+     "id": "m-l-tumour",
+     "type": "text",
+     "name": "Tumor",
+     "text": "Tumor",
+     "size": 0.24,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#E8EEF2",
+     "position": [
+      -3,
+      1.85,
+      0.4
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "m-body",
+     "type": "sphere",
+     "name": "NK cell membrane",
+     "color": "#6FB5B0",
+     "opacity": 0.16,
+     "position": [
+      1.1,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      3.8,
+      3.8,
+      3.8
+     ]
+    },
+    {
+     "id": "m-tgfbR",
+     "type": "model",
+     "name": "TGF-β receptor",
+     "src": "/_blob/04389e44b1ab8e372bdb26ad48ff45b0",
+     "height": 0.95,
+     "position": [
+      -0.17,
+      0.89,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      55
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "tint": "#E0913C"
+    },
+    {
+     "id": "m-cxcr4",
+     "type": "model",
+     "name": "CXCR4",
+     "src": "/_blob/afbbec3cf32f0d3921caf7a3b1683d47",
+     "height": 0.8,
+     "position": [
+      -0.17,
+      -0.89,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      125
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "tint": "#ee1b65"
+    },
+    {
+     "id": "m-tgfb",
+     "type": "model",
+     "name": "TGF-β",
+     "src": "/_blob/ccc16d5223a31c4e06737423c00de845",
+     "height": 0.32,
+     "position": [
+      -1.35,
+      1.29,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "tint": "#E0913C"
+    },
+    {
+     "id": "m-cxcl12",
+     "type": "model",
+     "name": "CXCL12",
+     "src": "/_blob/8851d2043239157bf1f065f68743248a",
+     "height": 0.32,
+     "position": [
+      -1.35,
+      -1.46,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "tint": "#ee1b65"
+    },
+    {
+     "id": "m-nucleus",
+     "type": "box",
+     "name": "nucleus_cutaway (placeholder)",
+     "color": "#55606B",
+     "opacity": 0.5,
+     "position": [
+      1.65,
+      0.5,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1.9,
+      1.5,
+      1.5
+     ]
+    },
+    {
+     "id": "m-nucleus~label",
+     "type": "text",
+     "name": "nucleus_cutaway (missing)",
+     "text": "nucleus_cutaway.glb",
+     "size": 0.2,
+     "fill": "rgba(85,96,107,0.9)",
+     "color": "#FFFFFF",
+     "position": [
+      1.65,
+      1.45,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "m-cebpb",
+     "type": "box",
+     "name": "cebpb_on_dna (placeholder)",
+     "color": "#55606B",
+     "opacity": 0.5,
+     "position": [
+      1.55,
+      0.45,
+      0.35
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.8,
+      0.45,
+      0.4
+     ]
+    },
+    {
+     "id": "m-cebpb~label",
+     "type": "text",
+     "name": "cebpb_on_dna (missing)",
+     "text": "cebpb_on_dna.glb",
+     "size": 0.14,
+     "fill": "rgba(85,96,107,0.9)",
+     "color": "#FFFFFF",
+     "position": [
+      1.55,
+      0.815,
+      0.35
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "m-apg",
+     "type": "model",
+     "name": "autophagosome",
+     "src": "/_blob/30a8c81809b76183442f8802ff16e2e8",
+     "height": 0.7,
+     "position": [
+      1.85,
+      -1.45,
+      0.2
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "tint": "#BFD4DC"
+    },
+    {
+     "id": "m-phago",
+     "type": "model",
+     "name": "phagophore",
+     "src": "/_blob/705db298b83de73d8301aa6d0c359475",
+     "height": 0.5,
+     "position": [
+      0.9,
+      -1.25,
+      0.45
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "tint": "#BFD4DC"
+    },
+    {
+     "id": "m-lyso",
+     "type": "box",
+     "name": "lysosome (placeholder)",
+     "color": "#55606B",
+     "opacity": 0.5,
+     "position": [
+      2.4,
+      -0.75,
+      0.3
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.4,
+      0.4,
+      0.4
+     ]
+    },
+    {
+     "id": "m-lyso~label",
+     "type": "text",
+     "name": "lysosome (missing)",
+     "text": "lysosome.glb",
+     "size": 0.14,
+     "fill": "rgba(85,96,107,0.9)",
+     "color": "#FFFFFF",
+     "position": [
+      2.4,
+      -0.41,
+      0.3
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "m-mito1",
+     "type": "box",
+     "name": "mitochondrion_healthy (placeholder)",
+     "color": "#55606B",
+     "opacity": 0.5,
+     "position": [
+      0.55,
+      -0.2,
+      0.7
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.75,
+      0.3,
+      0.35
+     ]
+    },
+    {
+     "id": "m-mito1~label",
+     "type": "text",
+     "name": "mitochondrion_healthy (missing)",
+     "text": "mitochondrion_healthy.glb",
+     "size": 0.14,
+     "fill": "rgba(85,96,107,0.9)",
+     "color": "#FFFFFF",
+     "position": [
+      0.55,
+      0.09,
+      0.7
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "m-mito2",
+     "type": "box",
+     "name": "mitochondrion_healthy (placeholder)",
+     "color": "#55606B",
+     "opacity": 0.5,
+     "position": [
+      2.45,
+      0.25,
+      -0.7
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.75,
+      0.3,
+      0.35
+     ]
+    },
+    {
+     "id": "m-mito2~label",
+     "type": "text",
+     "name": "mitochondrion_healthy (missing)",
+     "text": "mitochondrion_healthy.glb",
+     "size": 0.14,
+     "fill": "rgba(85,96,107,0.9)",
+     "color": "#FFFFFF",
+     "position": [
+      2.45,
+      0.54,
+      -0.7
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "m-l-tgfb",
+     "type": "text",
+     "name": "TGF-β",
+     "text": "TGF-β",
+     "size": 0.24,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#E8EEF2",
+     "position": [
+      -1.35,
+      1.8,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "m-l-tgfbR",
+     "type": "text",
+     "name": "TGF-β R",
+     "text": "TGF-β R",
+     "size": 0.24,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#E8EEF2",
+     "position": [
+      -0.52,
+      1.64,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "m-l-cxcl12",
+     "type": "text",
+     "name": "CXCL12",
+     "text": "CXCL12",
+     "size": 0.24,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#E8EEF2",
+     "position": [
+      -1.35,
+      -1.65,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "m-l-cxcr4",
+     "type": "text",
+     "name": "CXCR4",
+     "text": "CXCR4",
+     "size": 0.24,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#E8EEF2",
+     "position": [
+      -0.52,
+      -1.64,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "m-l-apg",
+     "type": "text",
+     "name": "autophagosome",
+     "text": "autophagosome",
+     "size": 0.24,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#E8EEF2",
+     "position": [
+      1.85,
+      -1.65,
+      0.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
   },
   {
    "id": "clinic",
@@ -90,7 +859,238 @@
     "z": 0,
     "yaw": 0
    },
-   "objects": []
+   "objects": [
+    {
+     "id": "patient",
+     "type": "box",
+     "name": "patient_figure (placeholder)",
+     "color": "#55606B",
+     "opacity": 0.5,
+     "position": [
+      0,
+      0.6,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.6,
+      1.2,
+      0.4
+     ]
+    },
+    {
+     "id": "patient~label",
+     "type": "text",
+     "name": "patient_figure (missing)",
+     "text": "patient_figure.glb",
+     "size": 0.2,
+     "fill": "rgba(85,96,107,0.9)",
+     "color": "#FFFFFF",
+     "position": [
+      0,
+      1.4,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "blood",
+     "type": "box",
+     "name": "blood_bag (placeholder)",
+     "color": "#55606B",
+     "opacity": 0.5,
+     "position": [
+      -1.9,
+      0.35,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.5,
+      0.7,
+      0.2
+     ]
+    },
+    {
+     "id": "blood~label",
+     "type": "text",
+     "name": "blood_bag (missing)",
+     "text": "blood_bag.glb",
+     "size": 0.2,
+     "fill": "rgba(85,96,107,0.9)",
+     "color": "#FFFFFF",
+     "position": [
+      -1.9,
+      0.9,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "tubes",
+     "type": "box",
+     "name": "centrifuge_tubes (placeholder)",
+     "color": "#55606B",
+     "opacity": 0.5,
+     "position": [
+      0,
+      0.3,
+      -1.9
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.5,
+      0.6,
+      0.3
+     ]
+    },
+    {
+     "id": "tubes~label",
+     "type": "text",
+     "name": "centrifuge_tubes (missing)",
+     "text": "centrifuge_tubes.glb",
+     "size": 0.2,
+     "fill": "rgba(85,96,107,0.9)",
+     "color": "#FFFFFF",
+     "position": [
+      0,
+      0.8,
+      -1.9
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "flask",
+     "type": "box",
+     "name": "culture_flask (placeholder)",
+     "color": "#55606B",
+     "opacity": 0.5,
+     "position": [
+      1.9,
+      0.25,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.6,
+      0.5,
+      0.35
+     ]
+    },
+    {
+     "id": "flask~label",
+     "type": "text",
+     "name": "culture_flask (missing)",
+     "text": "culture_flask.glb",
+     "size": 0.2,
+     "fill": "rgba(85,96,107,0.9)",
+     "color": "#FFFFFF",
+     "position": [
+      1.9,
+      0.7,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "iv",
+     "type": "box",
+     "name": "iv_bag (placeholder)",
+     "color": "#55606B",
+     "opacity": 0.5,
+     "position": [
+      0,
+      0.45,
+      1.9
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.4,
+      0.9,
+      0.2
+     ]
+    },
+    {
+     "id": "iv~label",
+     "type": "text",
+     "name": "iv_bag (missing)",
+     "text": "iv_bag.glb",
+     "size": 0.2,
+     "fill": "rgba(85,96,107,0.9)",
+     "color": "#FFFFFF",
+     "position": [
+      0,
+      1.1,
+      1.9
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
   },
   {
    "id": "dish",
@@ -101,7 +1101,200 @@
     "z": 0,
     "yaw": 0
    },
-   "objects": []
+   "objects": [
+    {
+     "id": "well-l",
+     "type": "box",
+     "name": "culture_well (placeholder)",
+     "color": "#55606B",
+     "opacity": 0.5,
+     "position": [
+      -1.35,
+      0.4,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      2.2,
+      0.8,
+      2.2
+     ],
+     "hideInside": true
+    },
+    {
+     "id": "well-l~label",
+     "type": "text",
+     "name": "culture_well (missing)",
+     "text": "culture_well.glb",
+     "size": 0.2,
+     "fill": "rgba(85,96,107,0.9)",
+     "color": "#FFFFFF",
+     "position": [
+      -1.35,
+      1,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "hideInside": true
+    },
+    {
+     "id": "well-r",
+     "type": "box",
+     "name": "culture_well (placeholder)",
+     "color": "#55606B",
+     "opacity": 0.5,
+     "position": [
+      1.35,
+      0.4,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      2.2,
+      0.8,
+      2.2
+     ],
+     "hideInside": true
+    },
+    {
+     "id": "well-r~label",
+     "type": "text",
+     "name": "culture_well (missing)",
+     "text": "culture_well.glb",
+     "size": 0.2,
+     "fill": "rgba(85,96,107,0.9)",
+     "color": "#FFFFFF",
+     "position": [
+      1.35,
+      1,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "hideInside": true
+    },
+    {
+     "id": "nk-l",
+     "type": "model",
+     "name": "NK cell (left well)",
+     "src": "/_blob/2bb9a52b37b514d0afe20ef936893dc1",
+     "height": 0.45,
+     "position": [
+      -1.35,
+      0.35,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "hideInside": true,
+     "tint": "#6FB5B0"
+    },
+    {
+     "id": "nk-r",
+     "type": "model",
+     "name": "NK cell (right well)",
+     "src": "/_blob/2bb9a52b37b514d0afe20ef936893dc1",
+     "height": 0.45,
+     "position": [
+      1.35,
+      0.35,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "hideInside": true,
+     "tint": "#6FB5B0"
+    },
+    {
+     "id": "pc3",
+     "type": "box",
+     "name": "pc3_cancer_cell (placeholder)",
+     "color": "#55606B",
+     "opacity": 0.5,
+     "position": [
+      1.95,
+      0.55,
+      0.55
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "hideInside": true
+    },
+    {
+     "id": "pc3~label",
+     "type": "text",
+     "name": "pc3_cancer_cell (missing)",
+     "text": "pc3_cancer_cell.glb",
+     "size": 0.16,
+     "fill": "rgba(85,96,107,0.9)",
+     "color": "#FFFFFF",
+     "position": [
+      1.95,
+      0.96,
+      0.55
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "hideInside": true
+    }
+   ]
   },
   {
    "id": "cell",
@@ -110,8 +1303,8 @@
    "radius": 3,
    "place": {
     "position": [
-     0,
-     0.5,
+     1.35,
+     0.575,
      0
     ],
     "rotation": [
@@ -119,10 +1312,2678 @@
      0,
      0
     ],
-    "scale": 0.15
+    "scale": 0.12
    },
-   "objects": []
+   "objects": [
+    {
+     "id": "c-body",
+     "type": "sphere",
+     "name": "NK cell membrane",
+     "color": "#6FB5B0",
+     "opacity": 0.16,
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      3.8,
+      3.8,
+      3.8
+     ]
+    },
+    {
+     "id": "c-tgfbR",
+     "type": "model",
+     "name": "TGF-β receptor",
+     "src": "/_blob/04389e44b1ab8e372bdb26ad48ff45b0",
+     "height": 0.95,
+     "position": [
+      -1.27,
+      0.89,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      55
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "tint": "#E0913C"
+    },
+    {
+     "id": "c-cxcr4",
+     "type": "model",
+     "name": "CXCR4",
+     "src": "/_blob/afbbec3cf32f0d3921caf7a3b1683d47",
+     "height": 0.8,
+     "position": [
+      -1.27,
+      -0.89,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      125
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "tint": "#ee1b65"
+    },
+    {
+     "id": "c-tgfb",
+     "type": "model",
+     "name": "TGF-β",
+     "src": "/_blob/ccc16d5223a31c4e06737423c00de845",
+     "height": 0.32,
+     "position": [
+      -2.45,
+      1.29,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "tint": "#E0913C"
+    },
+    {
+     "id": "c-cxcl12",
+     "type": "model",
+     "name": "CXCL12",
+     "src": "/_blob/8851d2043239157bf1f065f68743248a",
+     "height": 0.32,
+     "position": [
+      -2.45,
+      -1.46,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "tint": "#ee1b65"
+    },
+    {
+     "id": "c-nucleus",
+     "type": "box",
+     "name": "nucleus_cutaway (placeholder)",
+     "color": "#55606B",
+     "opacity": 0.5,
+     "position": [
+      0.55,
+      0.5,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1.9,
+      1.5,
+      1.5
+     ]
+    },
+    {
+     "id": "c-nucleus~label",
+     "type": "text",
+     "name": "nucleus_cutaway (missing)",
+     "text": "nucleus_cutaway.glb",
+     "size": 0.2,
+     "fill": "rgba(85,96,107,0.9)",
+     "color": "#FFFFFF",
+     "position": [
+      0.55,
+      1.45,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "c-cebpb",
+     "type": "box",
+     "name": "cebpb_on_dna (placeholder)",
+     "color": "#55606B",
+     "opacity": 0.5,
+     "position": [
+      0.45,
+      0.45,
+      0.35
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.8,
+      0.45,
+      0.4
+     ]
+    },
+    {
+     "id": "c-cebpb~label",
+     "type": "text",
+     "name": "cebpb_on_dna (missing)",
+     "text": "cebpb_on_dna.glb",
+     "size": 0.14,
+     "fill": "rgba(85,96,107,0.9)",
+     "color": "#FFFFFF",
+     "position": [
+      0.45,
+      0.815,
+      0.35
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "c-apg",
+     "type": "model",
+     "name": "autophagosome",
+     "src": "/_blob/30a8c81809b76183442f8802ff16e2e8",
+     "height": 0.7,
+     "position": [
+      0.75,
+      -1.45,
+      0.2
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "tint": "#BFD4DC"
+    },
+    {
+     "id": "c-phago",
+     "type": "model",
+     "name": "phagophore",
+     "src": "/_blob/705db298b83de73d8301aa6d0c359475",
+     "height": 0.5,
+     "position": [
+      -0.2,
+      -1.25,
+      0.45
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "tint": "#BFD4DC"
+    },
+    {
+     "id": "c-lyso",
+     "type": "box",
+     "name": "lysosome (placeholder)",
+     "color": "#55606B",
+     "opacity": 0.5,
+     "position": [
+      1.3,
+      -0.75,
+      0.3
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.4,
+      0.4,
+      0.4
+     ]
+    },
+    {
+     "id": "c-lyso~label",
+     "type": "text",
+     "name": "lysosome (missing)",
+     "text": "lysosome.glb",
+     "size": 0.14,
+     "fill": "rgba(85,96,107,0.9)",
+     "color": "#FFFFFF",
+     "position": [
+      1.3,
+      -0.41,
+      0.3
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "c-mito1",
+     "type": "box",
+     "name": "mitochondrion_healthy (placeholder)",
+     "color": "#55606B",
+     "opacity": 0.5,
+     "position": [
+      -0.55,
+      -0.2,
+      0.7
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.75,
+      0.3,
+      0.35
+     ]
+    },
+    {
+     "id": "c-mito1~label",
+     "type": "text",
+     "name": "mitochondrion_healthy (missing)",
+     "text": "mitochondrion_healthy.glb",
+     "size": 0.14,
+     "fill": "rgba(85,96,107,0.9)",
+     "color": "#FFFFFF",
+     "position": [
+      -0.55,
+      0.09,
+      0.7
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "c-mito2",
+     "type": "box",
+     "name": "mitochondrion_healthy (placeholder)",
+     "color": "#55606B",
+     "opacity": 0.5,
+     "position": [
+      1.35,
+      0.25,
+      -0.7
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.75,
+      0.3,
+      0.35
+     ]
+    },
+    {
+     "id": "c-mito2~label",
+     "type": "text",
+     "name": "mitochondrion_healthy (missing)",
+     "text": "mitochondrion_healthy.glb",
+     "size": 0.14,
+     "fill": "rgba(85,96,107,0.9)",
+     "color": "#FFFFFF",
+     "position": [
+      1.35,
+      0.54,
+      -0.7
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "c-l-tgfb",
+     "type": "text",
+     "name": "TGF-β",
+     "text": "TGF-β",
+     "size": 0.24,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#E8EEF2",
+     "position": [
+      -2.45,
+      1.8,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "c-l-tgfbR",
+     "type": "text",
+     "name": "TGF-β R",
+     "text": "TGF-β R",
+     "size": 0.24,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#E8EEF2",
+     "position": [
+      -1.62,
+      1.64,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "c-l-cxcl12",
+     "type": "text",
+     "name": "CXCL12",
+     "text": "CXCL12",
+     "size": 0.24,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#E8EEF2",
+     "position": [
+      -2.45,
+      -1.65,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "c-l-cxcr4",
+     "type": "text",
+     "name": "CXCR4",
+     "text": "CXCR4",
+     "size": 0.24,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#E8EEF2",
+     "position": [
+      -1.62,
+      -1.64,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "c-l-apg",
+     "type": "text",
+     "name": "autophagosome",
+     "text": "autophagosome",
+     "size": 0.24,
+     "fill": "rgba(11,15,20,0.78)",
+     "color": "#E8EEF2",
+     "position": [
+      0.75,
+      -1.65,
+      0.5
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "ly",
+     "type": "box",
+     "name": "ly2109761 (placeholder)",
+     "color": "#55606B",
+     "opacity": 0.5,
+     "position": [
+      -2.25,
+      0.73,
+      0.35
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.3,
+      0.22,
+      0.2
+     ]
+    },
+    {
+     "id": "ly~label",
+     "type": "text",
+     "name": "ly2109761 (missing)",
+     "text": "ly2109761.glb",
+     "size": 0.14,
+     "fill": "rgba(85,96,107,0.9)",
+     "color": "#FFFFFF",
+     "position": [
+      -2.25,
+      0.98,
+      0.35
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "plerix",
+     "type": "box",
+     "name": "plerixafor (placeholder)",
+     "color": "#55606B",
+     "opacity": 0.5,
+     "position": [
+      -2.25,
+      -0.64,
+      0.35
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.3,
+      0.22,
+      0.2
+     ]
+    },
+    {
+     "id": "plerix~label",
+     "type": "text",
+     "name": "plerixafor (missing)",
+     "text": "plerixafor.glb",
+     "size": 0.14,
+     "fill": "rgba(85,96,107,0.9)",
+     "color": "#FFFFFF",
+     "position": [
+      -2.25,
+      -0.39,
+      0.35
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "metformin",
+     "type": "box",
+     "name": "metformin (placeholder)",
+     "color": "#55606B",
+     "opacity": 0.5,
+     "position": [
+      -0.95,
+      0.44,
+      0.9
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.25,
+      0.18,
+      0.18
+     ]
+    },
+    {
+     "id": "metformin~label",
+     "type": "text",
+     "name": "metformin (missing)",
+     "text": "metformin.glb",
+     "size": 0.14,
+     "fill": "rgba(85,96,107,0.9)",
+     "color": "#FFFFFF",
+     "position": [
+      -0.95,
+      0.67,
+      0.9
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "ampk",
+     "type": "box",
+     "name": "ampk (placeholder)",
+     "color": "#55606B",
+     "opacity": 0.5,
+     "position": [
+      -0.65,
+      -0.275,
+      0.9
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.4,
+      0.35,
+      0.3
+     ]
+    },
+    {
+     "id": "ampk~label",
+     "type": "text",
+     "name": "ampk (missing)",
+     "text": "ampk.glb",
+     "size": 0.14,
+     "fill": "rgba(85,96,107,0.9)",
+     "color": "#FFFFFF",
+     "position": [
+      -0.65,
+      0.04,
+      0.9
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "beclin1",
+     "type": "box",
+     "name": "beclin1 (placeholder)",
+     "color": "#55606B",
+     "opacity": 0.5,
+     "position": [
+      0.05,
+      -0.81,
+      0.85
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.3,
+      0.28,
+      0.2
+     ]
+    },
+    {
+     "id": "beclin1~label",
+     "type": "text",
+     "name": "beclin1 (missing)",
+     "text": "beclin1.glb",
+     "size": 0.14,
+     "fill": "rgba(85,96,107,0.9)",
+     "color": "#FFFFFF",
+     "position": [
+      0.05,
+      -0.53,
+      0.85
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
   }
  ],
- "stops": []
+ "stops": [
+  {
+   "scene": "tissue",
+   "name": "Title",
+   "camera": {
+    "focus": [
+     -0.5,
+     1.2,
+     0.2
+    ],
+    "azimuth": 25,
+    "elevation": 10,
+    "zoom": 0.62
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "title-main",
+     "type": "text",
+     "style": "title",
+     "size": 6.2,
+     "x": 5,
+     "y": 56,
+     "w": 62,
+     "h": 15,
+     "text": "How Tumors Disable\nNatural Killer Cells",
+     "glow": true
+    },
+    {
+     "id": "cite",
+     "type": "text",
+     "style": "caption",
+     "x": 5,
+     "y": 73,
+     "w": 60,
+     "h": 5.5,
+     "text": "Portale et al. 2024 · C/EBPβ-dependent autophagy inhibition hinders NK cell function in cancer · Nature Communications",
+     "glow": true
+    },
+    {
+     "id": "authors",
+     "type": "text",
+     "style": "body",
+     "x": 5,
+     "y": 80,
+     "w": 60,
+     "h": 3,
+     "text": "Hunter Bowers · Nathan Harris · Jaden Fullmer",
+     "glow": true
+    },
+    {
+     "id": "course",
+     "type": "text",
+     "style": "caption",
+     "x": 5,
+     "y": 84.5,
+     "w": 60,
+     "h": 3,
+     "text": "BIO 376 · Cell & Molecular Biology · doi.org/10.1038/s41467-024-54355-2",
+     "glow": true
+    }
+   ],
+   "motion": {
+    "type": "orbit",
+    "speed": 2
+   },
+   "offset": [
+    0.12,
+    0.06
+   ]
+  },
+  {
+   "scene": "clinic",
+   "name": "Therapy cycle",
+   "camera": {
+    "focus": [
+     0,
+     0.45,
+     0
+    ],
+    "azimuth": 0,
+    "elevation": 38,
+    "zoom": 0.72
+   },
+   "transition": {
+    "type": "fade"
+   },
+   "overlay": [
+    {
+     "id": "title-clinic",
+     "type": "text",
+     "style": "title",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 9,
+     "text": "Natural Killer Cell Therapies",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "clinic",
+   "name": "Therapy cycle, closer",
+   "camera": {
+    "focus": [
+     0,
+     0.45,
+     0
+    ],
+    "azimuth": 12,
+    "elevation": 32,
+    "zoom": 0.58
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "title-clinic",
+     "type": "text",
+     "style": "title",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 9,
+     "text": "Natural Killer Cell Therapies",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "tissue",
+   "name": "The Big Question",
+   "camera": {
+    "focus": [
+     0.62,
+     1.225,
+     0.35
+    ],
+    "azimuth": 70,
+    "elevation": 6,
+    "zoom": 0.3
+   },
+   "transition": {
+    "type": "fade"
+   },
+   "overlay": [
+    {
+     "id": "label-q",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 56,
+     "h": 3.4,
+     "text": "The Big Question",
+     "glow": true
+    },
+    {
+     "id": "title-q",
+     "type": "text",
+     "style": "title",
+     "x": 4,
+     "y": 8.4,
+     "w": 56,
+     "h": 14,
+     "text": "What is the mechanism for observed suppression of NK cell therapies in solid tumors?",
+     "glow": true
+    }
+   ],
+   "offset": [
+    0.22,
+    -0.03
+   ]
+  },
+  {
+   "scene": "dish",
+   "name": "Experiment 1",
+   "camera": {
+    "focus": [
+     0,
+     0.4,
+     0
+    ],
+    "azimuth": 0,
+    "elevation": 26,
+    "zoom": 0.75
+   },
+   "transition": {
+    "type": "fade"
+   },
+   "overlay": [
+    {
+     "id": "label-e1",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "EXPERIMENT 1",
+     "glow": true
+    },
+    {
+     "id": "title-e1",
+     "type": "text",
+     "style": "title",
+     "x": 4,
+     "y": 8.4,
+     "w": 62,
+     "h": 9,
+     "text": "Is basal autophagy actually lower inside tumor NK cells?",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "dish",
+   "name": "Two wells",
+   "camera": {
+    "focus": [
+     0,
+     0.4,
+     0
+    ],
+    "azimuth": 18,
+    "elevation": 34,
+    "zoom": 0.8
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "label-e1",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "EXPERIMENT 1",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "cell",
+   "name": "CYTO-ID lights the vesicles",
+   "camera": {
+    "focus": [
+     0.2,
+     -0.6,
+     0.2
+    ],
+    "azimuth": 8,
+    "elevation": 8,
+    "zoom": 0.75
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "label-e1",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "EXPERIMENT 1",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "cell",
+   "name": "Exit blocked: vesicles pile up",
+   "camera": {
+    "focus": [
+     0.95,
+     -0.95,
+     0.25
+    ],
+    "azimuth": 15,
+    "elevation": 10,
+    "zoom": 0.45
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "label-e1",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "EXPERIMENT 1",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "cell",
+   "name": "Two cells compared",
+   "camera": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "azimuth": -15,
+    "elevation": 8,
+    "zoom": 1
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "label-e1",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "EXPERIMENT 1",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "cell",
+   "name": "Human flux",
+   "camera": {
+    "focus": [
+     0,
+     -0.3,
+     0
+    ],
+    "azimuth": 0,
+    "elevation": 6,
+    "zoom": 1.05
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "title-e1d",
+     "type": "text",
+     "style": "title",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 9,
+     "text": "Autophagic Flux Determined by LC3-II Stain",
+     "glow": true
+    },
+    {
+     "id": "e1-h-l",
+     "type": "text",
+     "style": "label",
+     "x": 52,
+     "y": 19,
+     "w": 22,
+     "h": 3,
+     "text": "HUMAN · PATIENTS",
+     "glow": true
+    },
+    {
+     "id": "e1-h",
+     "type": "image",
+     "src": "/_blob/e47baa69de1bf1c2345497ce149f1554",
+     "x": 52,
+     "y": 23,
+     "w": 22,
+     "h": 44,
+     "fit": "contain",
+     "radius": 0.6,
+     "shadow": true
+    },
+    {
+     "id": "e1-cite",
+     "type": "text",
+     "style": "caption",
+     "x": 30,
+     "y": 94,
+     "w": 66,
+     "h": 3,
+     "text": "Experiment 1 · Fig. 3F, 3C · Portale et al. 2024",
+     "glow": true,
+     "align": "right"
+    }
+   ],
+   "offset": [
+    -0.22,
+    0
+   ]
+  },
+  {
+   "scene": "cell",
+   "name": "Mouse flux",
+   "camera": {
+    "focus": [
+     0.75,
+     -1.1,
+     0.2
+    ],
+    "azimuth": 10,
+    "elevation": 8,
+    "zoom": 0.7
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "title-e1d",
+     "type": "text",
+     "style": "title",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 9,
+     "text": "Autophagic Flux Determined by LC3-II Stain",
+     "glow": true
+    },
+    {
+     "id": "e1-h-l",
+     "type": "text",
+     "style": "label",
+     "x": 52,
+     "y": 19,
+     "w": 22,
+     "h": 3,
+     "text": "HUMAN · PATIENTS",
+     "glow": true
+    },
+    {
+     "id": "e1-h",
+     "type": "image",
+     "src": "/_blob/e47baa69de1bf1c2345497ce149f1554",
+     "x": 52,
+     "y": 23,
+     "w": 22,
+     "h": 44,
+     "fit": "contain",
+     "radius": 0.6,
+     "shadow": true
+    },
+    {
+     "id": "e1-cite",
+     "type": "text",
+     "style": "caption",
+     "x": 30,
+     "y": 94,
+     "w": 66,
+     "h": 3,
+     "text": "Experiment 1 · Fig. 3F, 3C · Portale et al. 2024",
+     "glow": true,
+     "align": "right"
+    },
+    {
+     "id": "e1-m-l",
+     "type": "text",
+     "style": "label",
+     "x": 75,
+     "y": 19,
+     "w": 22,
+     "h": 3,
+     "text": "MOUSE · PTEN-NULL",
+     "glow": true
+    },
+    {
+     "id": "e1-m",
+     "type": "image",
+     "src": "/_blob/9544400a1f442583258c1455de71384f",
+     "x": 75,
+     "y": 23,
+     "w": 22,
+     "h": 44,
+     "fit": "contain",
+     "radius": 0.6,
+     "shadow": true
+    }
+   ],
+   "offset": [
+    -0.22,
+    0
+   ]
+  },
+  {
+   "scene": "cell",
+   "name": "Experiment 2",
+   "camera": {
+    "focus": [
+     0,
+     0,
+     0
+    ],
+    "azimuth": 15,
+    "elevation": 8,
+    "zoom": 1
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "label-e2",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "EXPERIMENT 2",
+     "glow": true
+    },
+    {
+     "id": "title-e2",
+     "type": "text",
+     "style": "title",
+     "x": 4,
+     "y": 8.4,
+     "w": 62,
+     "h": 9,
+     "text": "If autophagy is the cause, forcing it back up should restore the killing",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "cell",
+   "name": "Metformin switches autophagy on",
+   "camera": {
+    "focus": [
+     -0.6,
+     -0.3,
+     0.7
+    ],
+    "azimuth": 20,
+    "elevation": 12,
+    "zoom": 0.5
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "label-e2",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "EXPERIMENT 2",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "dish",
+   "name": "The killing assay",
+   "camera": {
+    "focus": [
+     1.35,
+     0.45,
+     0
+    ],
+    "azimuth": 25,
+    "elevation": 30,
+    "zoom": 0.45
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "label-e2",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "EXPERIMENT 2",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "dish",
+   "name": "The prediction",
+   "camera": {
+    "focus": [
+     0,
+     0.4,
+     0
+    ],
+    "azimuth": 0,
+    "elevation": 24,
+    "zoom": 0.75
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "label-e2",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "EXPERIMENT 2",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "dish",
+   "name": "Row 1: metformin",
+   "camera": {
+    "focus": [
+     0,
+     0.4,
+     0
+    ],
+    "azimuth": -10,
+    "elevation": 28,
+    "zoom": 1.05
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "title-e2d",
+     "type": "text",
+     "style": "title",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 9,
+     "text": "Autophagic Restoration by Independent Means",
+     "glow": true
+    },
+    {
+     "id": "e2-r1",
+     "type": "text",
+     "style": "heading",
+     "size": 2.3,
+     "x": 52,
+     "y": 13,
+     "w": 45,
+     "h": 3.4,
+     "text": "1 · Metformin",
+     "glow": true
+    },
+    {
+     "id": "e2-r1a-l",
+     "type": "text",
+     "style": "caption",
+     "x": 52,
+     "y": 17,
+     "w": 22,
+     "h": 3,
+     "text": "Mouse NK · Pten-null",
+     "glow": true
+    },
+    {
+     "id": "e2-r1b-l",
+     "type": "text",
+     "style": "caption",
+     "x": 75,
+     "y": 17,
+     "w": 22,
+     "h": 3,
+     "text": "Human NK · PC3",
+     "glow": true
+    },
+    {
+     "id": "e2-r1a",
+     "type": "image",
+     "src": "/_blob/f86605d37b0c80e8ef120b06328742b0",
+     "x": 52,
+     "y": 20.5,
+     "w": 22,
+     "h": 24,
+     "fit": "contain",
+     "radius": 0.6,
+     "shadow": true
+    },
+    {
+     "id": "e2-r1b",
+     "type": "image",
+     "src": "/_blob/44c1e3592edf4ba3aa7d883e24a0aef7",
+     "x": 75,
+     "y": 20.5,
+     "w": 22,
+     "h": 24,
+     "fit": "contain",
+     "radius": 0.6,
+     "shadow": true
+    }
+   ],
+   "offset": [
+    -0.22,
+    0
+   ]
+  },
+  {
+   "scene": "cell",
+   "name": "Beclin-1 at the phagophore",
+   "camera": {
+    "focus": [
+     -0.2,
+     -1,
+     0.45
+    ],
+    "azimuth": 10,
+    "elevation": 10,
+    "zoom": 0.4
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "title-e2d",
+     "type": "text",
+     "style": "title",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 9,
+     "text": "Autophagic Restoration by Independent Means",
+     "glow": true
+    },
+    {
+     "id": "e2-r1",
+     "type": "text",
+     "style": "heading",
+     "size": 2.3,
+     "x": 52,
+     "y": 13,
+     "w": 45,
+     "h": 3.4,
+     "text": "1 · Metformin",
+     "glow": true
+    },
+    {
+     "id": "e2-r1a-l",
+     "type": "text",
+     "style": "caption",
+     "x": 52,
+     "y": 17,
+     "w": 22,
+     "h": 3,
+     "text": "Mouse NK · Pten-null",
+     "glow": true
+    },
+    {
+     "id": "e2-r1b-l",
+     "type": "text",
+     "style": "caption",
+     "x": 75,
+     "y": 17,
+     "w": 22,
+     "h": 3,
+     "text": "Human NK · PC3",
+     "glow": true
+    },
+    {
+     "id": "e2-r1a",
+     "type": "image",
+     "src": "/_blob/f86605d37b0c80e8ef120b06328742b0",
+     "x": 52,
+     "y": 20.5,
+     "w": 22,
+     "h": 24,
+     "fit": "contain",
+     "radius": 0.6,
+     "shadow": true
+    },
+    {
+     "id": "e2-r1b",
+     "type": "image",
+     "src": "/_blob/44c1e3592edf4ba3aa7d883e24a0aef7",
+     "x": 75,
+     "y": 20.5,
+     "w": 22,
+     "h": 24,
+     "fit": "contain",
+     "radius": 0.6,
+     "shadow": true
+    }
+   ],
+   "offset": [
+    -0.22,
+    0
+   ]
+  },
+  {
+   "scene": "cell",
+   "name": "Row 2: CRISPRa",
+   "camera": {
+    "focus": [
+     -0.2,
+     -1,
+     0.45
+    ],
+    "azimuth": 20,
+    "elevation": 12,
+    "zoom": 0.55
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "title-e2d",
+     "type": "text",
+     "style": "title",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 9,
+     "text": "Autophagic Restoration by Independent Means",
+     "glow": true
+    },
+    {
+     "id": "e2-r1",
+     "type": "text",
+     "style": "heading",
+     "size": 2.3,
+     "x": 52,
+     "y": 13,
+     "w": 45,
+     "h": 3.4,
+     "text": "1 · Metformin",
+     "glow": true
+    },
+    {
+     "id": "e2-r1a-l",
+     "type": "text",
+     "style": "caption",
+     "x": 52,
+     "y": 17,
+     "w": 22,
+     "h": 3,
+     "text": "Mouse NK · Pten-null",
+     "glow": true
+    },
+    {
+     "id": "e2-r1b-l",
+     "type": "text",
+     "style": "caption",
+     "x": 75,
+     "y": 17,
+     "w": 22,
+     "h": 3,
+     "text": "Human NK · PC3",
+     "glow": true
+    },
+    {
+     "id": "e2-r1a",
+     "type": "image",
+     "src": "/_blob/f86605d37b0c80e8ef120b06328742b0",
+     "x": 52,
+     "y": 20.5,
+     "w": 22,
+     "h": 24,
+     "fit": "contain",
+     "radius": 0.6,
+     "shadow": true
+    },
+    {
+     "id": "e2-r1b",
+     "type": "image",
+     "src": "/_blob/44c1e3592edf4ba3aa7d883e24a0aef7",
+     "x": 75,
+     "y": 20.5,
+     "w": 22,
+     "h": 24,
+     "fit": "contain",
+     "radius": 0.6,
+     "shadow": true
+    },
+    {
+     "id": "e2-r2",
+     "type": "text",
+     "style": "heading",
+     "size": 2.3,
+     "x": 52,
+     "y": 49,
+     "w": 45,
+     "h": 3.4,
+     "text": "2 · CRISPRa Gene Splice",
+     "glow": true
+    },
+    {
+     "id": "e2-r2a-l",
+     "type": "text",
+     "style": "caption",
+     "x": 52,
+     "y": 53,
+     "w": 22,
+     "h": 3,
+     "text": "Human NK · protein",
+     "glow": true
+    },
+    {
+     "id": "e2-r2b-l",
+     "type": "text",
+     "style": "caption",
+     "x": 75,
+     "y": 53,
+     "w": 22,
+     "h": 3,
+     "text": "Human NK · killing",
+     "glow": true
+    },
+    {
+     "id": "e2-r2a",
+     "type": "image",
+     "src": "/_blob/caee3e2ace2ce0a5ca4eec14d8e23ff8",
+     "x": 52,
+     "y": 56.5,
+     "w": 22,
+     "h": 33,
+     "fit": "contain",
+     "radius": 0.6,
+     "shadow": true
+    },
+    {
+     "id": "e2-r2b",
+     "type": "image",
+     "src": "/_blob/0c2aa22e8b5fe1819b47d3405c433a06",
+     "x": 75,
+     "y": 56.5,
+     "w": 22,
+     "h": 33,
+     "fit": "contain",
+     "radius": 0.6,
+     "shadow": true
+    },
+    {
+     "id": "e2-cite",
+     "type": "text",
+     "style": "caption",
+     "x": 30,
+     "y": 94,
+     "w": 66,
+     "h": 3,
+     "text": "Experiment 2 · Fig. 3I–J, 3M–O · Portale et al. 2024",
+     "glow": true,
+     "align": "right"
+    }
+   ],
+   "offset": [
+    -0.22,
+    0
+   ]
+  },
+  {
+   "scene": "dish",
+   "name": "Experiment 3",
+   "camera": {
+    "focus": [
+     0,
+     0.4,
+     0
+    ],
+    "azimuth": -12,
+    "elevation": 22,
+    "zoom": 0.75
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "label-e3",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "EXPERIMENT 3",
+     "glow": true
+    },
+    {
+     "id": "title-e3",
+     "type": "text",
+     "style": "title",
+     "x": 4,
+     "y": 8.4,
+     "w": 62,
+     "h": 9,
+     "text": "So what is the tumor actually secreting — and how does it reach the autophagy genes?",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "dish",
+   "name": "Narrowing to CXCL12–CXCR4",
+   "camera": {
+    "focus": [
+     1.35,
+     0.55,
+     0
+    ],
+    "azimuth": -20,
+    "elevation": 28,
+    "zoom": 0.45
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "label-e3",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "EXPERIMENT 3",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "cell",
+   "name": "TGF-β binds",
+   "camera": {
+    "focus": [
+     -1.27,
+     0.89,
+     0
+    ],
+    "azimuth": -35,
+    "elevation": 8,
+    "zoom": 0.38
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "label-e3b",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "EXPERIMENT 3 · HOW THEY TESTED IT",
+     "glow": true
+    },
+    {
+     "id": "title-e3b",
+     "type": "text",
+     "style": "title",
+     "x": 4,
+     "y": 8.4,
+     "w": 62,
+     "h": 9,
+     "text": "Break the chain at each link, and see what comes back",
+     "glow": true
+    },
+    {
+     "id": "e3-link",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 84,
+     "w": 50,
+     "h": 3,
+     "text": "1 · THE TUMOR RELEASES TGF-Β",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "cell",
+   "name": "CXCR4 multiplies",
+   "camera": {
+    "focus": [
+     -1.35,
+     -0.1,
+     0
+    ],
+    "azimuth": -45,
+    "elevation": 5,
+    "zoom": 0.6
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "label-e3b",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "EXPERIMENT 3 · HOW THEY TESTED IT",
+     "glow": true
+    },
+    {
+     "id": "e3-link",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 84,
+     "w": 50,
+     "h": 3,
+     "text": "1 · THE TUMOR RELEASES TGF-Β",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "cell",
+   "name": "Cut 1: LY2109761",
+   "camera": {
+    "focus": [
+     -1.27,
+     0.89,
+     0
+    ],
+    "azimuth": -20,
+    "elevation": 10,
+    "zoom": 0.4
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "label-e3b",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "EXPERIMENT 3 · HOW THEY TESTED IT",
+     "glow": true
+    },
+    {
+     "id": "e3-link",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 84,
+     "w": 50,
+     "h": 3,
+     "text": "1 · THE TUMOR RELEASES TGF-Β",
+     "glow": true
+    },
+    {
+     "id": "e3-fig",
+     "type": "text",
+     "style": "caption",
+     "x": 4,
+     "y": 87.5,
+     "w": 50,
+     "h": 3,
+     "text": "Fig. 6B",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "cell",
+   "name": "CXCL12 docks",
+   "camera": {
+    "focus": [
+     -1.27,
+     -0.89,
+     0
+    ],
+    "azimuth": -30,
+    "elevation": -2,
+    "zoom": 0.4
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "label-e3b",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "EXPERIMENT 3 · HOW THEY TESTED IT",
+     "glow": true
+    },
+    {
+     "id": "e3-link",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 84,
+     "w": 50,
+     "h": 3,
+     "text": "2 · CXCL12 DOCKS INTO CXCR4",
+     "glow": true
+    },
+    {
+     "id": "e3-fig",
+     "type": "text",
+     "style": "caption",
+     "x": 4,
+     "y": 87.5,
+     "w": 50,
+     "h": 3,
+     "text": "Fig. 5I–J",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "cell",
+   "name": "Cut 2: Plerixafor",
+   "camera": {
+    "focus": [
+     -1.27,
+     -0.89,
+     0
+    ],
+    "azimuth": -12,
+    "elevation": 4,
+    "zoom": 0.4
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "label-e3b",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "EXPERIMENT 3 · HOW THEY TESTED IT",
+     "glow": true
+    },
+    {
+     "id": "e3-link",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 84,
+     "w": 50,
+     "h": 3,
+     "text": "2 · CXCL12 DOCKS INTO CXCR4",
+     "glow": true
+    },
+    {
+     "id": "e3-fig",
+     "type": "text",
+     "style": "caption",
+     "x": 4,
+     "y": 87.5,
+     "w": 50,
+     "h": 3,
+     "text": "Fig. 5G–H, 5K–L",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "cell",
+   "name": "The signal goes inward",
+   "camera": {
+    "focus": [
+     -0.4,
+     0.1,
+     0
+    ],
+    "azimuth": 0,
+    "elevation": 5,
+    "zoom": 0.8
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "label-e3b",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "EXPERIMENT 3 · HOW THEY TESTED IT",
+     "glow": true
+    },
+    {
+     "id": "e3-link",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 84,
+     "w": 50,
+     "h": 3,
+     "text": "3 · AND SO, INSIDE THE CELL",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "cell",
+   "name": "C/EBP-β on the genes",
+   "camera": {
+    "focus": [
+     0.55,
+     0.5,
+     0
+    ],
+    "azimuth": 15,
+    "elevation": 10,
+    "zoom": 0.42
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "label-e3b",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "EXPERIMENT 3 · HOW THEY TESTED IT",
+     "glow": true
+    },
+    {
+     "id": "e3-link",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 84,
+     "w": 50,
+     "h": 3,
+     "text": "3 · AND SO, INSIDE THE CELL",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "cell",
+   "name": "The autophagosome dies",
+   "camera": {
+    "focus": [
+     0.75,
+     -1.1,
+     0.2
+    ],
+    "azimuth": 15,
+    "elevation": 10,
+    "zoom": 0.4
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "label-e3b",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "EXPERIMENT 3 · HOW THEY TESTED IT",
+     "glow": true
+    },
+    {
+     "id": "e3-link",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 84,
+     "w": 50,
+     "h": 3,
+     "text": "3 · AND SO, INSIDE THE CELL",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "cell",
+   "name": "Beat 1: TGF-β raises CXCR4",
+   "camera": {
+    "focus": [
+     0,
+     -0.2,
+     0
+    ],
+    "azimuth": -25,
+    "elevation": 6,
+    "zoom": 1.15
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "title-e3d",
+     "type": "text",
+     "style": "title",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 9,
+     "text": "The CXCL12–CXCR4 Axis Is Both Sufficient and Necessary",
+     "glow": true
+    },
+    {
+     "id": "e3-beat",
+     "type": "text",
+     "style": "heading",
+     "size": 2.3,
+     "x": 52,
+     "y": 16,
+     "w": 45,
+     "h": 3.4,
+     "text": "1 · TGF-β Raises CXCR4",
+     "glow": true
+    },
+    {
+     "id": "e3-mfi",
+     "type": "image",
+     "src": "/_blob/1c5ea552b6f5cbf74530c006714e69bc",
+     "x": 56,
+     "y": 20.5,
+     "w": 34,
+     "h": 50,
+     "fit": "contain",
+     "radius": 0.6,
+     "shadow": true
+    },
+    {
+     "id": "e3-mfi-l",
+     "type": "text",
+     "style": "caption",
+     "x": 56,
+     "y": 71.5,
+     "w": 34,
+     "h": 3,
+     "text": "CXCR4 (MFI)",
+     "glow": true,
+     "align": "center"
+    },
+    {
+     "id": "e3-cite",
+     "type": "text",
+     "style": "caption",
+     "x": 30,
+     "y": 94,
+     "w": 66,
+     "h": 3,
+     "text": "Experiment 3 · Fig. 6B, 5I–J, 5G–H · Portale et al. 2024",
+     "glow": true,
+     "align": "right"
+    }
+   ],
+   "offset": [
+    -0.22,
+    0
+   ]
+  },
+  {
+   "scene": "cell",
+   "name": "Beat 2: CXCL12 alone is enough",
+   "camera": {
+    "focus": [
+     0,
+     -0.2,
+     0
+    ],
+    "azimuth": -20,
+    "elevation": 4,
+    "zoom": 1.15
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "title-e3d",
+     "type": "text",
+     "style": "title",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 9,
+     "text": "The CXCL12–CXCR4 Axis Is Both Sufficient and Necessary",
+     "glow": true
+    },
+    {
+     "id": "e3-beat",
+     "type": "text",
+     "style": "heading",
+     "size": 2.3,
+     "x": 52,
+     "y": 16,
+     "w": 45,
+     "h": 3.4,
+     "text": "2 · CXCL12 Alone Is Enough",
+     "glow": true
+    },
+    {
+     "id": "e3-c12f",
+     "type": "image",
+     "src": "/_blob/bc5859ab68ec0f5656ade40e17247b18",
+     "x": 52,
+     "y": 22,
+     "w": 22,
+     "h": 34,
+     "fit": "contain",
+     "radius": 0.6,
+     "shadow": true
+    },
+    {
+     "id": "e3-c12k",
+     "type": "image",
+     "src": "/_blob/04d79658418b83ecb2e93d439e37887b",
+     "x": 75,
+     "y": 22,
+     "w": 22,
+     "h": 34,
+     "fit": "contain",
+     "radius": 0.6,
+     "shadow": true
+    },
+    {
+     "id": "e3-cite",
+     "type": "text",
+     "style": "caption",
+     "x": 30,
+     "y": 94,
+     "w": 66,
+     "h": 3,
+     "text": "Experiment 3 · Fig. 6B, 5I–J, 5G–H · Portale et al. 2024",
+     "glow": true,
+     "align": "right"
+    }
+   ],
+   "offset": [
+    -0.22,
+    0
+   ]
+  },
+  {
+   "scene": "cell",
+   "name": "Beat 3: blocking CXCR4 restores both",
+   "camera": {
+    "focus": [
+     0,
+     -0.2,
+     0
+    ],
+    "azimuth": -10,
+    "elevation": 6,
+    "zoom": 1.15
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "title-e3d",
+     "type": "text",
+     "style": "title",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 9,
+     "text": "The CXCL12–CXCR4 Axis Is Both Sufficient and Necessary",
+     "glow": true
+    },
+    {
+     "id": "e3-beat",
+     "type": "text",
+     "style": "heading",
+     "size": 2.3,
+     "x": 52,
+     "y": 16,
+     "w": 45,
+     "h": 3.4,
+     "text": "3 · Blocking CXCR4 Restores Both",
+     "glow": true
+    },
+    {
+     "id": "e3-plf",
+     "type": "image",
+     "src": "/_blob/2102b20783251ba8914168305529c99e",
+     "x": 52,
+     "y": 21,
+     "w": 22,
+     "h": 48,
+     "fit": "contain",
+     "radius": 0.6,
+     "shadow": true
+    },
+    {
+     "id": "e3-plk",
+     "type": "image",
+     "src": "/_blob/a662916cad9ade65a2283f92a9c7eec1",
+     "x": 75,
+     "y": 21,
+     "w": 22,
+     "h": 48,
+     "fit": "contain",
+     "radius": 0.6,
+     "shadow": true
+    },
+    {
+     "id": "e3-cite",
+     "type": "text",
+     "style": "caption",
+     "x": 30,
+     "y": 94,
+     "w": 66,
+     "h": 3,
+     "text": "Experiment 3 · Fig. 6B, 5I–J, 5G–H · Portale et al. 2024",
+     "glow": true,
+     "align": "right"
+    }
+   ],
+   "offset": [
+    -0.22,
+    0
+   ]
+  },
+  {
+   "scene": "dish",
+   "name": "The cells",
+   "camera": {
+    "focus": [
+     1.35,
+     0.55,
+     0
+    ],
+    "azimuth": 25,
+    "elevation": 18,
+    "zoom": 0.32
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "label-lim",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "BEFORE THE CONCLUSION",
+     "glow": true
+    },
+    {
+     "id": "title-lim",
+     "type": "text",
+     "style": "title",
+     "x": 4,
+     "y": 8.4,
+     "w": 62,
+     "h": 9,
+     "text": "What isn't settled yet",
+     "glow": true
+    },
+    {
+     "id": "lim-card",
+     "type": "text",
+     "style": "heading",
+     "size": 2.3,
+     "x": 4,
+     "y": 19,
+     "w": 40,
+     "h": 3.4,
+     "text": "The cells",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "dish",
+   "name": "The setting",
+   "camera": {
+    "focus": [
+     0,
+     0.4,
+     0
+    ],
+    "azimuth": 0,
+    "elevation": 36,
+    "zoom": 1
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "label-lim",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "BEFORE THE CONCLUSION",
+     "glow": true
+    },
+    {
+     "id": "title-lim",
+     "type": "text",
+     "style": "title",
+     "x": 4,
+     "y": 8.4,
+     "w": 62,
+     "h": 9,
+     "text": "What isn't settled yet",
+     "glow": true
+    },
+    {
+     "id": "lim-card",
+     "type": "text",
+     "style": "heading",
+     "size": 2.3,
+     "x": 4,
+     "y": 19,
+     "w": 40,
+     "h": 3.4,
+     "text": "The setting",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "dish",
+   "name": "The tools",
+   "camera": {
+    "focus": [
+     0,
+     0.4,
+     0
+    ],
+    "azimuth": -25,
+    "elevation": 24,
+    "zoom": 0.75
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "label-lim",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "BEFORE THE CONCLUSION",
+     "glow": true
+    },
+    {
+     "id": "title-lim",
+     "type": "text",
+     "style": "title",
+     "x": 4,
+     "y": 8.4,
+     "w": 62,
+     "h": 9,
+     "text": "What isn't settled yet",
+     "glow": true
+    },
+    {
+     "id": "lim-card",
+     "type": "text",
+     "style": "heading",
+     "size": 2.3,
+     "x": 4,
+     "y": 19,
+     "w": 40,
+     "h": 3.4,
+     "text": "The tools",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "dish",
+   "name": "The arrow",
+   "camera": {
+    "focus": [
+     1.35,
+     0.5,
+     0
+    ],
+    "azimuth": 30,
+    "elevation": 15,
+    "zoom": 0.4
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "label-lim",
+     "type": "text",
+     "style": "label",
+     "x": 4,
+     "y": 5,
+     "w": 62,
+     "h": 3.4,
+     "text": "BEFORE THE CONCLUSION",
+     "glow": true
+    },
+    {
+     "id": "title-lim",
+     "type": "text",
+     "style": "title",
+     "x": 4,
+     "y": 8.4,
+     "w": 62,
+     "h": 9,
+     "text": "What isn't settled yet",
+     "glow": true
+    },
+    {
+     "id": "lim-card",
+     "type": "text",
+     "style": "heading",
+     "size": 2.3,
+     "x": 4,
+     "y": 19,
+     "w": 40,
+     "h": 3.4,
+     "text": "The arrow",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "scene": "tissue",
+   "name": "The tissue again",
+   "camera": {
+    "focus": [
+     -0.5,
+     1.2,
+     0.2
+    ],
+    "azimuth": 25,
+    "elevation": 10,
+    "zoom": 0.62
+   },
+   "transition": {
+    "type": "fade"
+   },
+   "overlay": []
+  },
+  {
+   "scene": "model",
+   "name": "The mechanism",
+   "camera": {
+    "focus": [
+     -0.6,
+     0,
+     0
+    ],
+    "azimuth": 0,
+    "elevation": 4,
+    "zoom": 1.15
+   },
+   "transition": {
+    "type": "auto"
+   },
+   "overlay": [
+    {
+     "id": "cite-end",
+     "type": "text",
+     "style": "caption",
+     "x": 20,
+     "y": 94,
+     "w": 76,
+     "h": 3,
+     "text": "Portale et al. 2024 · Nat Commun 15:10343 · doi.org/10.1038/s41467-024-54355-2",
+     "glow": true,
+     "align": "right"
+    }
+   ]
+  }
+ ]
 }
