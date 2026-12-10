@@ -34,6 +34,13 @@
     "kind": "model",
     "from": "sandbox"
   },
+  "TGFb_receptor_bound_lite": {
+    "id": "5eb22d45b78c32fd7811adae35dd6fee",
+    "name": "TGFb_receptor_bound_lite.glb",
+    "size": 905648,
+    "kind": "model",
+    "from": "models-in"
+  },
   "TGFb_receptor_bound_surface": {
     "id": "fbe1c2edcb64d114db83c915df342345",
     "name": "TGFb_receptor_bound_surface.glb",
@@ -47,6 +54,13 @@
     "size": 5180183,
     "kind": "model",
     "from": "sandbox"
+  },
+  "TGFb_receptor_unbound_lite": {
+    "id": "44a8564f95dc8cdee878551257b776af",
+    "name": "TGFb_receptor_unbound_lite.glb",
+    "size": 902816,
+    "kind": "model",
+    "from": "models-in"
   },
   "TGFb_receptor_unbound_surface": {
     "id": "04389e44b1ab8e372bdb26ad48ff45b0",
@@ -69,6 +83,20 @@
     "kind": "model",
     "from": "models-in"
   },
+  "beclin1": {
+    "id": "1eef49f0c5d14d8a832026854d2f5c30",
+    "name": "beclin1.glb",
+    "size": 197480,
+    "kind": "model",
+    "from": "models-in"
+  },
+  "blood_bag": {
+    "id": "74f55594d2b13235ffcee2066acd7ddf",
+    "name": "blood_bag.glb",
+    "size": 121116,
+    "kind": "model",
+    "from": "models-in"
+  },
   "cebpb_dimer": {
     "id": "a8b83fdb5d45f0aee393d88bba4e23b7",
     "name": "cebpb_dimer.glb",
@@ -80,6 +108,13 @@
     "id": "27d482a201287ecb6d502b82a61f59cf",
     "name": "cebpb_on_dna.glb",
     "size": 1191176,
+    "kind": "model",
+    "from": "models-in"
+  },
+  "culture_flask": {
+    "id": "19502dc6d625c22e597d75d0ebca073f",
+    "name": "culture_flask.glb",
+    "size": 135828,
     "kind": "model",
     "from": "models-in"
   },
@@ -174,10 +209,24 @@
     "kind": "image",
     "from": "figures"
   },
+  "iv_bag": {
+    "id": "9f6c9ee9734ea23a3c5b0e31c3ca1dc3",
+    "name": "iv_bag.glb",
+    "size": 170684,
+    "kind": "model",
+    "from": "models-in"
+  },
   "lab_mouse": {
     "id": "5852476fbabe1412255bbc05c2cc37a1",
     "name": "lab_mouse.glb",
     "size": 142888,
+    "kind": "model",
+    "from": "models-in"
+  },
+  "lab_mouse_animated": {
+    "id": "d33a886b0b52f91a02e205f40f7f85f3",
+    "name": "lab_mouse_animated.glb",
+    "size": 732928,
     "kind": "model",
     "from": "models-in"
   },
@@ -195,10 +244,38 @@
     "kind": "model",
     "from": "models-in"
   },
+  "membrane_patch": {
+    "id": "067153911b201b43eb88fc81bb0798f4",
+    "name": "membrane_patch.glb",
+    "size": 256412,
+    "kind": "model",
+    "from": "models-in"
+  },
   "metformin": {
     "id": "628cff3eb8b355e850674065936a232a",
     "name": "metformin.glb",
     "size": 146448,
+    "kind": "model",
+    "from": "models-in"
+  },
+  "mitochondrion_damaged": {
+    "id": "b64f127de6eec738d51f8d771ff43c92",
+    "name": "mitochondrion_damaged.glb",
+    "size": 339940,
+    "kind": "model",
+    "from": "models-in"
+  },
+  "mitochondrion_healthy_1": {
+    "id": "aac360b86788a2df7a87f5e2dce42792",
+    "name": "mitochondrion_healthy_1.glb",
+    "size": 225324,
+    "kind": "model",
+    "from": "models-in"
+  },
+  "mitochondrion_healthy_2": {
+    "id": "2f143dd278836019b7d7db6f28b8abe6",
+    "name": "mitochondrion_healthy_2.glb",
+    "size": 226120,
     "kind": "model",
     "from": "models-in"
   },
@@ -248,6 +325,20 @@
     "id": "f118eabb33657fa47e190870011e7a52",
     "name": "nucleus_cutaway.glb",
     "size": 540940,
+    "kind": "model",
+    "from": "models-in"
+  },
+  "patient_figure": {
+    "id": "28b89673f17e4d0d74b1031bbc0c3a00",
+    "name": "patient_figure.glb",
+    "size": 135192,
+    "kind": "model",
+    "from": "models-in"
+  },
+  "pc3_cancer_cell": {
+    "id": "96e350ba484c7f9775d2d32832d4b8c9",
+    "name": "pc3_cancer_cell.glb",
+    "size": 294420,
     "kind": "model",
     "from": "models-in"
   },

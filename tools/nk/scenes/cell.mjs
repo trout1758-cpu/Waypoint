@@ -95,8 +95,8 @@ export function cellParts(p, o = [0, 0, 0]) {
     ...model(p + 'phago', 'phagophore', { position: at([AT.phagophore[0], AT.phagophore[1] - 0.21, AT.phagophore[2]]), height: 0.42, tint: COLORS.vesicle, name: 'phagophore' }),
     ...model(p + 'lyso', 'lysosome', { position: at([AT.lysosome[0], AT.lysosome[1] - 0.19, AT.lysosome[2]]), height: 0.38, size: [0.38, 0.38, 0.38], labelSize: 0.14, name: 'lysosome' }),
     // Mitochondria at the back, clear of the arrows.
-    ...model(p + 'mito1', 'mitochondrion_healthy', { position: at([1.05, -1.4, -0.45]), height: 0.26, size: [0.6, 0.26, 0.3], labelSize: 0.12 }),
-    ...model(p + 'mito2', 'mitochondrion_healthy', { position: at([-0.25, 1.05, -0.7]), height: 0.26, size: [0.6, 0.26, 0.3], labelSize: 0.12 }),
+    ...model(p + 'mito1', 'mitochondrion_healthy_2', { position: at([1.35, -0.05, -0.45]), rotation: [0, 0, 70], height: 0.26, size: [0.6, 0.26, 0.3], labelSize: 0.12 }),
+    ...model(p + 'mito2', 'mitochondrion_healthy_1', { position: at([-0.25, 1.05, -0.7]), height: 0.26, size: [0.6, 0.26, 0.3], labelSize: 0.12 }),
     sceneLabel(p + 'l-apg', 'autophagosome', at([apg[0], apg[1] - 0.55, apg[2] + 0.35]), { size: LABEL }),
 
     // Experiment 3's layer: hidden until a stop shows it.
@@ -128,6 +128,57 @@ export function cellParts(p, o = [0, 0, 0]) {
   ];
 }
 
+// Experiment 1. The dye CYTO-ID collects in autophagic vesicles and makes them glow (green halos). Block their exit,
+// the lysosome, and they pile up; the normal cell beside this tumour cell piles up more. Like Experiment 3's layer it is
+// hidden in the cell's own look and Experiment 1's stops show what each needs. Ids: c-e1-… in this (tumour) cell,
+// k-… for the normal cell, e1-… for the two cells' labels.
+export const CYTO = '#7CF29A';
+export const NORMAL_AT = [-5, 0, 0];   // the normal cell's centre: left of this one, as the normal well is left of the tumour well
+const VH = 0.36;                       // a small autophagosome's height
+// Small autophagosome centres (cell coordinates), in the order they appear. With the exit open the tumour cell holds
+// the big one and the first OPEN of these; blocked, the rest pile up. The normal cell, blocked, holds all of its longer list.
+const OPEN = 1;
+const PILE = [[0.95, -1.25, 0.35], [0.75, -0.45, 0.45], [1.2, -1.1, -0.05], [0.75, -1.5, -0.1]];
+const PILE_NORMAL = [...PILE, [-0.1, -0.55, 0.5], [0.15, -1.55, -0.1], [-0.75, -0.6, 0.3], [1.4, -0.2, 0.25], [-0.9, -1.15, -0.1]];
+const pops = { appear: { style: 'pop' }, exit: 'pop' };
+const halo = (id, centre, d) => later({ id, type: 'sphere', name: 'CYTO-ID', color: CYTO, glow: 0.9, opacity: 0.28, rough: 1,
+  position: centre, rotation: [0, 0, 0], scale: [d, d, d], appear: { style: 'fade' }, exit: 'fade' });
+function e1Layer(p, o, pile) {
+  const at = (v) => add(v, o), apg = AT.autophagosome, lyso = AT.lysosome;
+  return [
+    halo(p + 'e1-h0', at(apg), 0.86),
+    ...pile.flatMap((c, i) => [
+      ...model(p + 'e1-v' + (i + 1), 'autophagosome_cutaway', { position: at([c[0], c[1] - VH / 2, c[2]]), rotation: [0, ((i * 37) % 50) - 25, 0], height: VH,
+        tint: COLORS.vesicle, name: 'autophagosome', props: { states: LATER, ...pops } }),
+      halo(p + 'e1-h' + (i + 1), at(c), VH * 1.45),
+    ]),
+    ...cross(p + 'e1-block', at([lyso[0], lyso[1], lyso[2] + 0.3]), 0.36, COLORS.cut),
+  ];
+}
+function normalCell() {
+  const fade = { appear: { style: 'fade' }, exit: 'fade' };
+  const furniture = cellParts('k-', NORMAL_AT).filter((o) => !o.states && o.id !== 'k-l-apg').map((o) => ({ ...o, ...fade, states: LATER }));
+  return [...furniture, ...e1Layer('k-', NORMAL_AT, PILE_NORMAL)];
+}
+const E1_LABELS = [
+  label('c-e1-l-cyto', 'CYTO-ID', [-0.3, -0.6, 0.7], { color: '#BDF7CC' }),
+  label('c-e1-l-lyso', 'lysosome', [1.75, -0.8, 0.5]),
+  label('c-e1-l-phago', 'phagophore', [-0.45, -1.55, 0.6]),
+  label('c-e1-l-block', 'blocker', [1.65, -0.4, 0.55], { color: '#FFD9DA' }),
+  label('e1-l-normal', 'Normal', [NORMAL_AT[0], -2.4, 0.3], { size: 0.42 }),
+  label('e1-l-tumor', 'Tumor', [0, -2.4, 0.3], { size: 0.42 }),
+];
+const ids = (list) => list.flatMap((o) => o.id ? [o.id] : []);
+const TUMOUR_E1 = e1Layer('c-', [0, 0, 0], PILE);
+const vesicle = (n) => ['c-e1-h0', ...Array.from({ length: n }, (_, i) => ['c-e1-v' + (i + 1), 'c-e1-h' + (i + 1)]).flat()];
+// What Experiment 1's stops show.
+export const E1 = {
+  lit: [...vesicle(OPEN), 'c-e1-l-cyto', 'c-e1-l-lyso', 'c-e1-l-phago'],
+  blocked: [...vesicle(PILE.length), 'c-e1-block-a', 'c-e1-block-b', 'c-e1-l-cyto', 'c-e1-l-lyso', 'c-e1-l-block'],
+  // Both cells, both blocked, with their labels; the tumour cell's own small labels give way to the cells' names.
+  both: [...vesicle(PILE.length), 'c-e1-block-a', 'c-e1-block-b', ...ids(normalCell()), 'e1-l-normal', 'e1-l-tumor'],
+};
+
 // The experiments' drugs and switches. Hidden in the cell's own look; their stops show them.
 function tools() {
   const hidden = { states: LATER };
@@ -146,5 +197,5 @@ function tools() {
 
 export default function cell() {
   return { id: 'cell', label: 'NK cell', parent: 'dish', radius: 3, place: { position: [1.35, 0.575, 0], rotation: [0, 0, 0], scale: 0.12 },
-    objects: [...cellParts('c-'), ...tools()] };
+    objects: [...cellParts('c-'), ...TUMOUR_E1, ...normalCell(), ...E1_LABELS, ...tools()] };
 }

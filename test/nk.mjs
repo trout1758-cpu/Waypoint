@@ -100,6 +100,112 @@ deck.stops.forEach((st, i) => {
   await t.browser.close();
 }
 
+// ---- helpers the sections share ----
+const stopIdx = (name) => { const i = deck.stops.findIndex((s) => s.name === name); check(i >= 0, 'no stop named ' + name); return i; };
+const sectionStart = (k) => { const names = Object.keys(SECTIONS); return names.slice(0, names.indexOf(k)).reduce((n, j) => n + SECTIONS[j].length, 0); };
+// Figure panels beside the cell, never on it: in a very wide and a very tall window every panel stays on screen and,
+// when the window is wider than tall, clear of everything the cell scene draws.
+async function figuresClear(names, tag) {
+  for (const [w, h] of [[2560, 1080], [900, 1400]]) {
+    const v = await open({ width: w, height: h, dark: true, reduce: true });
+    await v.settle(600);
+    for (const name of names) {
+      await v.page.evaluate((k) => window.deck.goTo(k + 1), stopIdx(name));
+      await v.settle(300);
+      await v.page.evaluate(() => new Promise((r) => { let n = 0; const f = () => (++n >= 40 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }));
+      const m = await v.page.evaluate(() => {
+        const { THREE: T, camera } = window.deck, W = innerWidth, H = innerHeight;
+        const panels = [...document.querySelectorAll('#overlay img')].map((el) => el.getBoundingClientRect()).filter((r) => r.width > 0).map((r) => ({ l: r.left, t: r.top, r: r.right, b: r.bottom }));
+        // The cell's screen bounds: every visible mesh of the cell scene, projected.
+        const rec = window.deck.rec('cell'), box = { l: Infinity, t: Infinity, r: -Infinity, b: -Infinity }, v3 = new T.Vector3();
+        camera.updateMatrixWorld();
+        const shown = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+        rec.group.traverse((o) => {
+          if (!(o.isMesh || o.isSprite) || !shown(o)) return;
+          const b = new T.Box3().setFromObject(o); if (b.isEmpty()) return;
+          for (let c = 0; c < 8; c++) {
+            v3.set(c & 1 ? b.max.x : b.min.x, c & 2 ? b.max.y : b.min.y, c & 4 ? b.max.z : b.min.z).project(camera);
+            const x = (v3.x + 1) / 2 * W, y = (1 - v3.y) / 2 * H;
+            box.l = Math.min(box.l, x); box.r = Math.max(box.r, x); box.t = Math.min(box.t, y); box.b = Math.max(box.b, y);
+          }
+        });
+        return { W, H, panels, box };
+      });
+      const at = name + ' at ' + w + '×' + h;
+      check(m.panels.length > 0, at + ': no figure panel on screen');
+      for (const p of m.panels) {
+        check(p.l >= 0 && p.t >= 0 && p.r <= m.W + 0.5 && p.b <= m.H + 0.5, at + ': a figure runs off the screen ' + JSON.stringify(p));
+        // A tall window gets no view shift (the engine centres the subject), so there the figures may cover the cell.
+        const hit = p.l < m.box.r && p.r > m.box.l && p.t < m.box.b && p.b > m.box.t;
+        if (w > h) check(!hit, at + ': a figure ' + JSON.stringify(p) + ' overlaps the cell ' + JSON.stringify(m.box));
+      }
+      await v.shot(tag + w + 'x' + h + '-' + name.slice(0, 6).replace(/\W/g, ''));
+    }
+    await v.browser.close();
+  }
+}
+// Which of these objects of a scene the engine shows at stop i (visFor), in one round trip.
+// The engine calls an object it does not know "shown", so a misspelt id would pass: every id must be one of the scene's.
+const shownAt = (t, i, scene, ids) => {
+  const known = new Set(scenes[scene].objects.map((o) => o.id)), unknown = ids.filter((id) => !known.has(id));
+  check(!unknown.length, scene + ' has no object ' + unknown.join(', '));
+  return t.page.evaluate(([i, scene, ids]) => ids.filter((id) => window.deck.visFor(i, scene, id).show), [i, scene, ids.filter((id) => known.has(id))]);
+};
+
+// ---- Experiment 1: the vesicles light up, pile up once their exit is blocked, and a normal cell holds more ----
+// Experiment 1's own pieces: in the cell its layer (c-e1-…), the normal cell beside it (k-…) and the cells' labels (e1-…);
+// in the dish the wells' labels and the pairing arc (e1-…). All hidden in their scene's own look.
+const E1 = /^(c-e1-|k-|e1-)/;
+if (!section || section === 'exp1') {
+  const lit = stopIdx('CYTO-ID lights the vesicles'), blocked = stopIdx('Exit blocked: vesicles pile up'), two = stopIdx('Two cells compared');
+  const wells = stopIdx('Two wells'), opening = stopIdx('Experiment 1');
+  const t = await open({ width: 1600, height: 1000, dark: true, reduce: true });
+  await t.settle(600);
+  const cellE1 = scenes.cell.objects.map((o) => o.id).filter((id) => E1.test(id));
+  const dishE1 = scenes.dish.objects.map((o) => o.id).filter((id) => E1.test(id));
+  check(cellE1.length > 20 && dishE1.length >= 3, 'Experiment 1 has its own pieces in the cell (' + cellE1.length + ') and the dish (' + dishE1.length + ')');
+  for (const o of scenes.cell.objects.filter((o) => E1.test(o.id))) check(o.states && o.states[0] && o.states[0].hidden, o.id + ' should be hidden in the cell\'s own look');
+  // The flux measurement, as a picture: block the exit and the tumor cell's vesicles pile up.
+  const apg = (p) => scenes.cell.objects.filter((o) => o.name === 'autophagosome' && o.type !== 'text' && o.id.startsWith(p)).map((o) => o.id);   // the vesicles, not their label
+  const count = async (i, p) => (await shownAt(t, i, 'cell', apg(p))).length;
+  const [nLit, nBlocked] = [await count(lit, 'c-'), await count(blocked, 'c-')];
+  check(nLit >= 1, 'autophagosomes show at "CYTO-ID lights the vesicles" (' + nLit + ')');
+  check(nBlocked > nLit, 'blocking the exit piles vesicles up in the tumor cell: ' + nLit + ' → ' + nBlocked);
+  // CYTO-ID: each autophagosome on show has its own glowing halo, and the halos glow.
+  const halos = scenes.cell.objects.filter((o) => /-e1-h\d+$/.test(o.id));
+  check(halos.length > 0 && halos.every((o) => o.glow > 0), 'the CYTO-ID halos glow');
+  for (const i of [lit, blocked]) {
+    const n = (await shownAt(t, i, 'cell', halos.filter((o) => o.id.startsWith('c-')).map((o) => o.id))).length;
+    check(n === await count(i, 'c-'), 'stop ' + (i + 1) + ': ' + n + ' halos for ' + (await count(i, 'c-')) + ' autophagosomes');
+  }
+  check((await shownAt(t, blocked, 'cell', ['c-e1-block-a', 'c-e1-block-b'])).length === 2, 'the blocked exit is marked at "Exit blocked"');
+  check((await shownAt(t, lit, 'cell', ['c-e1-block-a', 'c-e1-block-b'])).length === 0, 'the exit is open at "CYTO-ID lights the vesicles"');
+  // Two cells: the normal one joins only now, and with its exit blocked too it holds more than the tumor cell.
+  check((await shownAt(t, two, 'cell', ['k-body', 'k-nucleus', 'e1-l-normal', 'e1-l-tumor'])).length === 4, 'at "Two cells compared" the normal cell and both labels show');
+  check((await shownAt(t, blocked, 'cell', ['k-body'])).length === 0, 'the normal cell is not there before "Two cells compared"');
+  const [nT, nN] = [await count(two, 'c-'), await count(two, 'k-')];
+  check(nN > nT, 'the normal cell holds more vesicles than the tumor cell: ' + nN + ' vs ' + nT);
+  // The paired design is on the wells only at "Two wells".
+  check((await shownAt(t, wells, 'dish', dishE1)).length === dishE1.length, 'at "Two wells" every label and the pairing arc show');
+  check((await shownAt(t, opening, 'dish', dishE1)).length === 0, 'the wells are unlabelled at the opening');
+  // Nothing of Experiment 1 leaks into another section's stops.
+  const mine = (i) => i >= sectionStart('exp1') && i < sectionStart('exp1') + SECTIONS.exp1.length;
+  for (let i = 0; i < deck.stops.length; i++) {
+    if (mine(i) || !['cell', 'dish'].includes(deck.stops[i].scene)) continue;
+    const leaked = await shownAt(t, i, deck.stops[i].scene, deck.stops[i].scene === 'cell' ? cellE1 : dishE1);
+    check(!leaked.length, 'stop ' + (i + 1) + ' (' + deck.stops[i].name + ') shows Experiment 1\'s ' + leaked.join(', '));
+  }
+  await t.browser.close();
+  // The data: the paper's own panels, uncropped, beside the two cells and never on them.
+  const FIGS = { 'Human flux': ['fig_human_flux'], 'Mouse flux': ['fig_human_flux', 'fig_mouse_flux'] };
+  for (const [name, keys] of Object.entries(FIGS)) {
+    const imgs = (deck.stops[stopIdx(name)].overlay || []).filter((it) => it.type === 'image');
+    check(isDeepStrictEqual(imgs.map((it) => it.src), keys.map((k) => asset(k).src)), name + ' shows ' + keys.join(', '));
+    check(imgs.every((it) => it.fit === 'contain'), name + ': every figure is fit: contain, so none is cropped');
+  }
+  await figuresClear(Object.keys(FIGS), 'nk-e1-');
+}
+
 // ---- Experiment 3: the chain, link by link, as the engine sees it (visFor), and its figure stops ----
 if (!section || section === 'exp3') {
   const idx = (name) => { const i = deck.stops.findIndex((s) => s.name === name); check(i >= 0, 'no stop named ' + name); return i; };
@@ -123,7 +229,7 @@ if (!section || section === 'exp3') {
   check(await vis(cut2, 'plerix') && await vis(cut2, 'c-cxcr4') && !(await vis(cut2, 'c-cxcr4-bound')), 'at cut 2 Plerixafor shows and CXCR4 is unbound');
   // Experiment 3's pieces stay out of Experiment 1: everything the cell hides in its own look stays hidden there.
   const names = Object.keys(SECTIONS), start = (k) => names.slice(0, names.indexOf(k)).reduce((n, j) => n + SECTIONS[j].length, 0);
-  const layer = scenes.cell.objects.filter((o) => o.states && o.states[0] && o.states[0].hidden).map((o) => o.id);
+  const layer = scenes.cell.objects.filter((o) => o.states && o.states[0] && o.states[0].hidden && !E1.test(o.id)).map((o) => o.id);
   check(layer.length > 10, 'the cell keeps its Experiment 3 pieces hidden in its own look (found ' + layer.length + ')');
   for (let i = start('exp1'); i < start('exp1') + SECTIONS.exp1.length; i++) if (deck.stops[i].scene === 'cell')
     for (const id of layer) check(!(await vis(i, id)), 'stop ' + (i + 1) + ' (Experiment 1) shows ' + id + ', which belongs to Experiment 3');
@@ -135,43 +241,7 @@ if (!section || section === 'exp3') {
     check(isDeepStrictEqual(imgs.map((it) => it.src), keys.map((k) => asset(k).src)), name + ' shows ' + keys.join(', '));
     check(imgs.every((it) => it.fit === 'contain'), name + ': every figure is fit: contain, so none is cropped');
   }
-  for (const [w, h] of [[2560, 1080], [900, 1400]]) {
-    const v = await open({ width: w, height: h, dark: true, reduce: true });
-    await v.settle(600);
-    for (const name of Object.keys(BEATS)) {
-      await v.page.evaluate((k) => window.deck.goTo(k + 1), idx(name));
-      await v.settle(300);
-      await v.page.evaluate(() => new Promise((r) => { let n = 0; const f = () => (++n >= 40 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }));
-      const m = await v.page.evaluate(() => {
-        const { THREE: T, camera } = window.deck, W = innerWidth, H = innerHeight;
-        const panels = [...document.querySelectorAll('#overlay img')].map((el) => el.getBoundingClientRect()).filter((r) => r.width > 0).map((r) => ({ l: r.left, t: r.top, r: r.right, b: r.bottom }));
-        // The cell's screen bounds: every visible mesh of the cell scene, projected.
-        const rec = window.deck.rec('cell'), box = { l: Infinity, t: Infinity, r: -Infinity, b: -Infinity }, v3 = new T.Vector3();
-        camera.updateMatrixWorld();
-        const shown = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
-        rec.group.traverse((o) => {
-          if (!(o.isMesh || o.isSprite) || !shown(o)) return;
-          const b = new T.Box3().setFromObject(o); if (b.isEmpty()) return;
-          for (let c = 0; c < 8; c++) {
-            v3.set(c & 1 ? b.max.x : b.min.x, c & 2 ? b.max.y : b.min.y, c & 4 ? b.max.z : b.min.z).project(camera);
-            const x = (v3.x + 1) / 2 * W, y = (1 - v3.y) / 2 * H;
-            box.l = Math.min(box.l, x); box.r = Math.max(box.r, x); box.t = Math.min(box.t, y); box.b = Math.max(box.b, y);
-          }
-        });
-        return { W, H, panels, box };
-      });
-      const tag = name + ' at ' + w + '×' + h;
-      check(m.panels.length > 0, tag + ': no figure panel on screen');
-      for (const p of m.panels) {
-        check(p.l >= 0 && p.t >= 0 && p.r <= m.W + 0.5 && p.b <= m.H + 0.5, tag + ': a figure runs off the screen ' + JSON.stringify(p));
-        // A tall window gets no view shift (the engine centres the subject), so there the figures may cover the cell.
-        const hit = p.l < m.box.r && p.r > m.box.l && p.t < m.box.b && p.b > m.box.t;
-        if (w > h) check(!hit, tag + ': a figure ' + JSON.stringify(p) + ' overlaps the cell ' + JSON.stringify(m.box));
-      }
-      await v.shot('nk-e3-' + w + 'x' + h + '-' + name.slice(0, 6).replace(/\W/g, ''));
-    }
-    await v.browser.close();
-  }
+  await figuresClear(Object.keys(BEATS), 'nk-e3-');
 }
 
 // ---- the finale: back to the tissue, then into the assembled mechanism ----

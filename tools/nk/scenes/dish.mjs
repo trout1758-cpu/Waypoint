@@ -27,13 +27,29 @@ function secreted() {
   ];
 }
 
+// Experiment 1's paired design: each patient gives a normal and a tumour sample, so the wells get names and an arc
+// pairs them. Hidden in the dish's own look; "Two wells" shows them.
+const e1 = { states: { 0: { hidden: true } }, appear: { style: 'fade' }, exit: 'fade', hideInside: true };
+export const E1_DISH = ['e1-well-normal', 'e1-well-tumor', 'e1-pair', 'e1-l-pair'];
+function pairing() {
+  return [
+    { ...sceneLabel('e1-well-normal', 'Normal', [WELL.left[0], 0.2, 1.3], { size: 0.2 }), ...e1 },
+    { ...sceneLabel('e1-well-tumor', 'Tumor', [WELL.right[0], 0.2, 1.3], { size: 0.2 }), ...e1 },
+    { id: 'e1-pair', type: 'arrow', name: 'same patient', to: [WELL.right[0] - WELL.left[0], 0, 0], bend: 0.28, head: 0, width: 0.03, color: '#D5DEE4',
+      position: [WELL.left[0], 1.0, 0], rotation: [0, 0, 0], scale: [1, 1, 1], ...e1, appear: { style: 'draw' }, exit: 'draw' },
+    { ...sceneLabel('e1-l-pair', 'same patient', [0, 1.62, 0], { size: 0.16 }), ...e1 },
+  ];
+}
+
 export default function dish() {
   return { id: 'dish', label: 'The dish', radius: 3, place: { x: 80, z: 0, yaw: 0 }, objects: [
     ...model('well-l', 'culture_well', { position: WELL.left, height: 0.8, size: [2.2, 0.8, 2.2], props: { hideInside: true } }),
     ...model('well-r', 'culture_well', { position: WELL.right, height: 0.8, size: [2.2, 0.8, 2.2], props: { hideInside: true } }),
     ...model('nk-l', 'nk_cell_stylized', { position: [-1.35, 0.35, 0], height: 0.45, tint: COLORS.nk, name: 'NK cell (left well)', props: { hideInside: true } }),
     ...model('nk-r', 'nk_cell_stylized', { position: [1.35, 0.35, 0], height: 0.45, tint: COLORS.nk, name: 'NK cell (right well)', props: { hideInside: true } }),
-    ...model('pc3', 'pc3_cancer_cell', { position: [1.95, 0.3, 0.55], height: 0.5, size: [0.5, 0.5, 0.5], labelSize: 0.16, props: { hideInside: true } }),
+    ...model('pc3', 'pc3_cancer_cell', { position: [1.95, 0.3, 0.55], rotation: [0, -30, 0], height: 0.3, size: [0.75, 0.3, 0.75], labelSize: 0.16, name: 'PC3 cancer cell', props: { hideInside: true } }),
+    ...model('pc3-2', 'pc3_cancer_cell', { position: [0.8, 0.3, -0.5], rotation: [0, 70, 0], height: 0.26, size: [0.65, 0.26, 0.65], labelSize: 0.16, name: 'PC3 cancer cell', props: { hideInside: true } }),
     ...secreted(),
+    ...pairing(),
   ] };
 }
