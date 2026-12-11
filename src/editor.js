@@ -202,6 +202,8 @@ export async function open(api, env) {
   const leftBar = h('div', { class: 'rowbar' }), leftList = h('div', { class: 'list' });
   const left = h('div', { class: 'ed-left' }, h('div', { class: 'tabs', role: 'tablist' }, tabStops, tabScenes), leftBar, leftList);
   const right = h('div', { class: 'ed-right' });
+  let rightStale = false;   // a redraw waiting for the cursor to leave the panel (renderRightSoon)
+  right.addEventListener('focusout', (e) => { if (rightStale && !right.contains(e.relatedTarget)) renderRight(); });
   let surroundings = true, snapOn = false;
   function toggleSnap() { snapOn = !snapOn; tc.setTranslationSnap(snapOn ? 0.1 : null); tc.setRotationSnap(snapOn ? 15 * DEG : null); tc.setScaleSnap(snapOn ? 0.1 : null); refreshTools(); }
   // Keep the scene tool row's pressed buttons in step without rebuilding the whole panel.
@@ -460,7 +462,7 @@ export async function open(api, env) {
     mounted: (rec) => {
       if ((sel.kind === 'object' && sel.scene === rec.id) || (sel.kind === 'scene' && sel.handles && sceneDef(sel.scene) && sceneDef(sel.scene).parent === rec.id)) attachGizmo();
       drawMarkers();
-      if (sel.kind === 'object' && sel.scene === rec.id) renderRight();
+      if (sel.kind === 'object' && sel.scene === rec.id) renderRightSoon();
     },
     rendered: () => { if (boxHelper && tcTarget) boxHelper.update(); if (snapWanted >= 0) { if (tc.visible || markers.some((m) => m.visible) || (boxHelper && boxHelper.visible)) { hideMarks(true); api.render(); } else snapNow(); } },
     landed: (i) => { drawMarkers(); refreshTools(); if (sel.kind === 'stop' && sel.stop === i && !(thumbs.get(i) && thumbs.get(i).key === stopKey(i))) wantSnap(i); },
@@ -587,14 +589,21 @@ export async function open(api, env) {
   }
 
   /* ---------- right: inspector ---------- */
-  // Field helpers. Typing applies live; undo records once per field change.
-  function input(type, value, onLive, onDone, extra = {}) {
+  // Field helpers. What you type applies when you press Enter or leave the box (in a multi-line box Shift+Enter starts
+  // a new line), not on every key: each key rebuilt the scene, and the rebuilt panel lost the box you were typing in.
+  // Undo records one step per change.
+  function input(type, value, onApply, onDone, extra = {}) {
     const el = h(type === 'textarea' ? 'textarea' : 'input', Object.assign(type === 'textarea' ? {} : { type }, extra));
     el.value = value ?? '';
-    el.addEventListener('focus', () => begin());
-    el.addEventListener('input', () => onLive(el.value, el));
-    el.addEventListener('change', () => { if (onDone) onDone(el.value, el); end(); });
-    el.addEventListener('blur', () => end());
+    let last = el.value;
+    el.addEventListener('focus', () => { last = el.value; });
+    const apply = () => {
+      if (el.value === last) return;
+      last = el.value;
+      begin(); onApply(el.value, el); if (onDone) onDone(el.value, el); end();
+    };
+    el.addEventListener('change', apply);
+    if (type === 'textarea') el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); apply(); } });
     return el;
   }
   const field = (label, control, hint) => h('label', { class: 'f' }, h('span', {}, label), control, hint ? h('small', { class: 'sub', text: hint }) : null);
@@ -639,7 +648,21 @@ export async function open(api, env) {
     color: (label, get, set, allowNone) => colorField(label, () => get() || '#13233A', (v) => { set(v); els.refresh(); }, { apply: { light: true } }),
     btn,
   };
+  // Redraw the right panel, but not while a box in it has the cursor (typing, or a colour picker open): redrawing would
+  // take the box away. Then it redraws when the cursor leaves the panel. It waits a moment first: Tab out of a box
+  // reports the change before the next box has the cursor, and redrawing then would throw that next box away.
+  let soon = 0;
+  function renderRightSoon() {
+    if (soon) return;
+    soon = setTimeout(() => {
+      soon = 0;
+      const a = document.activeElement;
+      if (a && right.contains(a) && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && /^(text|number|color|search)$/.test(a.type)))) { rightStale = true; return; }
+      renderRight();
+    });
+  }
   function renderRight() {
+    rightStale = false;
     const key = JSON.stringify([sel.kind, sel.stop, sel.scene, sel.obj]);
     if (key !== shownSel) { right.scrollTop = 0; shownSel = key; }
     right.replaceChildren();
@@ -928,7 +951,7 @@ export async function open(api, env) {
         numField('Thickness', () => o.height ?? 0.18, (v) => { o.height = Math.max(0.01, v); }, { step: 0.02, apply: rebuild }),
         checkField('Raise the first slice', () => !!o.lift, (v) => { if (v) o.lift = true; else delete o.lift; }, { apply: rebuild }));
     } else if (t === 'sign') {
-      put(textField('Text (new line = new line)', () => o.text || '', (v) => { o.text = v; }, { multiline: true, apply: rebuild }),
+      put(textField('Text (Shift+Enter for a new line)', () => o.text || '', (v) => { o.text = v; }, { multiline: true, apply: rebuild }),
         numField('Letter height', () => o.size ?? 0.3, (v) => { o.size = Math.max(0.02, v); }, { step: 0.05, apply: rebuild }),
         h('div', { class: 'two' },
           selectField('Font', [['display', 'Headline'], ['mono', 'Typewriter']], () => o.font || 'display', (v) => { o.font = v; }, { apply: rebuild }),
