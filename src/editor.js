@@ -1695,6 +1695,7 @@ export async function open(api, env) {
     const menu = h('div', { class: 'menu', role: 'menu' },
       h('div', { class: 'g' }, 'This presentation'),
       item('Save a copy to this computer', exportFile), item('Open a saved copy…', importDeck),
+      env.runtime ? null : item('Export presentation (one file to present from)', exportPresentation),
       h('div', { class: 'g' }, 'Preview'),
       h('label', { class: 'mcheck' }, h('input', { type: 'checkbox', checked: statsPref(), onchange: (e) => { statsPref(e.target.checked); } }), h('span', { text: 'Show stats while previewing' })),
       h('div', { class: 'g' }, 'Start again'),
@@ -1713,6 +1714,18 @@ export async function open(api, env) {
     const name = (deck.name || 'presentation').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-').toLowerCase() || 'presentation';
     if (downloads) { try { await downloads.save({ filename: name + '.json', data: json }); return; } catch (err) { if (err && err.code === 'declined') return; } }
     modal('Your presentation as text', 'Copy all of this and keep it as a .json file. “Open a saved copy” brings it back.', json, null);
+  }
+  // One HTML file with everything inside, to present from (offline, from a USB stick). The local server makes it
+  // (tools/export.mjs) from the deck as it is on screen, so unsaved changes are in it.
+  async function exportPresentation() {
+    await ready;
+    api.toast('Making the presentation file…', 60000);
+    try {
+      const res = await fetch('/__local/export', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(deck) });
+      const r = await res.json().catch(() => ({ error: 'The app did not answer (' + res.status + ').' }));
+      if (!res.ok) throw new Error(r.error || res.status);
+      api.toast('Saved ' + r.path + ' (' + r.mb + ' MB). Open it in Chrome or Edge to present.', 12000);
+    } catch (err) { api.toast('Could not export: ' + ((err && err.message) || err), 12000); }
   }
   function importDeck() {
     const file = h('input', { type: 'file', accept: '.json,application/json' });
@@ -1808,6 +1821,7 @@ export async function open(api, env) {
     [['auto', 'Follow the device'], ['light', 'Light'], ['dark', 'Dark']].forEach(([m, l]) => add('Theme: ' + l, 'Theme', () => commit(() => { deck.theme = Object.assign({}, deck.theme, { mode: m }); }, { light: true })));
     api.FONT_PAIRS.forEach((f) => add('Font: ' + FONT_LABEL[f], 'Theme', () => commit(() => { deck.theme = Object.assign({}, deck.theme, { font: f }); }, { light: true })));
     add('Save a copy to this computer', 'File', exportFile); add('Open a saved copy…', 'File', importDeck);
+    if (!env.runtime) add('Export presentation', 'File', exportPresentation);
     deck.stops.forEach((s2, k) => add('Go to stop ' + (k + 1) + ' · ' + (s2.title || (s2.overview ? 'Overview' : labelOf(s2.scene))), 'Go', () => selectStop(k)));
     deck.scenes.forEach((sc) => add('Open scene ' + labelOf(sc.id), 'Go', () => selectScene(sc.id)));
     deck.scenes.forEach((sc) => (sc.objects || []).forEach((o, k) => add('Select ' + (o.name || o.type) + ' in ' + labelOf(sc.id), 'Go', () => selectObject(sc.id, k))));

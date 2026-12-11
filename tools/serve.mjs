@@ -2,7 +2,8 @@
 //
 // Serves dist/, rebuilds when src/ changes and reloads the page, and stands in for the
 // artifact services the page uses inside Claude (window.claude): the deck is saved to
-// decks/main.json, uploaded pictures/models/sounds go to assets/. No dependencies.
+// decks/main.json, uploaded pictures/models/sounds go to assets/. File → Export presentation posts the deck to
+// /__local/export, which writes one HTML file to exports/ (tools/export.mjs, loaded only when asked).
 import http from 'node:http';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync, watch, createReadStream } from 'node:fs';
 import { join, dirname, extname, resolve, sep } from 'node:path';
@@ -86,6 +87,15 @@ const server = http.createServer(async (req, res) => {
       idx[id] = { type: url.searchParams.get('type') || 'application/octet-stream', size: body.length, added: new Date().toISOString() };
       writeFileSync(ASSET_INDEX, JSON.stringify(idx, null, 2) + '\n');
       return send(res, 200, { id, sizeBytes: body.length });
+    }
+    if (path === '/__local/export' && req.method === 'POST') {
+      const deck = JSON.parse((await readBody(req)).toString('utf8'));
+      try {
+        const { exportDeck } = await import('./export.mjs');
+        const r = await exportDeck({ deck });
+        console.log('exported ' + r.outPath);
+        return send(res, 200, { path: resolve(r.outPath), mb: +(r.bytes / 1048576).toFixed(1), seconds: +(r.ms / 1000).toFixed(1) });
+      } catch (err) { return send(res, 400, { error: err.message }); }
     }
     if (path.startsWith('/_blob/')) {
       const id = path.slice(7), file = /^[0-9a-f]{32}$/.test(id) ? join(ASSETS, id) : null;
