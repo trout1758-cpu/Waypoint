@@ -280,5 +280,10 @@ screen together. Each material must be cloned before tinting. A regression test 
    needs a duplicate object, because `tweaks[id].style` doesn't cover it.
 4. **A scene-local scale cheat.** Diagram-scale layout is done by hand here. A per-object "display
    scale" separate from true scale would make schematic scenes much faster to lay out.
+5. **Tablet: the opening sync can drop text you are typing.** About 1.5 s after the app opens it checks
+   GitHub. If a newer deck is waiting and nothing on the tablet counts as edited yet, it fetches that deck and
+   reloads, and text typed into a box but not yet applied (that happens on Enter or on leaving the box) is lost.
+   Fix: apply the box that has the cursor before deciding, so the sync asks instead of reloading. Found
+   2026-12-11, when `test/android.mjs` raced it.
 
-None of the four block the deck.
+None of these block the deck.
