@@ -27,3 +27,32 @@ for (const m of String(deckFile).matchAll(/\/_blob\/([0-9a-f]{32})/g)) used.add(
 for (const id of used) if (/^[0-9a-f]{32}$/.test(id) && existsSync(at('./assets/' + id))) cpSync(at('./assets/' + id), at('./dist/_blob/' + id));
 
 if (!process.env.QUIET) console.log('built dist/  index.html', (html.length / 1024).toFixed(1) + ' KB · waypoint.js', (engine.length / 1024).toFixed(1) + ' KB');
+
+// `node build.mjs android`: dist-android/, the web part of the Android app (see android/ and src/android.js).
+// The same page plus src/android.js (on-device storage and GitHub sync), and three.js copied in, so it runs offline:
+// only the three.js add-on files the code imports, followed through their own imports.
+if (process.argv.includes('android')) {
+  const { rmSync, readdirSync } = await import('node:fs');
+  const { dirname, join, normalize } = await import('node:path');
+  const out = at('./dist-android/'), three = at('./node_modules/three/');
+  rmSync(out, { recursive: true, force: true });
+  cpSync(at('./dist/'), out, { recursive: true });
+  const need = new Set(['build/three.module.min.js']);
+  for (const f of readdirSync(at('./src/'))) for (const m of readFileSync(at('./src/' + f), 'utf8').matchAll(/three\/addons\/([\w/.-]+\.js)/g)) need.add('examples/jsm/' + m[1]);
+  const todo = [...need];
+  while (todo.length) {
+    const p = todo.pop();
+    if (!p.startsWith('examples/')) continue;
+    for (const m of readFileSync(new URL(p, three), 'utf8').matchAll(/(?:from|import)\s*\(?\s*['"](\.{1,2}\/[^'"]+)['"]/g)) {
+      const q = normalize(join(dirname(p), m[1])).replace(/\\/g, '/');
+      if (!need.has(q)) { need.add(q); todo.push(q); }
+    }
+  }
+  for (const p of need) { mkdirSync(new URL('three/' + dirname(p) + '/', out), { recursive: true }); cpSync(new URL(p, three), new URL('three/' + p, out)); }
+  const page = readFileSync(new URL('index.html', out), 'utf8')
+    .replace(/https:\/\/cdn\.jsdelivr\.net\/npm\/three@[\d.]+\//g, './three/')
+    .replace('initial-scale=1,', 'initial-scale=1, maximum-scale=1, user-scalable=no,')          // pinches belong to the editor, not page zoom
+    .replace('<head>', '<head>\n<script>\n' + r('android.js') + '\n</script>');
+  writeFileSync(new URL('index.html', out), page);
+  if (!process.env.QUIET) console.log('built dist-android/  three.js files', need.size);
+}

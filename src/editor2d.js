@@ -21,6 +21,12 @@ const CSS2D = `
 .ov-ui [data-h="rot"] { border-radius: 50%; cursor: grab; }
 .ov-ui .stem { position: absolute; left: 50%; top: -24px; width: 1px; height: 24px; background: #2B7BD8; }
 .ov-ui [data-h="p1"], .ov-ui [data-h="p2"] { border-radius: 50%; width: 13px; height: 13px; margin: -7.5px 0 0 -7.5px; cursor: crosshair; }
+/* Touch and pen: drags stay with the editor (no scrolling), and handles are bigger and easier to hit than they look. */
+#stage.editing.el-edit #overlay .ov-el, .ov-ui [data-h] { touch-action: none; }
+@media (any-pointer: coarse) {
+  .ov-ui [data-h] { width: 15px; height: 15px; margin: -8.5px 0 0 -8.5px; }
+  .ov-ui [data-h]::before { content: ""; position: absolute; inset: -10px; border-radius: 50%; }
+}
 .ov-ui .guide { position: absolute; background: #E0368C; }
 .ov-ui .guide.v { top: 0; bottom: 0; width: 1px; } .ov-ui .guide.h { left: 0; right: 0; height: 1px; }
 .ov-ui .tag { position: absolute; transform: translate(-50%, 8px); padding: 2px 6px; border-radius: 5px; background: #13233A; color: #fff; font: 500 11px/1.3 var(--font-mono); white-space: nowrap; }
@@ -136,12 +142,13 @@ function make2D(ctx) {
     const hd = e.target.closest('[data-h]');
     const hitEl = e.target.closest('.ov-el');
     if (!hd && !hitEl) return;
-    const id = hitEl ? hitEl.dataset.id : null;
+    // (On a small item a handle can cover it; a press on a handle counts as a press on the selected item.)
+    const id = hitEl ? hitEl.dataset.id : hd && sel1() ? sel1().id : null;
     // A second press on the same text within a moment starts typing.
     const now = performance.now();
-    if (id && lastDown && lastDown.id === id && now - lastDown.t < 450 && Math.hypot(e.clientX - lastDown.x, e.clientY - lastDown.y) < 6) {
+    if (id && lastDown && lastDown.id === id && now - lastDown.t < 450 && Math.hypot(e.clientX - lastDown.x, e.clientY - lastDown.y) < (e.pointerType === 'mouse' ? 6 : 18)) {
       lastDown = null; e.preventDefault(); e.stopPropagation();
-      if (Overlay.hasText(hitEl.dataset.type)) startText(id, null, e);
+      if (Overlay.hasText((byId(id) || {}).type)) startText(id, null, e);
       return;
     }
     lastDown = id ? { id, t: now, x: e.clientX, y: e.clientY } : null;
