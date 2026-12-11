@@ -1,6 +1,7 @@
 // File → Export presentation: the editor sends the deck on screen to the local server, which writes one HTML file to
 // exports/. Uses its own deck name, and removes the files it made, so a real export in exports/ is never touched.
-// Starts the real local server (tools/serve.mjs) on a free port; the editor page itself comes from the test harness.
+// Starts the real local server (tools/serve.mjs) on a free port; the editor page comes from the test harness, dressed as
+// the desktop app's page (which is where the menu item must show).
 import { existsSync, statSync, rmSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { open, check, errorsOf } from './lib.mjs';
@@ -31,7 +32,12 @@ try {
   }
 
   // ---- the editor's menu
-  const t = await open({ hash: '#edit', before: (page) => page.route('**/__local/export', async (r) => r.fulfill({ response: await r.fetch({ url: 'http://127.0.0.1:' + port + '/__local/export' }) })) });
+  // The page looks like the desktop app's: the local server's window.claude stand-in (local: true), with editing allowed
+  // but no saving service, so this check can never write decks/main.json.
+  const t = await open({ hash: '#edit', before: async (page) => {
+    await page.addInitScript(() => { window.claude = { local: true, use: (n) => Promise.resolve(n === 'user' ? { canEdit: () => Promise.resolve(true) } : null) }; });
+    await page.route('**/__local/export', async (r) => r.fulfill({ response: await r.fetch({ url: 'http://127.0.0.1:' + port + '/__local/export' }) }));
+  } });
   const P = t.page;
   await P.click('#btnEdit').catch(() => {});
   await P.waitForSelector('#ed .ed-left .item', { timeout: 20000 });

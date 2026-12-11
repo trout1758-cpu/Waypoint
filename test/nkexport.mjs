@@ -49,11 +49,11 @@ async function walk(t, label) {
     const empty = await modelsIn(t);
     check(!empty.length, label + ': at stop ' + (i + 1) + ' these models never arrived: ' + empty.join(', '));
     await frames(t, 30);   // a stop's sideways offset eases in over a few frames
-    await t.page.waitForTimeout(1100);   // the engine's fps reading updates every half second
+    await t.page.waitForTimeout(1100);   // let the stop settle before the screenshot
     const s = await t.state();
     check(s.stop === i, label + ': did not arrive at stop ' + (i + 1));
     const png = await t.page.screenshot(label === 'export' ? { path: root + 'test/out/nkx-' + String(i + 1).padStart(2, '0') + '.png' } : {});
-    rows.push({ fps: s.fps, tris: s.triangles, calls: s.calls, png: png.toString('base64') });
+    rows.push({ tris: s.triangles, calls: s.calls, png: png.toString('base64') });
   }
   return rows;
 }
@@ -83,9 +83,11 @@ const diffs = await pv.page.evaluate(async (pairs) => {
   return out;
 }, preview.map((p, i) => [p.png, exported[i].png]));
 
-console.log('stop  name                                   triangles  fps preview  fps export  differs');
+// No speed column: the checks draw on the processor and Waypoint draws only when something moves, so a frame count
+// here says nothing about speed on a real graphics card. Measure that by opening the export on the machine itself.
+console.log('stop  name                                   triangles  differs');
 deck.stops.forEach((st, i) => {
-  console.log(String(i + 1).padStart(4), ' ', (st.name || '').slice(0, 36).padEnd(36), String(exported[i].tris).padStart(10), String(preview[i].fps).padStart(12), String(exported[i].fps).padStart(11), diffs[i].toFixed(2).padStart(9));
+  console.log(String(i + 1).padStart(4), ' ', (st.name || '').slice(0, 36).padEnd(36), String(exported[i].tris).padStart(10), diffs[i].toFixed(2).padStart(9));
   check(diffs[i] < 4, 'stop ' + (i + 1) + ' (' + st.name + ') looks different in the export: mean difference ' + diffs[i].toFixed(2) + ' of 255');
 });
 console.log('preview: ' + errorsOf(pv));

@@ -1695,7 +1695,7 @@ export async function open(api, env) {
     const menu = h('div', { class: 'menu', role: 'menu' },
       h('div', { class: 'g' }, 'This presentation'),
       item('Save a copy to this computer', exportFile), item('Open a saved copy…', importDeck),
-      env.runtime ? null : item('Export presentation (one file to present from)', exportPresentation),
+      window.claude && window.claude.local ? item('Export presentation (one file to present from)', exportPresentation) : null,   // only the local server can export
       h('div', { class: 'g' }, 'Preview'),
       h('label', { class: 'mcheck' }, h('input', { type: 'checkbox', checked: statsPref(), onchange: (e) => { statsPref(e.target.checked); } }), h('span', { text: 'Show stats while previewing' })),
       h('div', { class: 'g' }, 'Start again'),
@@ -1821,7 +1821,7 @@ export async function open(api, env) {
     [['auto', 'Follow the device'], ['light', 'Light'], ['dark', 'Dark']].forEach(([m, l]) => add('Theme: ' + l, 'Theme', () => commit(() => { deck.theme = Object.assign({}, deck.theme, { mode: m }); }, { light: true })));
     api.FONT_PAIRS.forEach((f) => add('Font: ' + FONT_LABEL[f], 'Theme', () => commit(() => { deck.theme = Object.assign({}, deck.theme, { font: f }); }, { light: true })));
     add('Save a copy to this computer', 'File', exportFile); add('Open a saved copy…', 'File', importDeck);
-    if (!env.runtime) add('Export presentation', 'File', exportPresentation);
+    if (window.claude && window.claude.local) add('Export presentation', 'File', exportPresentation);
     deck.stops.forEach((s2, k) => add('Go to stop ' + (k + 1) + ' · ' + (s2.title || (s2.overview ? 'Overview' : labelOf(s2.scene))), 'Go', () => selectStop(k)));
     deck.scenes.forEach((sc) => add('Open scene ' + labelOf(sc.id), 'Go', () => selectScene(sc.id)));
     deck.scenes.forEach((sc) => (sc.objects || []).forEach((o, k) => add('Select ' + (o.name || o.type) + ' in ' + labelOf(sc.id), 'Go', () => selectObject(sc.id, k))));
