@@ -67,7 +67,7 @@
         const id = hex();
         await writeBase64('assets/' + id, await blobToBase64(blob));
         const idx = await readJSON(INDEX, {});
-        idx[id] = { type: (o && o.type) || blob.type || 'application/octet-stream', size: blob.size, added: new Date().toISOString() };
+        idx[id] = { type: (o && o.type) || blob.type || 'application/octet-stream', size: blob.size, added: new Date().toISOString(), here: true };
         await writeJSON(INDEX, idx);
         await changed();
         return { id, sizeBytes: blob.size };
@@ -110,31 +110,35 @@
   const isAsset = (p) => /^assets\/[0-9a-f]{32}$/.test(p);
 
   // Fetch what is new on GitHub. Returns 'conflict' when both sides changed the deck.
+  // Only the files the deck mentions come down (old uploads it no longer uses stay on GitHub). Each one is noted in the
+  // index as it arrives, so a download that is cut off carries on where it stopped, and a new deck replaces the
+  // tablet's only once all of its files are here.
   async function pull(R) {
     await loadState();
-    let reload = false;
     const deckSha = R.files[DECK];
+    let incoming = null;
     if (deckSha && deckSha !== state.deckSha) {
-      const local = await readText(DECK);
-      if (state.dirty && local) return 'conflict';
-      await writeText(DECK, b64ToText(await blobB64(deckSha)));
-      state.deckSha = deckSha; reload = true;
+      if (state.dirty && await readText(DECK)) return 'conflict';
+      incoming = b64ToText(await blobB64(deckSha));
     }
+    const text = incoming || (await readText(DECK)) || '';
     const idx = await readJSON(INDEX, {});
-    let idxChanged = false;
-    if (R.files[INDEX]) {
-      try { const theirs = JSON.parse(b64ToText(await blobB64(R.files[INDEX]))); for (const k in theirs) if (!idx[k]) { idx[k] = theirs[k]; idxChanged = true; } } catch (err) { /* not JSON: ignore */ }
+    const need = Object.keys(R.files).filter(isAsset).map((p) => p.slice(7)).filter((id) => text.includes(id) && !(idx[id] && idx[id].here));
+    if (need.length) {
+      let theirs = {};
+      if (R.files[INDEX]) { try { theirs = JSON.parse(b64ToText(await blobB64(R.files[INDEX]))); } catch (err) { /* not JSON: ignore */ } }
+      for (let k = 0; k < need.length; k++) {
+        toast('Getting the deck’s pictures and models from GitHub: ' + (k + 1) + ' of ' + need.length + '…', 120000);
+        await writeBase64('assets/' + need[k], await blobB64(R.files['assets/' + need[k]]));
+        idx[need[k]] = Object.assign({ type: 'application/octet-stream' }, theirs[need[k]], idx[need[k]], { here: true });
+        await writeJSON(INDEX, idx);
+      }
+      if (incoming === null) toast('Got the deck’s pictures and models from GitHub.');
     }
-    for (const p of Object.keys(R.files).filter(isAsset)) {
-      const id = p.slice(7);
-      if (idx[id] && idx[id].here) continue;
-      await writeBase64(p, await blobB64(R.files[p]));
-      idx[id] = Object.assign({ type: 'application/octet-stream' }, idx[id], { here: true }); idxChanged = true;
-    }
-    if (idxChanged) await writeJSON(INDEX, idx);
+    if (incoming !== null) { await writeText(DECK, incoming); state.deckSha = deckSha; }
     if (!state.dirty) state.head = R.head;
     await saveState();
-    return reload ? 'reload' : 'ok';
+    return incoming !== null ? 'reload' : 'ok';
   }
 
   // Send the tablet's deck and new uploads to GitHub as one commit. force: keep the tablet's deck even if GitHub's changed.

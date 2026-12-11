@@ -21,12 +21,14 @@ function commitFiles(changes, message) {                 // what a push from the
   refs.main = putCommit(putTree(files), [refs.main], message);
 }
 const demo = JSON.parse(readFileSync(new URL('../decks/demo.json', import.meta.url)));
-const fromComputer = Object.assign({}, demo, { title: 'Made on the computer' });
 const cube = readFileSync(new URL('./fixtures/cube.obj', import.meta.url));
 const cubeId = 'c'.repeat(32);
+// The deck lists its upload, as a real one does: the tablet fetches only the files its deck mentions.
+const fromComputer = Object.assign({}, demo, { title: 'Made on the computer', assets: [{ id: cubeId, name: 'cube.obj', size: cube.length }] });
 refs.main = putCommit(putTree({ 'README.md': putBlob(Buffer.from('# Waypoint\n')) }), [], 'start');
 commitFiles({ 'decks/main.json': JSON.stringify(fromComputer, null, 2) + '\n', ['assets/' + cubeId]: cube, 'assets/index.json': JSON.stringify({ [cubeId]: { type: 'text/plain', size: cube.length } }, null, 2) }, 'from the computer');
-let calls = 0;
+let calls = 0, cutNext = '', onCut = () => {};
+const gets = {};                                       // blob sha → times the tablet downloaded it
 async function github(route) {
   const req = route.request(), url = new URL(req.url()), cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,POST,PATCH,OPTIONS' };
   if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
@@ -39,6 +41,8 @@ async function github(route) {
   if (kind === 'ref' && req.method() === 'GET') return refs[id.replace('heads/', '')] ? json(200, { object: { sha: refs[id.replace('heads/', '')] } }) : json(404, {});
   if (kind === 'commits' && req.method() === 'GET') return json(200, { sha: id, tree: { sha: commits.get(id).tree } });
   if (kind === 'trees' && req.method() === 'GET') return json(200, { sha: id, tree: Object.entries(trees.get(id)).map(([path, s]) => ({ path, type: 'blob', sha: s })), truncated: false });
+  if (kind === 'blobs' && req.method() === 'GET' && id === cutNext) { cutNext = ''; onCut(); return route.abort('connectionreset'); }
+  if (kind === 'blobs' && req.method() === 'GET') gets[id] = (gets[id] || 0) + 1;
   if (kind === 'blobs' && req.method() === 'GET') return json(200, { sha: id, encoding: 'base64', content: blobs.get(id).toString('base64').replace(/(.{60})/g, '$1\n') });
   if (kind === 'blobs' && req.method() === 'POST') return json(201, { sha: putBlob(Buffer.from(body.content, body.encoding === 'base64' ? 'base64' : 'utf8')) });
   if (kind === 'trees' && req.method() === 'POST') { const files = Object.assign({}, trees.get(body.base_tree)); for (const e of body.tree) files[e.path] = e.sha; return json(201, { sha: putTree(files) }); }
@@ -52,7 +56,7 @@ async function github(route) {
 }
 
 /* ---------- the tablet's storage ---------- */
-const disk = new Map();
+const disk = new Map(), toasts = [];
 async function tablet(o) {
   return open(Object.assign({ width: 1138, height: 712, dist: 'dist-android/', reduce: true, before: async (page) => {
     await page.exposeFunction('__fs', (op, path, data, enc) => {
@@ -61,9 +65,11 @@ async function tablet(o) {
       disk.set(path, op === 'append' && disk.has(path) ? Buffer.concat([disk.get(path), buf]) : buf);
       return true;
     });
+    await page.exposeFunction('__toast', (text) => { if (text) toasts.push(text); });
     await page.route('https://api.github.com/**', github);
     await page.route('https://deck.test/_blob/*', (r) => { const id = r.request().url().split('/').pop(), b = disk.get('waypoint/assets/' + id); r.fulfill(b ? { body: b } : { status: 404, body: '' }); });
     await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => { const el = document.getElementById('toast'); if (el) new MutationObserver(() => window.__toast(el.textContent)).observe(el, { childList: true, characterData: true, subtree: true }); });
       window.WAYPOINT_FAKE_FS = {
         readFile: async (o) => ({ data: await window.__fs('read', o.path, null, o.encoding) }),
         writeFile: async (o) => { await window.__fs('write', o.path, o.data, o.encoding); return {}; },
@@ -169,5 +175,48 @@ const won = JSON.parse(fileText('decks/main.json'));
 console.log('after keeping the tablet’s:', won.stops[3].name, '| on top of the computer’s commit:', commits.get(refs.main).parents[0] === head0);
 check(won.stops[3].name === 'Tablet wins' && commits.get(refs.main).parents[0] === head0, 'keeping the tablet’s version did not send it on top of GitHub’s');
 console.log('GitHub calls', calls);
+console.log(errorsOf(t));
+await t.browser.close();
+
+// 6. A fresh tablet whose first download is cut off. The deck mentions three files; GitHub also holds two old uploads
+// it no longer mentions. Only the deck's files come down, the deck switches only once they are all here, a file that
+// arrived is not fetched again, and the download says how far it has got.
+disk.clear(); toasts.length = 0;
+const used = ['a', 'b', 'd'].map((c) => c.repeat(32)), unused = ['0', '1'].map((c) => c.repeat(32));
+const bytes = (id) => Buffer.from('file ' + id + ' ' + 'x'.repeat(4000));
+const threeFiles = Object.assign({}, demo, { title: 'Uses three files', assets: used.map((id) => ({ id, name: id.slice(0, 4) + '.glb', size: 4000 })) });
+commitFiles(Object.assign({ 'decks/main.json': JSON.stringify(threeFiles, null, 2) + '\n', 'assets/index.json': JSON.stringify(Object.fromEntries([...used, ...unused].map((id) => [id, { type: 'model/gltf-binary', size: 4005 }])), null, 2) },
+  Object.fromEntries([...used, ...unused].map((id) => ['assets/' + id, bytes(id)]))), 'a deck with three files, and two old uploads');
+const shaOf = (id) => filesAt('main')['assets/' + id];
+disk.set('waypoint/github.json', Buffer.from(JSON.stringify({ repo: 'me/Waypoint', branch: 'main', token: 'good-token' })));
+for (const k in gets) delete gets[k];
+cutNext = shaOf(used[1]);
+const cut = new Promise((ok) => { onCut = ok; });
+t = await tablet();                                       // opens, and checks GitHub by itself 1.5 s later
+await Promise.race([cut, new Promise((ok) => setTimeout(ok, 20000))]);
+await P(t).waitForTimeout(1500);
+const deckNow = () => (disk.get('waypoint/decks/main.json') || '').toString();
+const index = () => { try { return JSON.parse(disk.get('waypoint/assets/index.json').toString()); } catch (err) { return {}; } };
+console.log('after the cut: deck switched', deckNow().includes('Uses three files'), '| recorded as here', Object.keys(index()).filter((id) => index()[id].here).map((id) => id.slice(0, 2)).join(' ') || 'none');
+check(cutNext === '', 'the download was never cut (the second of the deck’s files was not fetched)');
+check(!deckNow().includes('Uses three files'), 'the tablet switched to the new deck before its files had arrived');
+check(index()[used[0]] && index()[used[0]].here, 'the file that arrived before the cut is not recorded, so it would be fetched again');
+await t.browser.close();
+const reopened = Date.now();
+t = await tablet();                                       // open the app again: it carries on
+const syncedSince = () => { try { return Date.parse(JSON.parse(disk.get('waypoint/sync.json').toString()).syncedAt) > reopened; } catch (err) { return false; } };
+for (let waited = 0; ; waited += 200) {
+  let title = ''; try { title = await P(t).evaluate(() => window.deck && document.querySelector('#ed .ed-left .item') ? window.deck.deck.title : ''); } catch (err) { /* reloading */ }
+  if (title === 'Uses three files' && syncedSince()) break;
+  if (waited > 30000) { console.log('error: opening the app again did not finish the download and show the new deck'); break; }
+  await new Promise((r) => setTimeout(r, 200));
+}
+const fetched = (id) => gets[shaOf(id)] || 0;
+console.log('downloads: deck’s files', used.map((id) => id.slice(0, 2) + '×' + fetched(id)).join(' '), '| old uploads', unused.map((id) => id.slice(0, 2) + '×' + fetched(id)).join(' '));
+console.log('messages:', toasts.filter((m) => /\d+ of \d+/.test(m)).join(' / ') || 'none about the download');
+check(used.every((id) => disk.has('waypoint/assets/' + id) && disk.get('waypoint/assets/' + id).equals(bytes(id))), 'not all of the deck’s files are on the tablet');
+check(used.every((id) => fetched(id) === 1), 'a file was downloaded more than once (or never)');
+check(unused.every((id) => fetched(id) === 0 && !disk.has('waypoint/assets/' + id)), 'old uploads the deck does not mention were downloaded');
+check(toasts.some((m) => /\d+ of \d+/.test(m)), 'nothing said how far the download had got');
 console.log(errorsOf(t));
 await t.browser.close();
