@@ -1,3 +1,5 @@
 *.bat text eol=crlf
 *.command text eol=lf
 *.sh text eol=lf
+# Uploaded pictures and models: keep their bytes exactly as uploaded (the tablet app syncs them)
+assets/* -text
