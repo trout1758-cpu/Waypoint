@@ -1012,6 +1012,7 @@ export async function open(api, env) {
       h('p', { class: 'sub', text: 'Used whenever a stop brings it in or takes it away. A stop can pick a different way for itself.' }),
       ...linkFields(o, rebuild),
       checkField('Shrink away when the camera dives inside a scene nested here', () => o.hideInside, (v) => { if (v) o.hideInside = true; else delete o.hideInside; }, { apply: rebuild }),
+      checkField('Show only while the camera is inside this scene', () => o.onlyInside, (v) => { if (v) o.onlyInside = true; else delete o.onlyInside; }, { apply: rebuild }),
       h('div', { class: 'acts' }, btn('Duplicate', () => dupObject(id, i)), btn('Delete', () => delObject(id, i), { danger: true })),
     );
   }

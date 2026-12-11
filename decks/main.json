@@ -451,7 +451,8 @@
       1,
       1,
       1
-     ]
+     ],
+     "onlyInside": true
     },
     {
      "id": "m-body",
@@ -588,7 +589,8 @@
       1,
       1,
       1
-     ]
+     ],
+     "onlyInside": true
     },
     {
      "id": "m-tgfbR-bound",
@@ -1104,13 +1106,14 @@
       1,
       1,
       1
-     ]
+     ],
+     "onlyInside": true
     },
     {
      "id": "m-l-tgfbR",
      "type": "text",
-     "name": "TGF-β R",
-     "text": "TGF-β R",
+     "name": "TGF-β Receptor",
+     "text": "TGF-β Receptor",
      "size": 0.16,
      "fill": "rgba(11,15,20,0.78)",
      "color": "#E8EEF2",
@@ -1128,7 +1131,8 @@
       1,
       1,
       1
-     ]
+     ],
+     "onlyInside": true
     },
     {
      "id": "m-l-cxcl12",
@@ -1152,7 +1156,8 @@
       1,
       1,
       1
-     ]
+     ],
+     "onlyInside": true
     },
     {
      "id": "m-l-cxcr4",
@@ -1176,7 +1181,8 @@
       1,
       1,
       1
-     ]
+     ],
+     "onlyInside": true
     },
     {
      "id": "m-l-cebpb",
@@ -1200,7 +1206,8 @@
       1,
       1,
       1
-     ]
+     ],
+     "onlyInside": true
     },
     {
      "id": "m-l-genes",
@@ -1224,7 +1231,8 @@
       1,
       1,
       1
-     ]
+     ],
+     "onlyInside": true
     },
     {
      "id": "m-tgfb-g1",
@@ -3506,7 +3514,8 @@
       1,
       1,
       1
-     ]
+     ],
+     "onlyInside": true
     },
     {
      "id": "c-tgfbR-bound",
@@ -4302,7 +4311,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "c-l-tgfbR",
@@ -4331,7 +4341,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "c-l-cxcl12",
@@ -4360,7 +4371,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "c-l-cxcr4",
@@ -4389,7 +4401,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "c-l-cebpb",
@@ -4418,7 +4431,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "c-l-genes",
@@ -4447,7 +4461,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "c-l-fig6b",
@@ -4476,7 +4491,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "c-l-fig5ij",
@@ -4505,7 +4521,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "c-l-fig5gh",
@@ -4534,7 +4551,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "c-e1-h0",
@@ -4947,7 +4965,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "c-e1-lc3-0-1",
@@ -5503,7 +5522,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "k-body",
@@ -6492,7 +6512,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "c-e1-l-lyso",
@@ -6521,7 +6542,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "c-e1-l-phago",
@@ -6550,7 +6572,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "c-e1-l-block",
@@ -6579,7 +6602,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "e1-l-normal",
@@ -6608,7 +6632,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "e1-l-tumor",
@@ -6637,7 +6662,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "ly",
@@ -6693,7 +6719,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "plerix",
@@ -6749,7 +6776,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "metformin",
@@ -7292,7 +7320,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "e2-l-ampk",
@@ -7321,7 +7350,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "e2-l-bec",
@@ -7350,7 +7380,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "e2-l-phago",
@@ -7379,7 +7410,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "lim-l-nk92",
@@ -7408,7 +7440,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "lim-mito-ok",
@@ -7573,7 +7606,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "lim-l-ok",
@@ -7602,7 +7636,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     },
     {
      "id": "lim-l-dmg",
@@ -7631,7 +7666,8 @@
       "0": {
        "hidden": true
       }
-     }
+     },
+     "onlyInside": true
     }
    ]
   }
@@ -9967,7 +10003,7 @@
    "name": "CXCL12 docks",
    "camera": {
     "focus": [
-     -2.8,
+     -2.35,
      -0.35,
      0
     ],
@@ -10095,7 +10131,7 @@
    "name": "Cut 2: Plerixafor",
    "camera": {
     "focus": [
-     -2.8,
+     -2.3,
      -0.35,
      0
     ],
@@ -10340,13 +10376,13 @@
    "name": "C/EBP-β on the genes",
    "camera": {
     "focus": [
-     0.4,
-     0.4,
+     0.45,
+     0.45,
      0.2
     ],
     "azimuth": 6,
     "elevation": 6,
-    "zoom": 0.34
+    "zoom": 0.26
    },
    "transition": {
     "type": "auto"
@@ -10470,8 +10506,8 @@
    "name": "The autophagosome dies",
    "camera": {
     "focus": [
-     0.7,
-     -0.35,
+     -0.4,
+     -0.3,
      0
     ],
     "azimuth": 10,

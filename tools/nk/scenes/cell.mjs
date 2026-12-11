@@ -118,7 +118,7 @@ export function cellParts(p, o = [0, 0, 0]) {
     ...plus(p + 'add', at(ADD), 0.26, COLORS.supply),
     ...cross(p + 'apgx', at([apg[0], apg[1], apg[2] + 0.45]), 0.42, COLORS.cut),
     label(p + 'l-tgfb', 'TGF-β', add(at(FREE_TGFB), [-0.1, 0.5, 0])),
-    label(p + 'l-tgfbR', 'TGF-β R', on(146, 0.95)),
+    label(p + 'l-tgfbR', p === 'm-' ? 'TGF-β Receptor' : 'TGF-β R', on(146, 0.95)),   // the final mechanism spells it out (the owner's edit, 2026-12-10)
     label(p + 'l-cxcl12', 'CXCL12', add(at(FREE_CXCL12), [-0.15, -0.28, 0.1])),
     label(p + 'l-cxcr4', 'CXCR4', on(209, 0.98)),
     label(p + 'l-cebpb', 'C/EBP-β', at([GENE[0] - 0.05, GENE[1] + 0.5, GENE[2] + 0.25]), { color: '#BFE6C5', size: 0.13 }),

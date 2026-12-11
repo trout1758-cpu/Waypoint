@@ -416,6 +416,48 @@ if (!section || section === 'finale') {
     check(s.stop === i, 'did not arrive at stop ' + (i + 1));
     check(s.calls > 0, 'stop ' + (i + 1) + ' drew nothing');
     if (i >= start('exp3') && i < start('exp3') + SECTIONS.exp3.length) check(s.triangles < 1400000, 'stop ' + (i + 1) + ' draws ' + s.triangles + ' triangles; Experiment 3 stays under 1,400,000');
+    // A scene nested in this one (the cell in the dish, the mechanism in the tissue) draws here while it is loaded;
+    // none of its words may show from outside it.
+    const leaked = await t.page.evaluate((scene) => {
+      const out = [];
+      for (const child of window.deck.deck.scenes.filter((x) => x.parent === scene)) {
+        if (!window.deck.state().loaded.includes(child.id)) continue;
+        child.objects.forEach((o, k) => {
+          if (o.type !== 'text') return;
+          const m = (window.deck.nodeOf(child.id, k) || { userData: {} }).userData.mover;
+          if (!m) return;
+          for (let x = m; x; x = x.parent) if (!x.visible) return;
+          let op = 0; m.traverse((c) => { if (c.material) [].concat(c.material).forEach((mt) => { op = Math.max(op, mt.opacity ?? 1); }); });
+          if (m.scale.x > 0.01 && op > 0.02) out.push(child.id + ': ' + (o.name || o.id));
+        });
+      }
+      return out;
+    }, deck.stops[i].scene);
+    check(!leaked.length, 'stop ' + (i + 1) + ' (' + deck.stops[i].name + ') shows words from a scene nested in it: ' + leaked.join(', '));
+    // Every word this stop's scene shows is wholly on screen: none cut by the frame's edge.
+    const cut = await t.page.evaluate((scene) => {
+      const T = window.deck.THREE, cam = window.deck.camera, c = document.querySelector('canvas').getBoundingClientRect(), out = [];
+      const sc = window.deck.deck.scenes.find((x) => x.id === scene), tan = Math.tan(cam.fov * Math.PI / 360);
+      sc.objects.forEach((o, k) => {
+        if (o.type !== 'text') return;
+        const m = (window.deck.nodeOf(scene, k) || { userData: {} }).userData.mover;
+        if (!m) return;
+        for (let x = m; x; x = x.parent) if (!x.visible) return;
+        if (m.scale.x <= 0.01) return;
+        m.traverse((sp) => {
+          if (!sp.isSprite || (sp.material.opacity ?? 1) <= 0.02) return;
+          const p = sp.getWorldPosition(new T.Vector3()), s = sp.getWorldScale(new T.Vector3()), v = p.clone().applyMatrix4(cam.matrixWorldInverse);
+          if (v.z >= 0) return;   // behind the camera
+          const f = c.height / 2 / (-v.z * tan), q = p.clone().project(cam);
+          const x = (q.x + 1) / 2 * c.width - (sp.center.x - 0.5) * s.x * f, y = (1 - q.y) / 2 * c.height + (sp.center.y - 0.5) * s.y * f;
+          const l = x - s.x * f / 2, r = x + s.x * f / 2, tp = y - s.y * f / 2, b = y + s.y * f / 2;
+          const seen = r > 0 && b > 0 && l < c.width && tp < c.height, whole = l >= 0 && tp >= 0 && r <= c.width && b <= c.height;
+          if (seen && !whole) out.push((o.name || o.id) + ' [' + [l, tp, r, b].map(Math.round).join(',') + ']');
+        });
+      });
+      return out;
+    }, deck.stops[i].scene);
+    check(!cut.length, 'stop ' + (i + 1) + ' (' + deck.stops[i].name + ') has words cut by the frame: ' + cut.join('; '));
     await t.shot('nk-' + String(i + 1).padStart(2, '0'));
   }
   const bad = t.logs.filter((l) => /PAGEERROR|^error:/.test(l) && !/ReadPixels|GPU stall/.test(l));

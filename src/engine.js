@@ -829,6 +829,13 @@ const Waypoint = (() => {
       if (editing && editFocus) return ins(editFocus);
       return flight ? lerp(ins(a), ins(b), flight.progress || 0) : ins(b);
     }
+    // How far the camera currently sits in rec itself or in a scene nested in it (0..1); onlyInside objects show by it.
+    function withinOf(rec) {
+      const a = flight ? flight.fromRec : stops[cur] && stops[cur].rec, b = flight ? flight.toRec : a;
+      const ins = (x) => (x && (x === rec || isAncestor(rec, x)) ? 1 : 0);
+      if (editing && editFocus) return ins(editFocus);
+      return flight ? lerp(ins(a), ins(b), flight.progress || 0) : ins(b);
+    }
 
     /* ---------- caption, counter, labels ---------- */
     let panelTimer = 0;
@@ -1026,13 +1033,15 @@ const Waypoint = (() => {
       const now = performance.now(); if (now - hoverAt < 90) return; hoverAt = now;
       canvas.style.cursor = linkAt(e.clientX, e.clientY) ? 'pointer' : '';
     });
+    const floorPlane = new T.Plane(new T.Vector3(0, 1, 0), 0);
     function tap(x, y, e) {
       if (editing) { if (hooks.tap) hooks.tap(x, y, e); return; }
       const ln = linkAt(x, y);
       if (ln) { follow(ln); return; }
-      const hit = rayAt(x, y).intersectObject(plinths, false)[0];
-      if (!hit) return;
-      const r = plinths.userData.recs[hit.instanceId];
+      // The place clicked: its plinth if it stands on one, else its spot on the ground (plinths are opt-in).
+      const ray = rayAt(x, y), hit = ray.intersectObject(plinths, false)[0], g = ray.ray.intersectPlane(floorPlane, new T.Vector3());
+      const r = hit ? plinths.userData.recs[hit.instanceId] : g && roots.find((q) => Math.hypot(g.x - q.planX, g.z - q.planZ) < q.plinthR);
+      if (!r) return;
       if (stops[cur].rec && chain(stops[cur].rec)[0] === r) return;
       const j = stops.findIndex((s) => s.rec && chain(s.rec)[0] === r);
       if (j >= 0) fly(j);
@@ -1127,8 +1136,10 @@ const Waypoint = (() => {
     }
     function onStage() {
       const set = new Set(), add = (r) => { for (let p = r; p; p = p.parent) set.add(p); };
+      // A scene nested in the one on stage draws inside it while loaded, so it animates too (its onlyInside words hide).
+      const kids = (r) => { for (const c of (r && r.children) || []) { set.add(c); kids(c); } };
       if (editing) { add(rig.rec); if (editFocus) { add(editFocus); editFocus.children.forEach((c) => set.add(c)); } }
-      else { add(stops[cur] && stops[cur].rec); if (flight) { add(flight.fromRec); add(flight.toRec); } }
+      else { const here = stops[cur] && stops[cur].rec; add(here); kids(here); if (flight) { add(flight.fromRec); add(flight.toRec); kids(flight.fromRec); kids(flight.toRec); } }
       return set;
     }
     function frame(now) {
@@ -1156,7 +1167,7 @@ const Waypoint = (() => {
         if (r.state !== 'live' || !(r.animated || stateful.has(r.id))) continue;
         tickCues(r, dt);
         r.t += dt;
-        runUpdate(r, r.group, { t: r.t, dt, s: r.s, sa: r.sa, sb: r.sb, step: r.step, k: kit, inside: insideOf(r) });
+        runUpdate(r, r.group, { t: r.t, dt, s: r.s, sa: r.sa, sb: r.sb, step: r.step, k: kit, inside: insideOf(r), within: withinOf(r) });
         for (const mx of r.mixers) mx.update(dt);
         dirty = true;
       }

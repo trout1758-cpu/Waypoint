@@ -9,6 +9,8 @@
                       "drop" (from above), "rise" (from below), "slide-left", "slide-right", "spin".
                       Leaving plays the same style in reverse ("drop" flies back up, "fade" fades out).
    Optional:          hideInside: true — shrinks away while the camera is inside a scene nested in this one
+                      onlyInside: true — shows only while the camera is in this object's scene (or deeper); a nested
+                      scene draws inside its parent whenever it is loaded, and this keeps its labels from showing there
    Basic shapes:      glow: strength — the shape gives off its own colour (a dye, a lit marker); 1 is about its full colour
    ========================================================================== */
 const Objects = (() => {
@@ -389,7 +391,7 @@ const Objects = (() => {
     node.rotation.set((+r[0] || 0) * DEG, (+r[1] || 0) * DEG, (+r[2] || 0) * DEG);
     node.scale.set(+s[0] || 1e-3, +s[1] || 1e-3, +s[2] || 1e-3);
   }
-  const moving = (d) => !!((d.states && Object.keys(d.states).length) || d.link || d.spin || d.bob || d.appear || (d.until != null && d.until !== '') || d.hideInside || d.type === 'bars' || d.type === 'number' || d.type === 'arrow' || d.type === 'linechart' || d.type === 'donut');
+  const moving = (d) => !!((d.states && Object.keys(d.states).length) || d.link || d.spin || d.bob || d.appear || (d.until != null && d.until !== '') || d.hideInside || d.onlyInside || d.type === 'bars' || d.type === 'number' || d.type === 'arrow' || d.type === 'linechart' || d.type === 'donut');
 
   // Scene states: d.states[k] holds the numbers that differ in state k (the object's own numbers are
   // the first state). While the scene goes from state sa to sb, the object glides between the two looks.
@@ -499,6 +501,7 @@ const Objects = (() => {
     if (d.type === 'number' && content0 && content0.userData.show) content0.userData.show((+d.value || 0) * (d.appear || cued ? k.smooth(Math.min(1, a * 1.15)) : 1));
     let shrink = 1;
     if (d.hideInside) shrink = 1 - k.smooth(ctx.inside * 1.6);
+    if (d.onlyInside) shrink *= k.smooth(Math.max(0, Math.min(1, ((ctx.within ?? 1) - 0.375) * 1.6)));
     const sx = node.scale.x || 1, sy = node.scale.y || 1;
     m.visible = !A.hide && !B.hide && shrink > 0.002;
     m.position.set((A.dx + B.dx) / sx, ((d.bob ? Math.sin(ctx.t * 1.8) * d.bob : 0) + A.dy + B.dy) / sy, 0);

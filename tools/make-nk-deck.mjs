@@ -19,6 +19,9 @@ import limits from './nk/sections/limits.mjs';
 import finale from './nk/sections/finale.mjs';
 
 const scenes = [tissue(), model(), clinic(), dish(), cell()];
+// A nested scene (the cell in the dish, the mechanism in the tissue) draws inside its parent whenever it is loaded:
+// its words show only while the camera is inside it, so none show, tiny, at the parent's stops.
+for (const sc of scenes) if (sc.parent) for (const o of sc.objects) if (o.type === 'text') o.onlyInside = true;
 const stops = [title(), clinicStops(), question(), exp1(), exp2(), exp3(), limits(), finale()].flat();
 
 // Changing space (tissue, clinic, dish) is a teleport: the view fades out and back in, never a flight across.

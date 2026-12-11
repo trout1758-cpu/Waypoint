@@ -62,17 +62,17 @@ export default function exp3() {
       { tweaks: show([...BOUND, 'ly', 'l-ly', ...c('a-signal', 'cut1-a', 'cut1-b', 'l-fig6b', 'l-cxcr4'), ...FREE], { ...TGFB_BOUND, ...NO_MITO }) }),
 
     // Link 2: CXCL12 docks; adding it alone is enough. Cut 2: Plerixafor plugs CXCR4 and CXCL12 is off again.
-    stop('cell', 'CXCL12 docks', cam([-2.8, -0.35, 0], -10, 4, 0.52), [K2(), link(LINK2)],
+    stop('cell', 'CXCL12 docks', cam([-2.35, -0.35, 0], -10, 4, 0.52), [K2(), link(LINK2)],
       { duration: 2, tweaks: show(LINK_2([...BOUND, ...MORE, ...DOCKED, ...c('add-a', 'add-b', 'l-fig5ij')]), BOTH_BOUND) }),
-    stop('cell', 'Cut 2: Plerixafor', cam([-2.8, -0.35, 0], -4, 4, 0.52), [K2(), link(LINK2)],
+    stop('cell', 'Cut 2: Plerixafor', cam([-2.3, -0.35, 0], -4, 4, 0.52), [K2(), link(LINK2)],
       { tweaks: show(LINK_2([...BOUND, ...MORE, ...FREE, 'plerix', 'l-plerix', ...c('a-cxcl12', 'cut2-a', 'cut2-b', 'l-fig5gh')]), { ...TGFB_BOUND, ...NO_MITO }) }),
 
     // Link 3: the signal goes in, C/EBP-β shuts the autophagy genes, and the autophagosome is never made.
     stop('cell', 'The signal goes inward', WHOLE, [K2(), link(LINK3)],
       { duration: 2.2, tweaks: show([...BOUND, ...MORE, ...DOCKED, ...INWARD], BOTH_BOUND) }),
-    stop('cell', 'C/EBP-β on the genes', cam([0.4, 0.4, 0.2], 6, 6, 0.34), [K2(), link(LINK3)],
+    stop('cell', 'C/EBP-β on the genes', cam([0.45, 0.45, 0.2], 6, 6, 0.26), [K2(), link(LINK3)],
       { tweaks: show(INSIDE([...BOUND, ...MORE, ...DOCKED, ...INWARD, ...GENES]), BOTH_BOUND) }),
-    stop('cell', 'The autophagosome dies', cam([0.7, -0.35, 0], 10, 6, 0.5), [K2(), link(LINK3)],
+    stop('cell', 'The autophagosome dies', cam([-0.4, -0.3, 0], 10, 6, 0.5), [K2(), link(LINK3)],
       { tweaks: show(INSIDE(MECHANISM), BOTH_BOUND) }),
 
     // The three figure beats, over the finished mechanism. Beat 2 marks what was added, beat 3 what was blocked.
